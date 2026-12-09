@@ -1,1 +1,1 @@
-# cxrf-game-store
+lootstop-store
