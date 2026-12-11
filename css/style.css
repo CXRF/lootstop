@@ -1,443 +1,128 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap');
 
+
 /* ========================================
-   LOOTSTOP 2.0 - INTERACTIVE FEATURES
+   LOOTSTOP - GENERAL SETTINGS
 ======================================== */
 
-/* Navigation Improvements */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #101020;
+    color: #F5F0E8;
+    line-height: 1.7;
+}
+
+/* ========================================
+   NAVIGATION
+======================================== */
 
 .navbar {
-    position: relative;
-    z-index: 100;
+    background-color: #080812;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #168CFF;
 }
 
 .brand {
-    transition: text-shadow 0.3s ease;
+    color: #168CFF;
+    font-size: 28px;
+    font-weight: bold;
+    text-decoration: none;
 }
 
-.brand:hover {
-    text-shadow: 0 0 15px #168CFF;
-}
-
-/* Dropdown Menu */
-
-.loot-dropdown {
-    position: relative;
-}
-
-.loot-dropdown-toggle {
-    background: transparent;
-    border: none;
-    color: white;
-    cursor: pointer;
-    font-size: 16px;
-    padding: 5px;
-}
-
-.loot-dropdown-menu {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    min-width: 240px;
-    padding: 10px;
-    background-color: #18182B;
-    border: 1px solid #168CFF;
-    border-radius: 8px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+.nav-links {
+    display: flex;
     list-style: none;
-    z-index: 200;
-    animation: lootDropdown 0.25s ease;
+    gap: 25px;
 }
 
-.loot-dropdown-menu[hidden] {
-    display: none;
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
 }
 
-.loot-dropdown-menu a {
-    display: block;
-    padding: 10px 12px;
-    border-radius: 5px;
-    font-size: 14px;
-}
-
-.loot-dropdown-menu a:hover {
-    background-color: #25204A;
+.nav-links a:hover {
     color: #168CFF;
 }
 
-.loot-dropdown-heading {
-    color: #F2C14E;
-    font-size: 12px;
-    font-weight: bold;
-    padding: 10px 12px 4px;
-}
+/* ========================================
+   HOME PAGE / HERO
+======================================== */
 
-@keyframes lootDropdown {
-    from {
-        opacity: 0;
-        transform: translateY(-8px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Gaming Card Effects */
-
-.product-card,
-.value-card,
-.gallery-card {
-    transition: transform 0.35s ease,
-                box-shadow 0.35s ease,
-                border-color 0.35s ease;
-}
-
-.product-card:hover,
-.value-card:hover,
-.gallery-card:hover {
-    transform: translateY(-7px);
-    border-color: #168CFF;
-    box-shadow: 0 0 25px rgba(22, 140, 255, 0.45);
-}
-
-.product-image {
-    transition: transform 0.35s ease;
-}
-
-.product-card:hover .product-image {
-    transform: scale(1.04);
-}
-
-/* Animated Buttons */
-
-.btn,
-.ebay-button,
-.contact-button,
-.return-home-button {
-    transition: background-color 0.3s ease,
-                color 0.3s ease,
-                transform 0.3s ease,
-                box-shadow 0.3s ease;
-}
-
-.btn:hover,
-.ebay-button:hover,
-.contact-button:hover,
-.return-home-button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 0 18px rgba(22, 140, 255, 0.4);
-}
-
-/* Animated Hero Background */
-
-.hero,
-.products-hero,
-.contact-hero {
-    background: linear-gradient(
-        135deg,
-        #101020,
-        #25204A,
-        #102B50,
-        #101020
-    );
-
-    background-size: 300% 300%;
-    animation: lootBackground 15s ease infinite;
-}
-
-@keyframes lootBackground {
-    0% {
-        background-position: 0% 50%;
-    }
-
-    50% {
-        background-position: 100% 50%;
-    }
-
-    100% {
-        background-position: 0% 50%;
-    }
-}
-
-/* Scroll Animations */
-
-.loot-reveal {
-    opacity: 0;
-    translate: 0 25px;
-    transition: opacity 0.6s ease,
-                translate 0.6s ease,
-                transform 0.35s ease,
-                box-shadow 0.35s ease;
-}
-
-.loot-reveal.loot-visible {
-    opacity: 1;
-    translate: 0 0;
-}
-
-/* Back and Home Navigation */
-
-.loot-navigation {
+.hero {
+    min-height: 600px;
     display: flex;
+    justify-content: center;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 15px 8%;
-    background-color: #18182B;
-    border-bottom: 1px solid #35355A;
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #101020, #25204A);
 }
 
-.loot-nav-button {
+.hero-content {
+    max-width: 800px;
+}
+
+.logo {
+    width: 100%;
+    max-width: 500px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    color: #168CFF;
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.hero h2 {
+    color: #F2C14E;
+    letter-spacing: 5px;
+}
+
+.hero p {
+    margin: 20px 0;
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.btn {
     display: inline-block;
-    padding: 8px 16px;
-    background-color: transparent;
-    color: #168CFF;
-    border: 1px solid #168CFF;
-    border-radius: 6px;
-    font-size: 14px;
+    background-color: #168CFF;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
     font-weight: bold;
-    text-decoration: none;
-    cursor: pointer;
-    transition: all 0.3s ease;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.loot-nav-button:hover {
-    background-color: #168CFF;
-    color: white;
-    box-shadow: 0 0 12px rgba(22, 140, 255, 0.4);
-}
-
-/* Breadcrumb Navigation */
-
-.loot-breadcrumb {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 8%;
-    background-color: #101020;
-    font-size: 13px;
-    color: #cccccc;
-}
-
-.loot-breadcrumb a {
-    color: #168CFF;
-    text-decoration: none;
-}
-
-.loot-breadcrumb a:hover {
-    color: #F2C14E;
-}
-
-.loot-breadcrumb-separator {
-    color: #777799;
-}
-
-/* Floating Back to Top Button */
-
-.loot-back-top {
-    position: fixed;
-    right: 25px;
-    bottom: 25px;
-    width: 48px;
-    height: 48px;
-    background-color: #168CFF;
-    color: white;
-    border: none;
-    border-radius: 50%;
-    font-size: 24px;
-    cursor: pointer;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(15px);
-    transition: all 0.3s ease;
-    box-shadow: 0 0 15px rgba(22, 140, 255, 0.4);
-    z-index: 300;
-}
-
-.loot-back-top.loot-show {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
-
-.loot-back-top:hover {
+.btn:hover {
     background-color: #F2C14E;
     color: #101020;
 }
 
-/* Mobile Hamburger Menu */
-
-.loot-menu-toggle {
-    display: none;
-    background: transparent;
-    color: #168CFF;
-    border: 1px solid #168CFF;
-    border-radius: 6px;
-    padding: 5px 12px;
-    font-size: 25px;
-    cursor: pointer;
-}
-
-/* Keyboard Accessibility */
-
-.loot-nav-button:focus-visible,
-.loot-menu-toggle:focus-visible,
-.loot-dropdown-toggle:focus-visible,
-.loot-back-top:focus-visible,
-.nav-links a:focus-visible {
-    outline: 2px solid #F2C14E;
-    outline-offset: 4px;
-}
-
-/* Mobile Interactive Navigation */
-
-@media (max-width: 768px) {
-
-    .navbar.loot-enhanced {
-        flex-direction: row;
-        flex-wrap: wrap;
-    }
-
-    .loot-enhanced .loot-menu-toggle {
-        display: block;
-    }
-
-    .loot-enhanced .nav-links {
-        display: none;
-        flex-direction: column;
-        align-items: stretch;
-        width: 100%;
-        gap: 12px;
-        padding-top: 15px;
-    }
-
-    .loot-enhanced .nav-links.loot-menu-open {
-        display: flex;
-    }
-
-    .loot-dropdown-menu {
-        position: static;
-        min-width: 0;
-        width: 100%;
-        margin-top: 10px;
-    }
-
-    .loot-navigation,
-    .loot-breadcrumb {
-        padding-left: 6%;
-        padding-right: 6%;
-    }
-
-    .loot-back-top {
-        right: 15px;
-        bottom: 15px;
-        width: 44px;
-        height: 44px;
-    }
-}
-
-/* Reduced Motion Accessibility */
-
-@media (prefers-reduced-motion: reduce) {
-
-    html {
-        scroll-behavior: auto;
-    }
-
-    .hero,
-    .products-hero,
-    .contact-hero,
-    .loot-dropdown-menu {
-        animation: none;
-    }
-
-    .loot-reveal {
-        opacity: 1;
-        translate: none;
-    }
-
-    .product-card,
-    .product-image,
-    .value-card,
-    .gallery-card,
-    .btn,
-    .ebay-button,
-    .loot-reveal,
-    .loot-back-top {
-        transition: none;
-    }
-
-    .product-card:hover,
-    .product-card:hover .product-image,
-    .value-card:hover,
-    .gallery-card:hover,
-    .btn:hover,
-    .ebay-button:hover {
-        transform: none;
-    }
-}
-
-
 /* ========================================
-   LOOTSTOP - RETRO ARCADE BRAND
+   HOME PAGE CONTENT
 ======================================== */
 
-.brand {
-    display: inline-block;
-    font-family: 'Silkscreen', 'Courier New', monospace;
-    font-size: 34px;
-    font-weight: 700;
-    color: #168CFF;
-    letter-spacing: -2px;
-    text-decoration: none;
-
-    text-shadow:
-        2px 2px 0 #073C78,
-        4px 4px 0 #041D40,
-        0 0 15px rgba(22, 140, 255, 0.5);
-
-    transition: color 0.3s ease,
-                text-shadow 0.3s ease,
-                transform 0.3s ease;
-}
-
-/* Arcade Hover Effect */
-
-.brand:hover {
-    color: #F2C14E;
-
-    text-shadow:
-        2px 2px 0 #805000,
-        4px 4px 0 #402800,
-        0 0 20px rgba(242, 193, 78, 0.6);
-
-    transform: translateY(-3px);
-}
-
-/* Mobile Brand Size */
-
-@media (max-width: 768px) {
-    .brand {
-        font-size: 28px;
-    }
-}
-
-@media (max-width: 480px) {
-    .brand {
-        font-size: 24px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .brand {
-        transition: none;
-    }
-
-    .brand:hover {
-        transform: none;
-    }
-}
+.about,
+.info-section {
+    padding: 65px 10%;
+    text-align: center;
