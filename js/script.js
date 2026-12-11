@@ -139,3 +139,44 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
+
+// LOOTSTOP - Back to Top Button
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const topButton = document.createElement("button");
+
+    topButton.className = "back-to-top";
+    topButton.type = "button";
+    topButton.innerHTML = "&#8593;";
+    topButton.setAttribute("aria-label", "Back to top");
+    topButton.title = "Back to Top";
+
+    document.body.appendChild(topButton);
+
+    function updateTopButton() {
+
+        if (window.scrollY > 300) {
+            topButton.classList.add("show");
+        } else {
+            topButton.classList.remove("show");
+        }
+
+    }
+
+    window.addEventListener("scroll", updateTopButton);
+
+    updateTopButton();
+
+    topButton.addEventListener("click", function () {
+
+        window.scrollTo({
+            top: 0,
+            behavior: window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches ? "instant" : "smooth"
+        });
+
+    });
+
+});
