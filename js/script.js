@@ -1499,6 +1499,145 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
+// LOOTSTOP - Order Confirmation
+
+document.addEventListener("DOMContentLoaded", async function () {
+
+    const title = document.getElementById(
+        "confirmation-title"
+    );
+
+    if (!title) {
+        return;
+    }
+
+    const icon = document.getElementById(
+        "confirmation-icon"
+    );
+
+    const message = document.getElementById(
+        "confirmation-message"
+    );
+
+    const details = document.getElementById(
+        "order-details"
+    );
+
+    const params = new URLSearchParams(
+        window.location.search
+    );
+
+    const sessionId = params.get("session_id");
+
+    function showError(text) {
+
+        icon.textContent = "!";
+        icon.classList.add("error");
+
+        title.textContent = "PAYMENT NOT VERIFIED";
+
+        message.textContent = text;
+
+        details.hidden = true;
+
+    }
+
+    // Require a valid test session ID
+
+    if (!sessionId ||
+        !sessionId.startsWith("cs_test_")) {
+
+        showError(
+            "No valid test payment session was found."
+        );
+
+        return;
+
+    }
+
+    try {
+
+        const response = await fetch(
+
+            "https://lootstop-checkout.lootstopstore.workers.dev" +
+            "/verify-payment?session_id=" +
+            encodeURIComponent(sessionId),
+
+            {
+                cache: "no-store"
+            }
+
+        );
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Payment verification failed."
+            );
+
+        }
+
+        const order = await response.json();
+
+        if (order.paid !== true ||
+            order.livemode !== false ||
+            !Number.isSafeInteger(order.amount) ||
+            order.amount <= 0 ||
+            order.currency !== "usd") {
+
+            showError(
+                "Your payment could not be confirmed."
+            );
+
+            return;
+
+        }
+
+        // Display verified payment
+
+        icon.textContent = "\u2713";
+
+        icon.classList.add("success");
+
+        title.textContent = "ORDER CONFIRMED!";
+
+        message.textContent =
+            "Thank you for shopping with LootStop! " +
+            "Your test payment has been successfully processed.";
+
+        document.getElementById(
+            "order-number"
+        ).textContent = order.orderNumber;
+
+        document.getElementById(
+            "order-status"
+        ).textContent = "Paid";
+
+        document.getElementById(
+            "order-amount"
+        ).textContent = new Intl.NumberFormat(
+            "en-US",
+            {
+                style: "currency",
+                currency: "USD"
+            }
+        ).format(order.amount / 100);
+
+        details.hidden = false;
+
+    } catch (error) {
+
+        showError(
+            "We could not verify your payment. " +
+            "Please try again later."
+        );
+
+    }
+
+});
+
+
+
 
 
 
