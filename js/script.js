@@ -1083,6 +1083,268 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
+// LOOTSTOP - Shopping Cart Page
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const cartItems = document.getElementById("cart-items");
+
+    if (!cartItems) {
+        return;
+    }
+
+    const storageKey = "lootstopCart";
+
+    const emptyCart = document.getElementById("empty-cart");
+
+    const summaryCount =
+        document.getElementById("summary-count");
+
+    const subtotalElement =
+        document.getElementById("cart-subtotal");
+
+    const totalElement =
+        document.getElementById("cart-total");
+
+    const clearButton =
+        document.getElementById("clear-cart");
+
+    const status =
+        document.getElementById("cart-status");
+
+    let cart = [];
+
+    // Load saved products
+
+    try {
+
+        const savedCart = JSON.parse(
+            localStorage.getItem(storageKey) || "[]"
+        );
+
+        if (Array.isArray(savedCart)) {
+
+            cart = savedCart.filter(function (product) {
+
+                return product &&
+                    typeof product.id === "string" &&
+                    typeof product.name === "string" &&
+                    Number.isFinite(product.price) &&
+                    product.price > 0 &&
+                    product.quantity === 1;
+
+            });
+
+        }
+
+    } catch (error) {
+
+        status.textContent = "Unable to load your cart.";
+
+    }
+
+    // Format prices
+
+    function formatPrice(price) {
+
+        return new Intl.NumberFormat("en-US", {
+
+            style: "currency",
+            currency: "USD"
+
+        }).format(price);
+
+    }
+
+    // Save updated shopping cart
+
+    function saveCart(updatedCart) {
+
+        try {
+
+            localStorage.setItem(
+                storageKey,
+                JSON.stringify(updatedCart)
+            );
+
+            cart = updatedCart;
+
+            return true;
+
+        } catch (error) {
+
+            status.textContent =
+                "Unable to update your shopping cart.";
+
+            return false;
+
+        }
+
+    }
+
+    // Display shopping cart products
+
+    function renderCart() {
+
+        cartItems.replaceChildren();
+
+        let subtotalCents = 0;
+        let totalQuantity = 0;
+
+        cart.forEach(function (product) {
+
+            subtotalCents +=
+                Math.round(product.price * 100) *
+                product.quantity;
+
+            totalQuantity += product.quantity;
+
+            const item = document.createElement("div");
+
+            item.className = "cart-product";
+
+            // Product image
+
+            if (product.image) {
+
+                const image = document.createElement("img");
+
+                image.src = product.image;
+                image.alt = product.name;
+
+                item.appendChild(image);
+
+            }
+
+            // Product information
+
+            const info = document.createElement("div");
+
+            info.className = "cart-product-info";
+
+            const name = document.createElement("h3");
+
+            name.textContent = product.name;
+
+            const platform = document.createElement("p");
+
+            platform.textContent = product.platform || "";
+
+            const quantity = document.createElement("p");
+
+            quantity.textContent =
+                "Quantity: " + product.quantity;
+
+            const price = document.createElement("p");
+
+            price.className = "cart-product-price";
+
+            price.textContent = formatPrice(
+                product.price * product.quantity
+            );
+
+            info.append(name, platform, quantity, price);
+
+            item.appendChild(info);
+
+            // Remove product button
+
+            const removeButton =
+                document.createElement("button");
+
+            removeButton.className = "remove-cart-item";
+
+            removeButton.type = "button";
+
+            removeButton.textContent = "REMOVE";
+
+            removeButton.setAttribute(
+                "aria-label",
+                "Remove " + product.name
+            );
+
+            removeButton.addEventListener("click", function () {
+
+                const updatedCart = cart.filter(
+                    function (item) {
+
+                        return item.id !== product.id;
+
+                    }
+                );
+
+                if (saveCart(updatedCart)) {
+
+                    renderCart();
+
+                    status.textContent =
+                        product.name + " removed from cart.";
+
+                }
+
+            });
+
+            item.appendChild(removeButton);
+
+            cartItems.appendChild(item);
+
+        });
+
+        // Update order summary
+
+        summaryCount.textContent = totalQuantity;
+
+        subtotalElement.textContent =
+            formatPrice(subtotalCents / 100);
+
+        totalElement.textContent =
+            formatPrice(subtotalCents / 100);
+
+        // Update navigation cart counter
+
+        document.querySelectorAll(".cart-count")
+            .forEach(function (counter) {
+
+                counter.textContent = totalQuantity;
+
+            });
+
+        // Empty cart message
+
+        emptyCart.hidden = cart.length !== 0;
+
+        clearButton.disabled = cart.length === 0;
+
+    }
+
+    // Clear shopping cart
+
+    clearButton.addEventListener("click", function () {
+
+        const confirmed = window.confirm(
+            "Are you sure you want to clear your cart?"
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        if (saveCart([])) {
+
+            renderCart();
+
+            status.textContent = "Your cart has been cleared.";
+
+        }
+
+    });
+
+    renderCart();
+
+});
+
+
+
 
 
 
