@@ -895,3 +895,56 @@ footer {
     color: #101020;
     box-shadow: 0 0 15px rgba(242, 193, 78, 0.4);
 }
+
+/* LOOTSTOP - BACK TO TOP BUTTON */
+
+.back-to-top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 48px;
+    height: 48px;
+    background-color: #168CFF;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 26px;
+    cursor: pointer;
+    z-index: 999;
+
+    opacity: 0;
+    visibility: hidden;
+
+    box-shadow: 0 0 15px rgba(22, 140, 255, 0.4);
+    transition: all 0.3s ease;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    background-color: #F2C14E;
+    color: #101020;
+}
+
+.back-to-top:focus-visible {
+    outline: 2px solid #F2C14E;
+    outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+    .back-to-top {
+        bottom: 15px;
+        right: 15px;
+        width: 44px;
+        height: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .back-to-top {
+        transition: none;
+    }
+}
