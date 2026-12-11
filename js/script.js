@@ -402,3 +402,127 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
+// LOOTSTOP - Live Product Search
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const cards = document.querySelectorAll(".product-card");
+    const hero = document.querySelector(".products-hero");
+    const sections = document.querySelectorAll(".product-section");
+
+    if (!hero || cards.length === 0) {
+        return;
+    }
+
+    // Create search bar
+
+    const searchContainer = document.createElement("div");
+
+    searchContainer.className = "live-search";
+
+    searchContainer.innerHTML = `
+        <input
+            type="search"
+            class="live-search-input"
+            placeholder="Search products..."
+            aria-label="Search products"
+            autocomplete="off">
+
+        <p class="live-search-count"
+           aria-live="polite"></p>
+    `;
+
+    hero.after(searchContainer);
+
+    const searchInput = searchContainer.querySelector(
+        ".live-search-input"
+    );
+
+    const searchCount = searchContainer.querySelector(
+        ".live-search-count"
+    );
+
+    // No results message
+
+    const emptyMessage = document.createElement("p");
+
+    emptyMessage.className = "live-search-empty";
+    emptyMessage.textContent =
+        "No products found. Try a different search.";
+
+    emptyMessage.hidden = true;
+
+    searchContainer.after(emptyMessage);
+
+    searchCount.textContent =
+        cards.length + " products found";
+
+    // Filter products while typing
+
+    searchInput.addEventListener("input", function () {
+
+        const searchTerm =
+            searchInput.value.toLowerCase().trim();
+
+        let visibleProducts = 0;
+
+        cards.forEach(function (card) {
+
+            const productText =
+                card.textContent.toLowerCase();
+
+            const matches = searchTerm
+                .split(/\s+/)
+                .every(function (word) {
+                    return productText.includes(word);
+                });
+
+            card.classList.toggle(
+                "search-hidden", !matches
+            );
+
+            if (matches) {
+
+                visibleProducts++;
+
+                card.classList.add("visible");
+
+            }
+
+        });
+
+        // Hide sections without matching products
+
+        sections.forEach(function (section) {
+
+            const sectionCards =
+                section.querySelectorAll(".product-card");
+
+            if (sectionCards.length === 0) {
+                return;
+            }
+
+            const visibleCards = section.querySelectorAll(
+                ".product-card:not(.search-hidden)"
+            );
+
+            section.classList.toggle(
+                "search-hidden",
+                visibleCards.length === 0
+            );
+
+        });
+
+        // Update search results
+
+        searchCount.textContent =
+            visibleProducts + " products found";
+
+        emptyMessage.hidden = visibleProducts !== 0;
+
+    });
+
+});
+
+
+
