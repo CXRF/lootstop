@@ -128,13 +128,70 @@
 
             </div>
 
-            <div class="cart-summary-row">
+            
+<!-- Shipping Calculator -->
 
-                <span>Shipping</span>
+<div class="shipping-calculator">
 
-                <span>Not calculated</span>
+    <h3>SHIPPING CALCULATOR</h3>
 
-            </div>
+    <label for="shipping-destination">
+        Shipping Destination
+    </label>
+
+    <select id="shipping-destination">
+
+        <option value="pr">Puerto Rico</option>
+
+        <option value="us">
+            United States - 50 States
+        </option>
+
+    </select>
+
+    <label for="shipping-zip">
+        ZIP Code
+    </label>
+
+    <input type="text"
+           id="shipping-zip"
+           placeholder="Enter ZIP Code"
+           inputmode="numeric"
+           autocomplete="postal-code"
+           maxlength="5"
+           pattern="[0-9]{5}">
+
+    <label for="shipping-method">
+        Shipping Method
+    </label>
+
+    <select id="shipping-method">
+
+        <option value="standard">
+            Standard Shipping
+        </option>
+
+        <option value="priority">
+            Priority Shipping
+        </option>
+
+    </select>
+
+    <p class="shipping-note">
+        Estimated shipping rates.
+        Final charges will be confirmed at checkout.
+    </p>
+
+</div>
+
+<div class="cart-summary-row">
+
+    <span>Estimated Shipping</span>
+
+    <span id="shipping-cost">$0.00</span>
+
+</div>
+
 
             <div class="cart-summary-row">
 
