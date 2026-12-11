@@ -1701,6 +1701,146 @@ footer {
 }
 
 
+/* LOOTSTOP - ORDER CONFIRMATION */
+
+.confirmation-container {
+    max-width: 800px;
+    margin: auto;
+    padding: 70px 20px;
+    text-align: center;
+    min-height: 65vh;
+}
+
+.confirmation-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 25px;
+    border: 3px solid #168CFF;
+    border-radius: 50%;
+    color: #168CFF;
+    font-size: 50px;
+}
+
+.confirmation-icon.success {
+    color: #4ADE80;
+    border-color: #4ADE80;
+    box-shadow: 0 0 25px rgba(74, 222, 128, 0.3);
+}
+
+.confirmation-icon.error {
+    color: #FF7777;
+    border-color: #FF7777;
+}
+
+.confirmation-container h1 {
+    color: #F2C14E;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+#confirmation-message {
+    color: #F5F0E8;
+    margin-bottom: 30px;
+}
+
+/* Order Details */
+
+.order-details {
+    background-color: #25204A;
+    border: 1px solid #168CFF;
+    border-radius: 10px;
+    padding: 30px;
+    margin: 30px auto;
+    text-align: left;
+}
+
+.order-details[hidden] {
+    display: none;
+}
+
+.order-details h2 {
+    color: #F2C14E;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.order-detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #35355A;
+}
+
+#order-number {
+    overflow-wrap: anywhere;
+    text-align: right;
+}
+
+#order-status {
+    color: #4ADE80;
+    font-weight: bold;
+}
+
+.order-detail-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 25px;
+    color: #168CFF;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Confirmation Buttons */
+
+.confirmation-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.confirmation-home {
+    display: inline-block;
+    padding: 12px 25px;
+    border: 2px solid #168CFF;
+    border-radius: 5px;
+    color: #168CFF;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.confirmation-home:hover {
+    background-color: #168CFF;
+    color: white;
+}
+
+@media (max-width: 600px) {
+
+    .confirmation-container h1 {
+        font-size: 25px;
+    }
+
+    .order-details {
+        padding: 20px;
+    }
+
+    .order-detail-total {
+        font-size: 20px;
+    }
+
+    .confirmation-buttons {
+        flex-direction: column;
+    }
+
+}
+
+
 
 
 
