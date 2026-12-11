@@ -180,3 +180,114 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
+
+
+// LOOTSTOP - Homepage Slideshow
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const slideshow = document.querySelector(".loot-slideshow");
+
+    if (!slideshow) {
+        return;
+    }
+
+    const slides = slideshow.querySelectorAll(".loot-slide");
+    const dots = document.querySelectorAll(".slide-dot");
+
+    const prevButton = slideshow.querySelector(".slide-prev");
+    const nextButton = slideshow.querySelector(".slide-next");
+    const pauseButton = document.querySelector(".slide-pause");
+
+    let currentSlide = 0;
+    let timer;
+
+    let paused = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    function showSlide(index) {
+
+        currentSlide =
+            (index + slides.length) % slides.length;
+
+        slides.forEach(function (slide, i) {
+            slide.classList.toggle("active", i === currentSlide);
+        });
+
+        dots.forEach(function (dot, i) {
+            dot.classList.toggle("active", i === currentSlide);
+
+            dot.setAttribute(
+                "aria-pressed",
+                i === currentSlide ? "true" : "false"
+            );
+        });
+
+    }
+
+    function startSlideshow() {
+
+        clearInterval(timer);
+
+        if (!paused) {
+            timer = setInterval(function () {
+                showSlide(currentSlide + 1);
+            }, 5000);
+        }
+
+    }
+
+    prevButton.addEventListener("click", function () {
+        showSlide(currentSlide - 1);
+        startSlideshow();
+    });
+
+    nextButton.addEventListener("click", function () {
+        showSlide(currentSlide + 1);
+        startSlideshow();
+    });
+
+    dots.forEach(function (dot, index) {
+
+        dot.addEventListener("click", function () {
+            showSlide(index);
+            startSlideshow();
+        });
+
+    });
+
+    pauseButton.addEventListener("click", function () {
+
+        paused = !paused;
+
+        pauseButton.textContent =
+            paused ? "Play" : "Pause";
+
+        startSlideshow();
+
+    });
+
+    slideshow.addEventListener("mouseenter", function () {
+        clearInterval(timer);
+    });
+
+    slideshow.addEventListener("mouseleave", startSlideshow);
+
+    slideshow.addEventListener("focusin", function () {
+        clearInterval(timer);
+    });
+
+    slideshow.addEventListener("focusout", function (event) {
+        if (!slideshow.contains(event.relatedTarget)) {
+            startSlideshow();
+        }
+    });
+
+    pauseButton.textContent = paused ? "Play" : "Pause";
+
+    showSlide(0);
+    startSlideshow();
+
+});
+
