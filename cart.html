@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>LootStop | Shopping Cart</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+
+    <style>
+        .navbar .brand {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 22px;
+            font-weight: normal;
+        }
+
+        @media (max-width: 768px) {
+            .navbar .brand {
+                font-size: 18px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <a href="index.html" class="brand">
+                LOOTSTOP
+            </a>
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+
+                <li>
+                    <a href="products.html">Categories</a>
+                </li>
+
+                <li>
+                    <a href="https://www.facebook.com/share/19xwjAKRzJ/?mibextid=wwXIfr"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Follow Us
+                    </a>
+                </li>
+
+                <li>
+                    <a href="contact.html">Contact Us</a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- Shopping Cart Header -->
+
+    <section class="products-hero">
+
+        <h1>YOUR SHOPPING CART</h1>
+
+        <p>Review your products before checkout.</p>
+
+    </section>
+
+    <!-- Shopping Cart -->
+
+    <main class="cart-container">
+
+        <section class="cart-products">
+
+            <h2>YOUR ITEMS</h2>
+
+            <div id="cart-items"></div>
+
+            <div id="empty-cart" hidden>
+
+                <h3>Your cart is empty.</h3>
+
+                <p>Discover your next gaming adventure!</p>
+
+                <a href="products.html" class="btn">
+                    EXPLORE PRODUCTS
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Order Summary -->
+
+        <aside class="cart-summary">
+
+            <h2>ORDER SUMMARY</h2>
+
+            <div class="cart-summary-row">
+
+                <span>Items</span>
+
+                <span id="summary-count">0</span>
+
+            </div>
+
+            <div class="cart-summary-row">
+
+                <span>Subtotal</span>
+
+                <span id="cart-subtotal">$0.00</span>
+
+            </div>
+
+            <div class="cart-summary-row">
+
+                <span>Shipping</span>
+
+                <span>Not calculated</span>
+
+            </div>
+
+            <div class="cart-summary-row">
+
+                <span>Sales Tax</span>
+
+                <span>Not calculated</span>
+
+            </div>
+
+            <div class="cart-summary-total">
+
+                <span>Subtotal</span>
+
+                <span id="cart-total">$0.00</span>
+
+            </div>
+
+            <button type="button"
+                    class="checkout-button"
+                    disabled>
+
+                PROCEED TO CHECKOUT
+
+            </button>
+
+            <p class="checkout-note">
+                Checkout coming soon.
+            </p>
+
+            <button type="button"
+                    id="clear-cart"
+                    class="clear-cart-button">
+
+                CLEAR CART
+
+            </button>
+
+            <a href="products.html"
+               class="continue-shopping">
+
+                Continue Shopping
+
+            </a>
+
+            <p id="cart-status" role="status"></p>
+
+        </aside>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>LOOTSTOP | BUY • SELL • TRADE</p>
+
+        <p>&copy; 2026 LootStop. All Rights Reserved.</p>
+
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
