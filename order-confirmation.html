@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>LootStop | Order Confirmation</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+
+    <style>
+        .navbar .brand {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 22px;
+            font-weight: normal;
+        }
+
+        @media (max-width: 768px) {
+            .navbar .brand {
+                font-size: 18px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <nav class="navbar">
+
+            <a href="index.html" class="brand">
+                LOOTSTOP
+            </a>
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+
+                <li>
+                    <a href="products.html">Categories</a>
+                </li>
+
+                <li>
+                    <a href="https://www.facebook.com/share/19xwjAKRzJ/?mibextid=wwXIfr"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Follow Us
+                    </a>
+                </li>
+
+                <li>
+                    <a href="contact.html">Contact Us</a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- Order Confirmation -->
+
+    <main class="confirmation-container">
+
+        <div id="confirmation-icon"
+             class="confirmation-icon">
+            &#8987;
+        </div>
+
+        <h1 id="confirmation-title">
+            VERIFYING YOUR PAYMENT
+        </h1>
+
+        <p id="confirmation-message"
+           role="status">
+
+            Please wait while we verify your payment.
+
+        </p>
+
+        <!-- Verified Order Details -->
+
+        <section id="order-details"
+                 class="order-details"
+                 hidden>
+
+            <h2>ORDER DETAILS</h2>
+
+            <div class="order-detail-row">
+
+                <span>Order Number</span>
+
+                <span id="order-number">--</span>
+
+            </div>
+
+            <div class="order-detail-row">
+
+                <span>Payment Status</span>
+
+                <span id="order-status">--</span>
+
+            </div>
+
+            <div class="order-detail-row">
+
+                <span>Payment Method</span>
+
+                <span>Stripe</span>
+
+            </div>
+
+            <div class="order-detail-row">
+
+                <span>Environment</span>
+
+                <span>Sandbox</span>
+
+            </div>
+
+            <div class="order-detail-total">
+
+                <span>Amount Paid</span>
+
+                <span id="order-amount">$0.00</span>
+
+            </div>
+
+        </section>
+
+        <!-- Navigation Buttons -->
+
+        <div class="confirmation-buttons">
+
+            <a href="products.html" class="btn">
+                CONTINUE SHOPPING
+            </a>
+
+            <a href="index.html"
+               class="confirmation-home">
+                RETURN TO HOME
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer>
+
+        <p>LOOTSTOP | BUY • SELL • TRADE</p>
+
+        <p>&copy; 2026 LootStop. All Rights Reserved.</p>
+
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
