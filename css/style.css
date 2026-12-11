@@ -1217,3 +1217,121 @@ footer {
 }
 
 
+/* LOOTSTOP - GLOBAL SEARCH */
+
+.global-search {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 25px 20px;
+    text-align: center;
+}
+
+.global-search h2 {
+    color: #F2C14E;
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.global-search-input {
+    width: 100%;
+    max-width: 700px;
+    padding: 15px 20px;
+    background-color: #18182B;
+    color: #F5F0E8;
+    border: 2px solid #168CFF;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+    outline: none;
+}
+
+.global-search-input:focus {
+    box-shadow: 0 0 15px rgba(22, 140, 255, 0.5);
+}
+
+.global-search-status {
+    color: #AAAAAA;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+.global-search-results {
+    display: grid;
+    gap: 12px;
+    max-width: 700px;
+    margin: auto;
+}
+
+.global-result {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 15px;
+    background-color: #25204A;
+    border: 1px solid #168CFF;
+    border-radius: 8px;
+    text-decoration: none;
+    text-align: left;
+    color: #F5F0E8;
+    transition: box-shadow 0.3s ease;
+}
+
+.global-result:hover {
+    box-shadow: 0 0 15px rgba(22, 140, 255, 0.5);
+}
+
+.global-result img {
+    width: 85px;
+    height: 100px;
+    object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 5px;
+}
+
+.global-result-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.global-result h3 {
+    color: #F2C14E;
+    font-size: 18px;
+}
+
+.global-result p {
+    font-size: 14px;
+}
+
+.global-result-price {
+    color: #168CFF;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+
+    .global-result {
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .global-result img {
+        width: 65px;
+        height: 85px;
+    }
+
+    .global-result h3 {
+        font-size: 16px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .global-result {
+        transition: none;
+    }
+
+}
+
+
+
