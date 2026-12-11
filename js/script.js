@@ -1344,6 +1344,161 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
+// LOOTSTOP - Shipping Calculator
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const destination = document.getElementById(
+        "shipping-destination"
+    );
+
+    const method = document.getElementById(
+        "shipping-method"
+    );
+
+    const zipCode = document.getElementById(
+        "shipping-zip"
+    );
+
+    const shippingCost = document.getElementById(
+        "shipping-cost"
+    );
+
+    const subtotalElement = document.getElementById(
+        "cart-subtotal"
+    );
+
+    const totalElement = document.getElementById(
+        "cart-total"
+    );
+
+    if (!destination || !method || !zipCode ||
+        !shippingCost || !subtotalElement || !totalElement) {
+        return;
+    }
+
+    // Temporary shipping rates in cents
+
+    const shippingRates = {
+
+        pr: {
+            standard: 599,
+            priority: 1099
+        },
+
+        us: {
+            standard: 999,
+            priority: 1599
+        }
+
+    };
+
+    // Format currency
+
+    function formatPrice(cents) {
+
+        return new Intl.NumberFormat("en-US", {
+
+            style: "currency",
+            currency: "USD"
+
+        }).format(cents / 100);
+
+    }
+
+    // Calculate shipping and estimated total
+
+    function calculateShipping() {
+
+        const subtotal = Math.round(
+
+            Number(
+                subtotalElement.textContent
+                    .replace(/[^0-9.]/g, "")
+            ) * 100
+
+        );
+
+        let shipping = 0;
+
+        if (subtotal > 0) {
+
+            shipping =
+                shippingRates[destination.value][method.value];
+
+        }
+
+        shippingCost.textContent =
+            formatPrice(shipping);
+
+        totalElement.textContent =
+            formatPrice(subtotal + shipping);
+
+    }
+
+    // Update shipping method prices
+
+    function updateShippingOptions() {
+
+        const rates = shippingRates[destination.value];
+
+        method.options[0].textContent =
+            "Standard Shipping - " +
+            formatPrice(rates.standard);
+
+        method.options[1].textContent =
+            "Priority Shipping - " +
+            formatPrice(rates.priority);
+
+        calculateShipping();
+
+    }
+
+    // Destination and shipping method changes
+
+    destination.addEventListener(
+        "change",
+        updateShippingOptions
+    );
+
+    method.addEventListener(
+        "change",
+        calculateShipping
+    );
+
+    // Allow only numbers in ZIP Code
+
+    zipCode.addEventListener("input", function () {
+
+        zipCode.value = zipCode.value
+            .replace(/[^0-9]/g, "")
+            .slice(0, 5);
+
+    });
+
+    // Recalculate when products are removed
+
+    const observer = new MutationObserver(function () {
+
+        calculateShipping();
+
+    });
+
+    observer.observe(subtotalElement, {
+
+        childList: true,
+        characterData: true,
+        subtree: true
+
+    });
+
+    // Initial calculation
+
+    updateShippingOptions();
+
+});
+
+
 
 
 
