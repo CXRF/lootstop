@@ -378,3 +378,49 @@
         transform: none;
     }
 }
+/* ========================================
+   LOOTSTOP - RETRO ARCADE BRAND
+======================================== */
+
+.brand {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 24px;
+    font-weight: normal;
+    color: #168CFF;
+    letter-spacing: 1px;
+    text-decoration: none;
+
+    text-shadow:
+        3px 3px 0 #073C78,
+        0 0 12px rgba(22, 140, 255, 0.4);
+
+    transition: color 0.3s ease,
+                text-shadow 0.3s ease,
+                transform 0.3s ease;
+}
+
+/* Arcade Hover Effect */
+
+.brand:hover {
+    color: #F2C14E;
+
+    text-shadow:
+        3px 3px 0 #805000,
+        0 0 20px rgba(242, 193, 78, 0.6);
+
+    transform: translateY(-2px);
+}
+
+/* Mobile Brand Size */
+
+@media (max-width: 768px) {
+    .brand {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .brand {
+        font-size: 16px;
+    }
+}
