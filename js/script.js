@@ -842,5 +842,247 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
+// LOOTSTOP - Shopping Cart System
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const storageKey = "lootstopCart";
+
+    let cart = [];
+
+    // Load saved shopping cart
+
+    try {
+
+        const savedCart = JSON.parse(
+            localStorage.getItem(storageKey) || "[]"
+        );
+
+        if (Array.isArray(savedCart)) {
+            cart = savedCart;
+        }
+
+    } catch (error) {
+
+        console.warn("Could not load shopping cart.");
+
+    }
+
+    // Create shopping cart icon
+
+    const navbar = document.querySelector(".nav-links");
+
+    if (navbar) {
+
+        const cartItem = document.createElement("li");
+
+        cartItem.innerHTML = `
+            <a href="cart.html" class="cart-link"
+               aria-label="Shopping cart">
+                &#128722; Cart
+                <span class="cart-count">0</span>
+            </a>
+        `;
+
+        navbar.appendChild(cartItem);
+
+    }
+
+    // Update shopping cart counter
+
+    function updateCartCount() {
+
+        const total = cart.reduce(function (sum, product) {
+            return sum + product.quantity;
+        }, 0);
+
+        document.querySelectorAll(".cart-count")
+            .forEach(function (counter) {
+                counter.textContent = total;
+            });
+
+    }
+
+    // Save shopping cart
+
+    function saveCart() {
+
+        try {
+
+            localStorage.setItem(
+                storageKey,
+                JSON.stringify(cart)
+            );
+
+            updateCartCount();
+
+            return true;
+
+        } catch (error) {
+
+            console.warn("Could not save shopping cart.");
+
+            return false;
+
+        }
+
+    }
+
+    // Product notification
+
+    const notification = document.createElement("div");
+
+    notification.className = "cart-notification";
+    notification.setAttribute("role", "status");
+    notification.hidden = true;
+
+    document.body.appendChild(notification);
+
+    let notificationTimer;
+
+    function showNotification(message) {
+
+        notification.textContent = message;
+        notification.hidden = false;
+
+        clearTimeout(notificationTimer);
+
+        notificationTimer = setTimeout(function () {
+            notification.hidden = true;
+        }, 2500);
+
+    }
+
+    // Identify the current page
+
+    const currentPage =
+        window.location.pathname.split("/").pop();
+
+    const pageHeading = document.querySelector(
+        ".products-hero h1"
+    );
+
+    const platform = pageHeading
+        ? pageHeading.textContent.trim()
+        : "";
+
+    // Add buttons to products
+
+    const cards = document.querySelectorAll(".product-card");
+
+    cards.forEach(function (card) {
+
+        const nameElement = card.querySelector("h3");
+
+        const priceElement = card.querySelector(
+            ".price, h4"
+        );
+
+        const imageElement = card.querySelector("img");
+
+        const ebayButton = card.querySelector(
+            'a[href*="ebay.com"]'
+        );
+
+        if (!nameElement || !priceElement || !ebayButton) {
+            return;
+        }
+
+        const price = Number(
+            priceElement.textContent.replace(/[^0-9.]/g, "")
+        );
+
+        if (!Number.isFinite(price) || price <= 0) {
+            return;
+        }
+
+        const name = nameElement.textContent.trim();
+
+        const product = {
+
+            id: currentPage + ":" + name,
+
+            name: name,
+
+            price: price,
+
+            image: imageElement
+                ? imageElement.getAttribute("src")
+                : "",
+
+            platform: platform,
+
+            page: currentPage,
+
+            quantity: 1
+
+        };
+
+        const button = document.createElement("button");
+
+        button.className = "add-to-cart";
+        button.type = "button";
+        button.textContent = "ADD TO CART";
+
+        ebayButton.before(button);
+
+        button.addEventListener("click", function () {
+
+            const existingProduct = cart.find(
+                function (item) {
+                    return item.id === product.id;
+                }
+            );
+
+            // Temporary limit for pre-owned inventory
+
+            if (existingProduct) {
+
+                showNotification(
+                    "This product is already in your cart."
+                );
+
+                return;
+
+            }
+
+            cart.push({ ...product });
+
+            if (!saveCart()) {
+
+                cart.pop();
+
+                showNotification(
+                    "Unable to save your cart."
+                );
+
+                return;
+
+            }
+
+            showNotification(
+                name + " added to your cart!"
+            );
+
+            button.textContent = "ADDED TO CART";
+            button.disabled = true;
+
+            setTimeout(function () {
+
+                button.textContent = "ADD TO CART";
+                button.disabled = false;
+
+            }, 1500);
+
+        });
+
+    });
+
+    updateCartCount();
+
+});
+
+
+
 
 
