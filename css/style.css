@@ -835,3 +835,27 @@ footer {
         transform: none;
     }
 }
+
+/* LOOTSTOP - SCROLL ANIMATIONS */
+
+.scroll-reveal {
+    opacity: 0;
+    translate: 0 20px;
+    transition: opacity 0.6s ease,
+                translate 0.6s ease,
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.scroll-reveal.visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-reveal {
+        opacity: 1;
+        translate: none;
+        transition: none;
+    }
+}
