@@ -791,3 +791,47 @@ footer {
         padding: 40px 6%;
     }
 }
+
+/* LOOTSTOP - GAMING HOVER EFFECTS */
+
+.product-card,
+.value-card,
+.gallery-card {
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.product-card:hover,
+.value-card:hover,
+.gallery-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 22px rgba(22, 140, 255, 0.5);
+}
+
+.btn,
+.ebay-button,
+.contact-button {
+    transition: background-color 0.3s ease,
+                color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.btn:hover,
+.ebay-button:hover,
+.contact-button:hover {
+    box-shadow: 0 0 15px rgba(22, 140, 255, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .product-card,
+    .value-card,
+    .gallery-card {
+        transition: none;
+    }
+
+    .product-card:hover,
+    .value-card:hover,
+    .gallery-card:hover {
+        transform: none;
+    }
+}
