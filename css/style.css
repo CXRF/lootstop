@@ -859,3 +859,39 @@ footer {
         transition: none;
     }
 }
+
+/* LOOTSTOP - BACK AND HOME BUTTONS */
+
+.page-navigation {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 30px 20px;
+}
+
+.page-nav-button {
+    display: inline-block;
+    padding: 12px 25px;
+    border: 2px solid #168CFF;
+    border-radius: 6px;
+    color: #168CFF;
+    background-color: transparent;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s ease,
+                color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.page-nav-home {
+    background-color: #168CFF;
+    color: white;
+}
+
+.page-nav-button:hover {
+    background-color: #F2C14E;
+    border-color: #F2C14E;
+    color: #101020;
+    box-shadow: 0 0 15px rgba(242, 193, 78, 0.4);
+}
