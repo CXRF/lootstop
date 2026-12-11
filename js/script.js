@@ -525,4 +525,322 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
+// LOOTSTOP - Global Product Search
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const currentPage =
+        window.location.pathname.split("/").pop();
+
+    const isHome =
+        currentPage === "" || currentPage === "index.html";
+
+    const isCategories =
+        currentPage === "products.html";
+
+    if (!isHome && !isCategories) {
+        return;
+    }
+
+    const hero = document.querySelector(
+        isHome ? ".hero" : ".products-hero"
+    );
+
+    if (!hero) {
+        return;
+    }
+
+    // Remove local search from Categories
+
+    const localSearch = document.querySelector(".live-search");
+    const localEmpty = document.querySelector(".live-search-empty");
+
+    if (localSearch) {
+        localSearch.remove();
+    }
+
+    if (localEmpty) {
+        localEmpty.remove();
+    }
+
+    // LootStop inventory pages
+
+    const inventoryPages = [
+
+        // Retro Video Games
+
+        "playstation-1.html",
+        "playstation-2.html",
+        "playstation-3.html",
+        "nintendo-nes.html",
+        "super-nintendo.html",
+        "nintendo-64.html",
+        "nintendo-gamecube.html",
+        "nintendo-wii.html",
+        "atari-2600.html",
+        "sega-genesis.html",
+        "sega-dreamcast.html",
+        "xbox-original.html",
+        "xbox-360.html",
+
+        // Modern Video Games
+
+        "playstation-4.html",
+        "playstation-5.html",
+        "nintendo-switch.html",
+        "nintendo-switch-2.html",
+        "xbox-one.html",
+        "xbox-series-x.html",
+
+        // Consoles and Accessories
+
+        "retro-consoles.html",
+        "modern-consoles.html",
+        "handhelds.html",
+        "headsets.html",
+        "controllers.html"
+
+    ];
+
+    // Create global search
+
+    const search = document.createElement("section");
+
+    search.className = "global-search";
+
+    search.innerHTML = `
+        <h2>FIND YOUR NEXT GAME</h2>
+
+        <input
+            type="search"
+            class="global-search-input"
+            placeholder="Search games, consoles, accessories..."
+            aria-label="Search all LootStop products"
+            autocomplete="off">
+
+        <p class="global-search-status"
+           aria-live="polite"></p>
+
+        <div class="global-search-results"></div>
+    `;
+
+    hero.after(search);
+
+    const input = search.querySelector(".global-search-input");
+    const status = search.querySelector(".global-search-status");
+    const results = search.querySelector(".global-search-results");
+
+    let inventoryPromise = null;
+    let failedPages = 0;
+
+    // Load products from existing HTML pages
+
+    async function loadInventory() {
+
+        failedPages = 0;
+
+        const pageResults = await Promise.all(
+
+            inventoryPages.map(async function (page) {
+
+                try {
+
+                    const response = await fetch(page);
+
+                    if (!response.ok) {
+                        throw new Error("Page unavailable");
+                    }
+
+                    const html = await response.text();
+
+                    const doc = new DOMParser().parseFromString(
+                        html, "text/html"
+                    );
+
+                    const heading =
+                        doc.querySelector(".products-hero h1");
+
+                    const platform = heading
+                        ? heading.textContent.trim()
+                        : page.replace(".html", "")
+                              .replace(/-/g, " ");
+
+                    const cards =
+                        doc.querySelectorAll(".product-card");
+
+                    return Array.from(cards).map(function (card) {
+
+                        const name = card.querySelector("h3");
+                        const image = card.querySelector("img");
+                        const price = card.querySelector(".price, h4");
+
+                        return {
+                            name: name ? name.textContent.trim() : "",
+                            image: image ? image.getAttribute("src") : "",
+                            price: price ? price.textContent.trim() : "",
+                            platform: platform,
+                            description: card.textContent,
+                            page: page
+                        };
+
+                    }).filter(function (product) {
+                        return product.name !== "";
+                    });
+
+                } catch (error) {
+
+                    failedPages++;
+
+                    console.warn(
+                        "Could not load inventory:", page
+                    );
+
+                    return [];
+
+                }
+
+            })
+
+        );
+
+        return pageResults.flat();
+
+    }
+
+    // Recognize common gaming abbreviations
+
+    function normalize(text) {
+
+        return text.toLowerCase()
+
+            .replace(/\bgta\b/g, "grand theft auto")
+            .replace(/\bps([1-5])\b/g, "playstation $1")
+            .replace(/\bsnes\b/g, "super nintendo")
+            .replace(/\bn64\b/g, "nintendo 64")
+            .replace(/\bgba\b/g, "game boy advance")
+            .replace(/\bnes\b/g, "nintendo nes")
+
+            .replace(/[^a-z0-9\s]/g, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+
+    }
+
+    // Display matching products
+
+    async function searchProducts() {
+
+        const originalQuery = input.value;
+        const query = normalize(originalQuery);
+
+        results.replaceChildren();
+
+        if (query.length < 2) {
+
+            status.textContent = "";
+
+            return;
+
+        }
+
+        status.textContent = "Searching LootStop...";
+
+        if (!inventoryPromise) {
+            inventoryPromise = loadInventory();
+        }
+
+        const inventory = await inventoryPromise;
+
+        // Ignore outdated searches
+
+        if (input.value !== originalQuery) {
+            return;
+        }
+
+        const words = query.split(" ");
+
+        const matches = inventory.filter(function (product) {
+
+            const productText = normalize(
+
+                product.name + " " +
+                product.platform + " " +
+                product.description + " " +
+                product.page
+
+            );
+
+            return words.every(function (word) {
+                return productText.includes(word);
+            });
+
+        });
+
+        status.textContent =
+            matches.length + " products found";
+
+        if (matches.length > 20) {
+            status.textContent += " — showing first 20";
+        }
+
+        if (failedPages > 0) {
+            status.textContent +=
+                " — some inventory pages could not be loaded";
+        }
+
+        matches.slice(0, 20).forEach(function (product) {
+
+            const result = document.createElement("a");
+
+            result.className = "global-result";
+            result.href = product.page;
+
+            if (product.image) {
+
+                const image = document.createElement("img");
+
+                image.src = product.image;
+                image.alt = product.name;
+                image.loading = "lazy";
+
+                result.appendChild(image);
+
+            }
+
+            const info = document.createElement("div");
+            info.className = "global-result-info";
+
+            const name = document.createElement("h3");
+            name.textContent = product.name;
+
+            const platform = document.createElement("p");
+            platform.textContent = product.platform;
+
+            const price = document.createElement("p");
+            price.className = "global-result-price";
+            price.textContent = product.price;
+
+            info.append(name, platform, price);
+            result.appendChild(info);
+            results.appendChild(result);
+
+        });
+
+        if (matches.length === 0 && failedPages === 0) {
+
+            status.textContent =
+                "No products found. Try a different search.";
+
+        }
+
+    }
+
+    // Search while typing
+
+    input.addEventListener("input", searchProducts);
+
+});
+
+
+
 
