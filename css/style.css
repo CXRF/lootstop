@@ -1159,3 +1159,61 @@ footer {
 
 }
 
+
+/* LOOTSTOP - LIVE PRODUCT SEARCH */
+
+.live-search {
+    max-width: 1000px;
+    margin: 30px auto 0;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.live-search-input {
+    width: 100%;
+    max-width: 600px;
+    padding: 15px 20px;
+    background-color: #18182B;
+    color: #F5F0E8;
+    border: 2px solid #168CFF;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+    outline: none;
+    transition: box-shadow 0.3s ease;
+}
+
+.live-search-input:focus {
+    box-shadow: 0 0 15px rgba(22, 140, 255, 0.5);
+}
+
+.live-search-input::placeholder {
+    color: #9999AA;
+}
+
+.live-search-count {
+    color: #AAAAAA;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.live-search-empty {
+    text-align: center;
+    color: #F2C14E;
+    padding: 30px 20px;
+    font-size: 18px;
+}
+
+.product-card.search-hidden,
+.product-section.search-hidden,
+.live-search-empty[hidden] {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .live-search-input {
+        transition: none;
+    }
+}
+
+
