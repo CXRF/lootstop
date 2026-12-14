@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -35,87 +34,14 @@
         <h2>Xbox Series X Video Games</h2>
         <p>Explore our collection of popular Xbox Series X titles.</p>
 
-        <div class="product-grid">
+        <!-- Dynamic Product Catalog -->
+        <div class="product-grid"
+             id="dynamic-catalog"
+             data-category="Video Games"
+             data-platform="Xbox Series X"
+             aria-live="polite">
 
-            <!-- Halo Infinite -->
-            <div class="product-card">
-                <img src="images/xsx-halo-infinite.jpeg"
-                     alt="Halo Infinite Xbox Series X"
-                     class="product-image">
-
-                <h3>Halo Infinite</h3>
-                <p>Condition: Pre-Owned</p>
-                <h4>$24.99</h4>
-
-                <a href="https://www.ebay.com/usr/lootstopstore"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn">VIEW ON EBAY</a>
-            </div>
-
-            <!-- Forza Horizon 5 -->
-            <div class="product-card">
-                <img src="images/xsx-forza-horizon-5.jpeg"
-                     alt="Forza Horizon 5 Xbox Series X"
-                     class="product-image">
-
-                <h3>Forza Horizon 5</h3>
-                <p>Condition: Pre-Owned</p>
-                <h4>$34.99</h4>
-
-                <a href="https://www.ebay.com/usr/lootstopstore"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn">VIEW ON EBAY</a>
-            </div>
-
-            <!-- Starfield -->
-            <div class="product-card">
-                <img src="images/xsx-starfield.jpeg"
-                     alt="Starfield Xbox Series X"
-                     class="product-image">
-
-                <h3>Starfield</h3>
-                <p>Condition: Pre-Owned</p>
-                <h4>$29.99</h4>
-
-                <a href="https://www.ebay.com/usr/lootstopstore"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn">VIEW ON EBAY</a>
-            </div>
-
-            <!-- Hogwarts Legacy -->
-            <div class="product-card">
-                <img src="images/xsx-hogwarts-legacy.jpeg"
-                     alt="Hogwarts Legacy Xbox Series X"
-                     class="product-image">
-
-                <h3>Hogwarts Legacy</h3>
-                <p>Condition: Pre-Owned</p>
-                <h4>$29.99</h4>
-
-                <a href="https://www.ebay.com/usr/lootstopstore"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn">VIEW ON EBAY</a>
-            </div>
-
-            <!-- Elden Ring -->
-            <div class="product-card">
-                <img src="images/xsx-elden-ring.jpeg"
-                     alt="Elden Ring Xbox Series X"
-                     class="product-image">
-
-                <h3>Elden Ring</h3>
-                <p>Condition: Pre-Owned</p>
-                <h4>$39.99</h4>
-
-                <a href="https://www.ebay.com/usr/lootstopstore"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn">VIEW ON EBAY</a>
-            </div>
+            <p>Loading products...</p>
 
         </div>
     </section>
@@ -137,6 +63,7 @@
     </footer>
 
     <script src="js/script.js"></script>
+    <script src="js/catalog.js"></script>
 
 </body>
 </html>
