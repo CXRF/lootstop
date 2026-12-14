@@ -1,6 +1,6 @@
 // ==========================================
 // LOOTSTOP - DYNAMIC PRODUCT CATALOG
-// Version 1.0
+// Version 1.1
 // ==========================================
 
 const LOOTSTOP_API = "https://api.lootstop.xyz/products";
@@ -17,6 +17,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const category = catalog.dataset.category || "";
     const platform = catalog.dataset.platform || "";
+
+    // MULTIPLE PLATFORM SUPPORT
+
+    const platforms = (catalog.dataset.platforms || "")
+        .split(",")
+        .map(value => value.trim())
+        .filter(Boolean);
 
     catalog.textContent = "Loading products...";
 
@@ -38,6 +45,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         }
 
+        // PRODUCT FILTERING
+
         const products = data.products.filter(product => {
 
             const categoryMatch =
@@ -48,7 +57,13 @@ document.addEventListener("DOMContentLoaded", async () => {
                 !platform ||
                 product.platform === platform;
 
-            return categoryMatch && platformMatch;
+            const multiplePlatformsMatch =
+                platforms.length === 0 ||
+                platforms.includes(product.platform);
+
+            return categoryMatch &&
+                   platformMatch &&
+                   multiplePlatformsMatch;
 
         });
 
