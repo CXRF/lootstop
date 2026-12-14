@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -35,97 +34,14 @@
         <h2>Retro Consoles</h2>
         <p>Discover classic gaming systems that defined generations of players.</p>
 
-        <div class="product-grid">
+        <!-- Dynamic Product Catalog -->
+        <div class="product-grid"
+             id="dynamic-catalog"
+             data-category="Consoles"
+             data-platforms="NES,SNES,N64,GameCube,Wii,PS1,PS2,PS3,Genesis,Dreamcast,Atari 2600,Xbox,Xbox 360"
+             aria-live="polite">
 
-            <!-- Nintendo NES -->
-            <div class="product-card">
-                <img src="images/nintendo-nes.jpeg" alt="Nintendo NES Console" class="product-image">
-                <h3>Nintendo (NES)</h3>
-                <p>Rediscover classic 8-bit gaming with the original Nintendo Entertainment System.</p>
-                <h4>$89.99</h4>
-                <a href="https://www.ebay.com/usr/lootstopstore" target="_blank" class="btn">VIEW ON EBAY</a>
-            </div>
-
-            <!-- Super Nintendo -->
-            <div class="product-card">
-                <img src="images/super-nintendo.jpeg" alt="Super Nintendo SNES Console" class="product-image">
-                <h3>Super Nintendo (SNES)</h3>
-                <p>Relive the golden age of 16-bit gaming with timeless classics and iconic adventures.</p>
-                <h4>$79.99</h4>
-                <a href="https://www.ebay.com/usr/lootstopstore" target="_blank" class="btn">VIEW ON EBAY</a>
-            </div>
-
-            <!-- Nintendo 64 -->
-            <div class="product-card">
-                <img src="images/nintendo-64.jpeg" alt="Nintendo 64 Console" class="product-image">
-                <h3>Nintendo 64</h3>
-                <p>Enjoy classic 3D gaming and unforgettable adventures with this legendary Nintendo console.</p>
-                <h4>$89.99</h4>
-                <a href="https://www.ebay.com/usr/lootstopstore" target="_blank" class="btn">VIEW ON EBAY</a>
-            </div>
-
-            <!-- Nintendo GameCube -->
-            <div class="product-card">
-                <img src="images/nintendo-gamecube.jpeg" alt="Nintendo GameCube Console" class="product-image">
-                <h3>Nintendo GameCube</h3>
-                <p>Enjoy unforgettable Nintendo classics with this iconic gaming console.</p>
-                <h4>$99.99</h4>
-                <a href="https://www.ebay.com/usr/lootstopstore" target="_blank" class="btn">VIEW ON EBAY</a>
-            </div>
-
-            <!-- Nintendo Wii -->
-            <div class="product-card">
-                <img src="images/nintendo-wii.jpeg" alt="Nintendo Wii Console" class="product-image">
-                <h3>Nintendo Wii</h3>
-                <p>Enjoy motion-controlled gaming and fun experiences for the entire family.</p>
-                <h4>$69.99</h4>
-                <a href="https://www.ebay.com/usr/lootstopstore" target="_blank" class="btn">VIEW ON EBAY</a>
-            </div>
-
-            <!-- PlayStation 1 -->
-            <div class="product-card">
-                <img src="images/playstation-1.jpeg" alt="PlayStation 1 Console" class="product-image">
-                <h3>PlayStation 1</h3>
-                <p>Experience the original PlayStation and its unforgettable collection of classic games.</p>
-                <h4>$79.99</h4>
-                <a href="https://www.ebay.com/usr/lootstopstore" target="_blank" class="btn">VIEW ON EBAY</a>
-            </div>
-
-            <!-- PlayStation 2 -->
-            <div class="product-card">
-                <img src="images/playstation-2.jpeg" alt="PlayStation 2 Console" class="product-image">
-                <h3>PlayStation 2</h3>
-                <p>Explore a legendary gaming console with a massive collection of popular video games.</p>
-                <h4>$99.99</h4>
-                <a href="https://www.ebay.com/usr/lootstopstore" target="_blank" class="btn">VIEW ON EBAY</a>
-            </div>
-
-            <!-- Sega Genesis -->
-            <div class="product-card">
-                <img src="images/sega-genesis.jpeg" alt="Sega Genesis Console" class="product-image">
-                <h3>Sega Genesis</h3>
-                <p>Experience classic Sega gaming with legendary titles and retro entertainment.</p>
-                <h4>$69.99</h4>
-                <a href="https://www.ebay.com/usr/lootstopstore" target="_blank" class="btn">VIEW ON EBAY</a>
-            </div>
-
-            <!-- Sega Dreamcast -->
-            <div class="product-card">
-                <img src="images/sega-dreamcast.jpeg" alt="Sega Dreamcast Console" class="product-image">
-                <h3>Sega Dreamcast</h3>
-                <p>Discover Sega's final home console and enjoy its unique collection of classic games.</p>
-                <h4>$119.99</h4>
-                <a href="https://www.ebay.com/usr/lootstopstore" target="_blank" class="btn">VIEW ON EBAY</a>
-            </div>
-
-            <!-- Atari 2600 -->
-            <div class="product-card">
-                <img src="images/atari-2600.jpeg" alt="Atari 2600 Console" class="product-image">
-                <h3>Atari 2600</h3>
-                <p>Travel back to the early days of home video gaming with this iconic Atari console.</p>
-                <h4>$79.99</h4>
-                <a href="https://www.ebay.com/usr/lootstopstore" target="_blank" class="btn">VIEW ON EBAY</a>
-            </div>
+            <p>Loading products...</p>
 
         </div>
     </section>
@@ -134,7 +50,10 @@
     <section class="product-contact">
         <h2>Looking for something else?</h2>
         <p>Explore our other gaming categories and discover more products.</p>
-        <a href="products.html" class="btn">BACK TO CATEGORIES</a>
+
+        <a href="products.html" class="btn">
+            BACK TO CATEGORIES
+        </a>
     </section>
 
     <!-- Footer -->
@@ -144,6 +63,7 @@
     </footer>
 
     <script src="js/script.js"></script>
+    <script src="js/catalog.js"></script>
 
 </body>
 </html>
