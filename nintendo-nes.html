@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -35,87 +34,14 @@
         <h2>Nintendo Entertainment System Games</h2>
         <p>Explore our collection of original Nintendo classics.</p>
 
-        <div class="product-grid">
+        <!-- Dynamic Product Catalog -->
+        <div class="product-grid"
+             id="dynamic-catalog"
+             data-category="Video Games"
+             data-platform="NES"
+             aria-live="polite">
 
-            <!-- Super Mario Bros. -->
-            <div class="product-card">
-                <img src="images/nes-super-mario-bros.jpeg"
-                     alt="Super Mario Bros NES"
-                     class="product-image">
-
-                <h3>Super Mario Bros.</h3>
-                <p>Condition: Pre-Owned</p>
-                <h4>$14.99</h4>
-
-                <a href="https://www.ebay.com/usr/lootstopstore"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn">VIEW ON EBAY</a>
-            </div>
-
-            <!-- Super Mario Bros. 3 -->
-            <div class="product-card">
-                <img src="images/nes-super-mario-bros-3.jpeg"
-                     alt="Super Mario Bros 3 NES"
-                     class="product-image">
-
-                <h3>Super Mario Bros. 3</h3>
-                <p>Condition: Pre-Owned</p>
-                <h4>$24.99</h4>
-
-                <a href="https://www.ebay.com/usr/lootstopstore"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn">VIEW ON EBAY</a>
-            </div>
-
-            <!-- The Legend of Zelda -->
-            <div class="product-card">
-                <img src="images/nes-legend-of-zelda.jpeg"
-                     alt="The Legend of Zelda NES"
-                     class="product-image">
-
-                <h3>The Legend of Zelda</h3>
-                <p>Condition: Pre-Owned</p>
-                <h4>$34.99</h4>
-
-                <a href="https://www.ebay.com/usr/lootstopstore"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn">VIEW ON EBAY</a>
-            </div>
-
-            <!-- Duck Hunt -->
-            <div class="product-card">
-                <img src="images/nes-duck-hunt.jpeg"
-                     alt="Duck Hunt NES"
-                     class="product-image">
-
-                <h3>Duck Hunt</h3>
-                <p>Condition: Pre-Owned</p>
-                <h4>$9.99</h4>
-
-                <a href="https://www.ebay.com/usr/lootstopstore"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn">VIEW ON EBAY</a>
-            </div>
-
-            <!-- Contra -->
-            <div class="product-card">
-                <img src="images/nes-contra.jpeg"
-                     alt="Contra NES"
-                     class="product-image">
-
-                <h3>Contra</h3>
-                <p>Condition: Pre-Owned</p>
-                <h4>$39.99</h4>
-
-                <a href="https://www.ebay.com/usr/lootstopstore"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn">VIEW ON EBAY</a>
-            </div>
+            <p>Loading products...</p>
 
         </div>
     </section>
@@ -137,6 +63,7 @@
     </footer>
 
     <script src="js/script.js"></script>
+    <script src="js/catalog.js"></script>
 
 </body>
 </html>
