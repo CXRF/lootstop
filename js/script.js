@@ -1711,6 +1711,86 @@ if (/^[1-9]\d{7,14}$/.test(phone)) {
 
 });
 
+// ==========================================
+// LOOTSTOP - DYNAMIC PROCESSING TIME
+// Version 1.0
+// ==========================================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const processingElement = document.getElementById(
+        "cart-processing-time"
+    );
+
+    if (!processingElement) return;
+
+    async function loadProcessingTime() {
+
+        processingElement.textContent =
+            "Loading processing time...";
+
+        try {
+
+            if (!window.LootStopSettings) {
+
+                throw new Error(
+                    "Store settings unavailable."
+                );
+
+            }
+
+            const settings =
+                await window.LootStopSettings.getSettings(true);
+
+            const days = settings.processing_days;
+
+            if (
+                !Number.isInteger(days) ||
+                days < 1 ||
+                days > 30
+            ) {
+
+                throw new Error(
+                    "Invalid processing time."
+                );
+
+            }
+
+            processingElement.textContent =
+                `Estimated processing time: ${days} ` +
+                `${days === 1 ? "business day" : "business days"}.`;
+
+        } catch (error) {
+
+            console.error(
+                "LOOTSTOP PROCESSING ERROR:",
+                error.message
+            );
+
+            processingElement.textContent =
+                "Processing time temporarily unavailable.";
+
+        }
+
+    }
+
+    const refreshButton = document.getElementById(
+        "refresh-cart"
+    );
+
+    if (refreshButton) {
+
+        refreshButton.addEventListener(
+            "click",
+            loadProcessingTime
+        );
+
+    }
+
+    loadProcessingTime();
+
+});
+
 
 
 
