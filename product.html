@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LootStop | Product Details</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header>
+        <nav class="navbar">
+
+            <a href="index.html" class="brand">LOOTSTOP</a>
+
+            <ul class="nav-links">
+
+                <li><a href="index.html">Home</a></li>
+
+                <li><a href="products.html">Categories</a></li>
+
+                <li>
+                    <a href="https://www.facebook.com/share/19xwjAKRzJ/?mibextid=wwXIfr"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Follow Us
+                    </a>
+                </li>
+
+                <li><a href="contact.html">Contact Us</a></li>
+
+            </ul>
+
+        </nav>
+    </header>
+
+    <!-- Product Header -->
+
+    <section class="products-hero">
+
+        <h1>PRODUCT DETAILS</h1>
+
+        <h2>Discover your next gaming adventure!</h2>
+
+    </section>
+
+    <!-- Dynamic Product Details -->
+
+    <main class="product-details-section">
+
+        <div id="product-status"
+             class="product-status"
+             role="status"
+             aria-live="polite">
+
+            Loading product...
+
+        </div>
+
+        <div id="product-details"
+             class="product-details-container"
+             hidden>
+
+            <!-- Product Image -->
+
+            <div class="product-details-image">
+
+                <img id="product-image"
+                     alt="Product image"
+                     hidden>
+
+                <div id="product-image-placeholder"
+                     class="product-image-placeholder">
+
+                    No image available
+
+                </div>
+
+            </div>
+
+            <!-- Product Information -->
+
+            <div class="product-details-info">
+
+                <h1 id="product-name"></h1>
+
+                <p class="product-sku">
+                    SKU: <span id="product-sku"></span>
+                </p>
+
+                <p>
+                    Category: <span id="product-category"></span>
+                </p>
+
+                <p>
+                    Platform: <span id="product-platform"></span>
+                </p>
+
+                <p>
+                    Condition: <span id="product-condition"></span>
+                </p>
+
+                <h2 id="product-price"
+                    class="product-details-price">
+                </h2>
+
+                <p id="product-stock"
+                   class="product-stock"
+                   aria-live="polite">
+                </p>
+
+                <!-- Product Description -->
+
+                <div class="product-description">
+
+                    <h3>Product Description</h3>
+
+                    <p id="product-description"></p>
+
+                </div>
+
+                <!-- Quantity Selector -->
+
+                <div class="product-quantity">
+
+                    <label for="product-quantity">
+                        Quantity:
+                    </label>
+
+                    <input type="number"
+                           id="product-quantity"
+                           min="1"
+                           max="1"
+                           step="1"
+                           value="1"
+                           disabled>
+
+                </div>
+
+                <!-- Shopping Cart -->
+
+                <button type="button"
+                        id="add-to-cart"
+                        class="add-to-cart-button"
+                        disabled>
+
+                    ADD TO CART
+
+                </button>
+
+                <p id="cart-message"
+                   role="status"
+                   aria-live="polite">
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Navigation Buttons -->
+
+        <div class="product-details-navigation">
+
+            <a href="products.html"
+               id="back-to-catalog"
+               class="back-button">
+
+                BACK TO CATALOG
+
+            </a>
+
+            <a href="index.html"
+               class="back-button">
+
+                BACK TO HOME
+
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>LOOTSTOP | BUY • SELL • TRADE</p>
+
+        <p>&copy; 2026 LootStop. All Rights Reserved.</p>
+
+    </footer>
+
+    <!-- JavaScript -->
+
+    <script src="js/script.js"></script>
+
+    <script src="js/product.js"></script>
+
+</body>
+</html>
