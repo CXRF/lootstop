@@ -883,7 +883,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
                 const script = document.createElement("script");
 
-                script.src = "js/cart.js?v=2";
+                script.src = "js/cart.js?v=3";
 
                 script.onload = resolve;
 
