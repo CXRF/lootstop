@@ -2189,5 +2189,25 @@ footer {
     outline-offset: 3px;
 }
 
+/* ==========================================
+   LOOTSTOP - CONTACT FORM STATUS
+========================================== */
+
+.cf-turnstile {
+    margin: 20px 0;
+    max-width: 100%;
+}
+
+#contact-form-status {
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+.contact-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
 
 
