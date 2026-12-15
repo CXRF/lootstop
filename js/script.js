@@ -1566,6 +1566,96 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 });
 
+// ==========================================
+// LOOTSTOP - DYNAMIC STORE INFORMATION
+// Version 1.0
+// ==========================================
+
+document.addEventListener("DOMContentLoaded", async () => {
+
+    const storeName = document.getElementById(
+        "contact-store-name"
+    );
+
+    const storeEmail = document.getElementById(
+        "contact-store-email"
+    );
+
+    const storePhone = document.getElementById(
+        "contact-store-phone"
+    );
+
+    const storeTimezone = document.getElementById(
+        "contact-store-timezone"
+    );
+
+    if (
+        !storeName ||
+        !storeEmail ||
+        !storePhone ||
+        !storeTimezone
+    ) {
+
+        return;
+
+    }
+
+    try {
+
+        if (!window.LootStopSettings) {
+
+            throw new Error(
+                "Store settings unavailable."
+            );
+
+        }
+
+        const settings =
+            await window.LootStopSettings.getSettings(true);
+
+        // STORE NAME
+
+        storeName.textContent =
+            "Get in Touch with " + settings.store_name;
+
+        // STORE EMAIL
+
+        storeEmail.textContent =
+            settings.store_email || "Not available";
+
+        // STORE PHONE
+
+        storePhone.textContent =
+            settings.store_phone || "Not available";
+
+        // STORE TIMEZONE
+
+        storeTimezone.textContent =
+            "Time Zone: " + settings.timezone;
+
+        // PAGE TITLE
+
+        document.title =
+            "Contact Us | " + settings.store_name;
+
+    } catch (error) {
+
+        console.error(
+            "LOOTSTOP CONTACT ERROR:",
+            error.message
+        );
+
+        storeEmail.textContent =
+            "Temporarily unavailable";
+
+        storePhone.textContent =
+            "Temporarily unavailable";
+
+        storeTimezone.textContent = "";
+
+    }
+
+});
 
 
 
