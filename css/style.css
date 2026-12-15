@@ -2057,6 +2057,38 @@ footer {
 
 }
 
+/* ==========================================
+   LOOTSTOP - VIEW PRODUCT BUTTON
+========================================== */
+
+.view-product-button {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 20px;
+    padding: 12px 18px;
+    background: #168CFF;
+    color: #FFFFFF;
+    border-radius: 6px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background 0.3s ease,
+                transform 0.2s ease;
+}
+
+.view-product-button:hover {
+    background: #0066CC;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+.view-product-button:focus-visible {
+    outline: 2px solid #F2C14E;
+    outline-offset: 4px;
+}
+
 
 
 
