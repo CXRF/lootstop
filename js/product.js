@@ -174,10 +174,86 @@ function displayProduct(product) {
 
    // LOOTSTOP - Shopping Cart Integration
 
-        addToCart.disabled =
-            available < 1 ||
-            !product.in_stock ||
-            !window.LootStopCart;
+        // ==========================================
+// LOOTSTOP - PRODUCT PURCHASE RESTRICTIONS
+// ==========================================
+
+addToCart.disabled = true;
+
+addToCart.textContent = "CHECKING STORE...";
+
+async function checkPurchaseAvailability() {
+
+    addToCart.disabled = true;
+
+    try {
+
+        if (!window.LootStopSettings) {
+
+            await new Promise((resolve, reject) => {
+
+                const script = document.createElement("script");
+
+                script.src = "js/settings.js?v=1";
+
+                script.onload = resolve;
+
+                script.onerror = reject;
+
+                document.head.appendChild(script);
+
+            });
+
+        }
+
+        const settings =
+            await window.LootStopSettings.getSettings(true);
+
+        if (settings.maintenance_mode) {
+
+            addToCart.textContent = "UNDER MAINTENANCE";
+
+            return;
+
+        }
+
+        if (settings.store_status !== "open") {
+
+            addToCart.textContent = "STORE CLOSED";
+
+            return;
+
+        }
+
+        if (available < 1 || !product.in_stock) {
+
+            addToCart.textContent = "OUT OF STOCK";
+
+            return;
+
+        }
+
+        if (!window.LootStopCart) {
+
+            throw new Error("Cart unavailable.");
+
+        }
+
+        addToCart.textContent = "ADD TO CART";
+
+        addToCart.disabled = false;
+
+    } catch (error) {
+
+        addToCart.disabled = true;
+
+        addToCart.textContent = "TEMPORARILY UNAVAILABLE";
+
+    }
+
+}
+
+await checkPurchaseAvailability();
 
     if (available > 0 && product.in_stock) {
 
@@ -277,17 +353,15 @@ addToCart.addEventListener("click", async () => {
 
         cartMessage.style.color = "#EF4444";
 
-    } finally {
+    }finally {
 
-        setTimeout(() => {
+    setTimeout(() => {
 
-            addToCart.textContent = "ADD TO CART";
+        checkPurchaseAvailability();
 
-            addToCart.disabled = false;
+    }, 1000);
 
-        }, 1000);
-
-    }
+}
 
 });
 
