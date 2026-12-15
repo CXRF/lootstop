@@ -148,6 +148,37 @@ window.LootStopCart = (() => {
 
     async function addItem(sku, quantity = 1) {
 
+            // ==========================================
+    // VERIFY STORE PURCHASE PERMISSIONS
+    // ==========================================
+
+    if (!window.LootStopSettings) {
+
+        throw new Error(
+            "Store services are temporarily unavailable."
+        );
+
+    }
+
+    const settings =
+        await window.LootStopSettings.getSettings(true);
+
+    if (settings.maintenance_mode) {
+
+        throw new Error(
+            "Our store is currently undergoing maintenance."
+        );
+
+    }
+
+    if (settings.store_status !== "open") {
+
+        throw new Error(
+            "Our store is currently closed."
+        );
+
+    }
+
         if (
             !Number.isSafeInteger(quantity) ||
             quantity < 1 ||
