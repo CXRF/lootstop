@@ -1618,15 +1618,69 @@ document.addEventListener("DOMContentLoaded", async () => {
         storeName.textContent =
             "Get in Touch with " + settings.store_name;
 
-        // STORE EMAIL
+        // ==========================================
+// STORE EMAIL
+// ==========================================
 
-        storeEmail.textContent =
-            settings.store_email || "Not available";
+storeEmail.textContent = "";
 
-        // STORE PHONE
+const email = String(settings.store_email || "").trim();
 
-        storePhone.textContent =
-            settings.store_phone || "Not available";
+if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+
+    const emailLink = document.createElement("a");
+
+    emailLink.href = "mailto:" + email;
+
+    emailLink.textContent = email;
+
+    emailLink.className = "contact-dynamic-link";
+
+    storeEmail.appendChild(emailLink);
+
+} else {
+
+    storeEmail.textContent = "Not available";
+
+}
+
+// ==========================================
+// STORE WHATSAPP
+// ==========================================
+
+storePhone.textContent = "";
+
+let phone = String(settings.store_phone || "")
+    .replace(/\D/g, "");
+
+if (phone.length === 10) {
+
+    phone = "1" + phone;
+
+}
+
+if (/^[1-9]\d{7,14}$/.test(phone)) {
+
+    const whatsappLink = document.createElement("a");
+
+    whatsappLink.href =
+        "https://wa.me/" + phone;
+
+    whatsappLink.target = "_blank";
+
+    whatsappLink.rel = "noopener noreferrer";
+
+    whatsappLink.textContent = settings.store_phone;
+
+    whatsappLink.className = "contact-dynamic-link";
+
+    storePhone.appendChild(whatsappLink);
+
+} else {
+
+    storePhone.textContent = "Not available";
+
+}
 
         // STORE TIMEZONE
 
