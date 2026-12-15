@@ -983,6 +983,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             subtotalElement.textContent.trim();
 
         shippingCost.textContent = "—";
+        shippingCost.style.color = "";
         totalElement.textContent = "—";
 
         // VALIDATE SUBTOTAL
@@ -1052,9 +1053,18 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         }
 
-        // FLAT RATE SHIPPING
+        // ==========================================
+        // FLAT RATE & FREE SHIPPING
+        // ==========================================
 
-        const shipping = settings.flat_rate;
+        const qualifiesForFreeShipping =
+
+            settings.free_shipping_enabled === true &&
+            subtotal >= settings.free_shipping_threshold;
+
+        const shipping = qualifiesForFreeShipping
+            ? 0
+             : settings.flat_rate;
 
         if (
             !Number.isSafeInteger(shipping) ||
@@ -1066,8 +1076,13 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         }
 
-        shippingCost.textContent =
-            formatPrice(shipping);
+        shippingCost.textContent = qualifiesForFreeShipping
+    ? "FREE SHIPPING"
+    : formatPrice(shipping);
+
+shippingCost.style.color = qualifiesForFreeShipping
+    ? "#22C55E"
+    : "";
 
         totalElement.textContent =
             formatPrice(subtotal + shipping);
@@ -1146,10 +1161,13 @@ document.addEventListener("DOMContentLoaded", async function () {
                 await window.LootStopSettings.getSettings(true);
 
             if (
-                typeof data.shipping_enabled !== "boolean" ||
-                !Number.isSafeInteger(data.flat_rate) ||
-                data.flat_rate < 0
-            ) {
+    typeof data.shipping_enabled !== "boolean" ||
+    !Number.isSafeInteger(data.flat_rate) ||
+    data.flat_rate < 0 ||
+    typeof data.free_shipping_enabled !== "boolean" ||
+    !Number.isSafeInteger(data.free_shipping_threshold) ||
+    data.free_shipping_threshold < 0
+) {
 
                 throw new Error(
                     "Invalid shipping configuration."
