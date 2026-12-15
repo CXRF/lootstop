@@ -345,16 +345,115 @@ document.addEventListener("DOMContentLoaded", () => {
         info.appendChild(stock);
 
         // ==========================================
-        // QUANTITY
-        // ==========================================
+// EDITABLE PRODUCT QUANTITY
+// ==========================================
 
-        const quantity = document.createElement("p");
+const quantityContainer = document.createElement("div");
 
-        quantity.textContent =
-            "Quantity: " + item.quantity;
+quantityContainer.className = "cart-quantity-control";
 
-        info.appendChild(quantity);
+const quantityLabel = document.createElement("label");
 
+quantityLabel.textContent = "Quantity:";
+
+quantityLabel.htmlFor = "quantity-" + item.sku;
+
+const quantityInput = document.createElement("input");
+
+quantityInput.type = "number";
+
+quantityInput.id = "quantity-" + item.sku;
+
+quantityInput.className = "cart-quantity-input";
+
+quantityInput.min = "1";
+
+quantityInput.max = String(Math.min(available, 10000));
+
+quantityInput.step = "1";
+
+quantityInput.value = item.quantity;
+
+quantityInput.disabled = available < 1;
+
+// UPDATE QUANTITY BUTTON
+
+const updateButton = document.createElement("button");
+
+updateButton.type = "button";
+
+updateButton.className = "update-cart-item";
+
+updateButton.textContent = "UPDATE";
+
+updateButton.disabled = available < 1;
+
+updateButton.addEventListener("click", async () => {
+
+    if (busy) return;
+
+    const newQuantity = Number(quantityInput.value);
+
+    if (
+        !Number.isSafeInteger(newQuantity) ||
+        newQuantity < 1 ||
+        newQuantity > Math.min(available, 10000)
+    ) {
+
+        showStatus(
+            `Please select between 1 and ${Math.min(available, 10000)} units.`,
+            true
+        );
+
+        return;
+
+    }
+
+    busy = true;
+
+    updateButton.disabled = true;
+
+    quantityInput.disabled = true;
+
+    updateButton.textContent = "UPDATING...";
+
+    try {
+
+        await cart.updateQuantity(
+            item.sku,
+            newQuantity
+        );
+
+        showStatus(
+            "Product quantity updated successfully."
+        );
+
+    } catch (error) {
+
+        showStatus(
+            error.message || "Unable to update quantity.",
+            true
+        );
+
+        busy = false;
+
+        updateButton.disabled = false;
+
+        quantityInput.disabled = false;
+
+        updateButton.textContent = "UPDATE";
+
+    }
+
+});
+
+quantityContainer.append(
+    quantityLabel,
+    quantityInput,
+    updateButton
+);
+
+info.appendChild(quantityContainer);
         // ==========================================
         // LINE SUBTOTAL
         // ==========================================
