@@ -172,9 +172,12 @@ function displayProduct(product) {
         ? Math.max(0, product.available)
         : 0;
 
-    // Shopping Cart remains disabled until Step 17.4
+   // LOOTSTOP - Shopping Cart Integration
 
-    addToCart.disabled = true;
+        addToCart.disabled =
+            available < 1 ||
+            !product.in_stock ||
+            !window.LootStopCart;
 
     if (available > 0 && product.in_stock) {
 
@@ -232,6 +235,61 @@ function displayProduct(product) {
 
     quantity.addEventListener("change", validateQuantity);
     quantity.addEventListener("blur", validateQuantity);
+
+    // ==========================================
+// LOOTSTOP - ADD PRODUCT TO SHOPPING CART
+// ==========================================
+
+addToCart.addEventListener("click", async () => {
+
+    if (addToCart.disabled) return;
+
+    validateQuantity();
+
+    const selectedQuantity = Number(quantity.value);
+
+    addToCart.disabled = true;
+
+    addToCart.textContent = "ADDING...";
+
+    cartMessage.textContent = "";
+
+    try {
+
+        await window.LootStopCart.addItem(
+            product.sku,
+            selectedQuantity
+        );
+
+        cartMessage.textContent =
+            `${selectedQuantity} item(s) added to your cart!`;
+
+        cartMessage.style.color = "#22C55E";
+
+        addToCart.textContent = "ADDED TO CART";
+
+    } catch (error) {
+
+        console.error("LOOTSTOP CART ERROR:", error);
+
+        cartMessage.textContent =
+            error.message || "Unable to add product to cart.";
+
+        cartMessage.style.color = "#EF4444";
+
+    } finally {
+
+        setTimeout(() => {
+
+            addToCart.textContent = "ADD TO CART";
+
+            addToCart.disabled = false;
+
+        }, 1000);
+
+    }
+
+});
 
     // Back to Catalog
 
