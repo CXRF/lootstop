@@ -955,6 +955,10 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     }
 
+    const taxElement = document.getElementById("cart-tax");
+
+    if (!taxElement) return;
+
     let settings = null;
     let requestVersion = 0;
 
@@ -984,8 +988,9 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         shippingCost.textContent = "—";
         shippingCost.style.color = "";
+        taxElement.textContent = "—";
         totalElement.textContent = "—";
-
+        
         // VALIDATE SUBTOTAL
 
         if (
@@ -1018,6 +1023,8 @@ document.addEventListener("DOMContentLoaded", async function () {
         if (subtotal === 0) {
 
             shippingCost.textContent = formatPrice(0);
+
+            taxElement.textContent = formatPrice(0);
 
             totalElement.textContent = formatPrice(0);
 
@@ -1084,8 +1091,38 @@ shippingCost.style.color = qualifiesForFreeShipping
     ? "#22C55E"
     : "";
 
-        totalElement.textContent =
-            formatPrice(subtotal + shipping);
+        // ==========================================
+// LOOTSTOP - DYNAMIC TAX CALCULATION
+// ==========================================
+
+const taxRate = settings.tax_enabled
+    ? settings.tax_rate
+    : 0;
+
+const tax = Math.round(
+    subtotal * taxRate / 100
+);
+
+const estimatedTotal = subtotal + shipping + tax;
+
+if (
+    !Number.isSafeInteger(tax) ||
+    tax < 0 ||
+    !Number.isSafeInteger(estimatedTotal)
+) {
+
+    taxElement.textContent = "Unavailable";
+
+    totalElement.textContent = "—";
+
+    return;
+
+}
+
+taxElement.textContent = formatPrice(tax);
+
+totalElement.textContent =
+    formatPrice(estimatedTotal);
 
     }
 
@@ -1166,7 +1203,12 @@ shippingCost.style.color = qualifiesForFreeShipping
     data.flat_rate < 0 ||
     typeof data.free_shipping_enabled !== "boolean" ||
     !Number.isSafeInteger(data.free_shipping_threshold) ||
-    data.free_shipping_threshold < 0
+    data.free_shipping_threshold < 0 ||
+    typeof data.tax_enabled !== "boolean" ||
+    typeof data.tax_rate !== "number" ||
+    !Number.isFinite(data.tax_rate) ||
+    data.tax_rate < 0 ||
+    data.tax_rate > 100
 ) {
 
                 throw new Error(
