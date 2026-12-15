@@ -253,7 +253,7 @@ async function checkPurchaseAvailability() {
 
 }
 
-await checkPurchaseAvailability();
+    checkPurchaseAvailability();
 
     if (available > 0 && product.in_stock) {
 
