@@ -2110,5 +2110,62 @@ footer {
 
 }
 
+/* ==========================================
+   LOOTSTOP - CART QUANTITY CONTROLS
+========================================== */
+
+.cart-quantity-control {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.cart-quantity-control label {
+    color: #F5F0E8;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.cart-quantity-input {
+    width: 70px;
+    padding: 10px;
+    background: #101020;
+    color: #FFFFFF;
+    border: 1px solid #168CFF;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.update-cart-item {
+    padding: 11px 16px;
+    background: #168CFF;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.update-cart-item:hover:not(:disabled) {
+    background: #0066CC;
+}
+
+.update-cart-item:disabled,
+.cart-quantity-input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.update-cart-item:focus-visible,
+.cart-quantity-input:focus-visible {
+    outline: 2px solid #F2C14E;
+    outline-offset: 3px;
+}
+
 
 
