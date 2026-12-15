@@ -915,9 +915,12 @@ document.addEventListener("DOMContentLoaded", async function () {
 
 });
 
-// LOOTSTOP - Shipping Calculator
+// ==========================================
+// LOOTSTOP - DYNAMIC SHIPPING CALCULATOR
+// Version 2.0
+// ==========================================
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", async function () {
 
     const destination = document.getElementById(
         "shipping-destination"
@@ -943,28 +946,21 @@ document.addEventListener("DOMContentLoaded", function () {
         "cart-total"
     );
 
-    if (!destination || !method || !zipCode ||
-        !shippingCost || !subtotalElement || !totalElement) {
+    if (
+        !destination || !method || !zipCode ||
+        !shippingCost || !subtotalElement || !totalElement
+    ) {
+
         return;
+
     }
 
-    // Temporary shipping rates in cents
+    let settings = null;
+    let requestVersion = 0;
 
-    const shippingRates = {
-
-        pr: {
-            standard: 599,
-            priority: 1099
-        },
-
-        us: {
-            standard: 999,
-            priority: 1599
-        }
-
-    };
-
-    // Format currency
+    // ==========================================
+    // FORMAT CURRENCY
+    // ==========================================
 
     function formatPrice(cents) {
 
@@ -977,111 +973,228 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-    // Calculate shipping and estimated total
+    // ==========================================
+    // CALCULATE SHIPPING
+    // ==========================================
 
     function calculateShipping() {
 
-    const subtotalText =
-        subtotalElement.textContent.trim();
-
-    // Do not calculate shipping for an invalid cart
-
-    if (
-        subtotalText === "—" ||
-        subtotalText === ""
-    ) {
+        const subtotalText =
+            subtotalElement.textContent.trim();
 
         shippingCost.textContent = "—";
-
         totalElement.textContent = "—";
 
-        return;
-
-    }
-
-    const subtotal = Math.round(
-
-        Number(
-            subtotalText.replace(/[^0-9.]/g, "")
-        ) * 100
-
-    );
-
-    if (
-        !Number.isSafeInteger(subtotal) ||
-        subtotal < 0
-    ) {
-
-        shippingCost.textContent = "—";
-
-        totalElement.textContent = "—";
-
-        return;
-
-    }
-
-    let shipping = 0;
-
-    if (subtotal > 0) {
-
-        const rates = shippingRates[destination.value];
+        // VALIDATE SUBTOTAL
 
         if (
-            !rates ||
-            !Number.isSafeInteger(rates[method.value])
+            !/^\$\d+(?:,\d{3})*\.\d{2}$/.test(subtotalText)
         ) {
-
-            shippingCost.textContent = "—";
-
-            totalElement.textContent = "—";
 
             return;
 
         }
 
-        shipping = rates[method.value];
+        const subtotal = Math.round(
+
+            Number(
+                subtotalText.replace(/[$,]/g, "")
+            ) * 100
+
+        );
+
+        if (
+            !Number.isSafeInteger(subtotal) ||
+            subtotal < 0
+        ) {
+
+            return;
+
+        }
+
+        // EMPTY CART
+
+        if (subtotal === 0) {
+
+            shippingCost.textContent = formatPrice(0);
+
+            totalElement.textContent = formatPrice(0);
+
+            return;
+
+        }
+
+        // VERIFY STORE SETTINGS
+
+        if (!settings) {
+
+            shippingCost.textContent = "Unavailable";
+
+            return;
+
+        }
+
+        // SHIPPING DISABLED
+
+        if (!settings.shipping_enabled) {
+
+            shippingCost.textContent = "Unavailable";
+
+            return;
+
+        }
+
+        // VALIDATE SHIPPING DESTINATION
+
+        if (!["pr", "us"].includes(destination.value)) {
+
+            return;
+
+        }
+
+        // FLAT RATE SHIPPING
+
+        const shipping = settings.flat_rate;
+
+        if (
+            !Number.isSafeInteger(shipping) ||
+            shipping < 0 ||
+            !Number.isSafeInteger(subtotal + shipping)
+        ) {
+
+            return;
+
+        }
+
+        shippingCost.textContent =
+            formatPrice(shipping);
+
+        totalElement.textContent =
+            formatPrice(subtotal + shipping);
 
     }
 
-    shippingCost.textContent =
-        formatPrice(shipping);
-
-    totalElement.textContent =
-        formatPrice(subtotal + shipping);
-
-}
-
-    // Update shipping method prices
+    // ==========================================
+    // UPDATE SHIPPING OPTIONS
+    // ==========================================
 
     function updateShippingOptions() {
 
-        const rates = shippingRates[destination.value];
+        method.replaceChildren();
 
-        method.options[0].textContent =
-            "Standard Shipping - " +
-            formatPrice(rates.standard);
+        const option = document.createElement("option");
 
-        method.options[1].textContent =
-            "Priority Shipping - " +
-            formatPrice(rates.priority);
+        if (!settings || !settings.shipping_enabled) {
+
+            option.value = "";
+
+            option.textContent = "Shipping unavailable";
+
+            method.appendChild(option);
+
+            method.disabled = true;
+
+            destination.disabled = true;
+
+            zipCode.disabled = true;
+
+        } else {
+
+            option.value = "flat-rate";
+
+            option.textContent =
+                "Flat Rate Shipping - " +
+                formatPrice(settings.flat_rate);
+
+            method.appendChild(option);
+
+            method.disabled = false;
+
+            destination.disabled = false;
+
+            zipCode.disabled = false;
+
+        }
 
         calculateShipping();
 
     }
 
-    // Destination and shipping method changes
+    // ==========================================
+    // LOAD STORE SHIPPING SETTINGS
+    // ==========================================
+
+    async function loadShippingSettings() {
+
+        const version = ++requestVersion;
+
+        settings = null;
+
+        updateShippingOptions();
+
+        try {
+
+            if (!window.LootStopSettings) {
+
+                throw new Error(
+                    "Store settings unavailable."
+                );
+
+            }
+
+            const data =
+                await window.LootStopSettings.getSettings(true);
+
+            if (
+                typeof data.shipping_enabled !== "boolean" ||
+                !Number.isSafeInteger(data.flat_rate) ||
+                data.flat_rate < 0
+            ) {
+
+                throw new Error(
+                    "Invalid shipping configuration."
+                );
+
+            }
+
+            if (version !== requestVersion) return;
+
+            settings = data;
+
+        } catch (error) {
+
+            if (version !== requestVersion) return;
+
+            settings = null;
+
+            console.error(
+                "LOOTSTOP SHIPPING ERROR:",
+                error.message
+            );
+
+        }
+
+        if (version === requestVersion) {
+
+            updateShippingOptions();
+
+        }
+
+    }
+
+    // ==========================================
+    // SHIPPING EVENTS
+    // ==========================================
 
     destination.addEventListener(
         "change",
-        updateShippingOptions
+        calculateShipping
     );
 
     method.addEventListener(
         "change",
         calculateShipping
     );
-
-    // Allow only numbers in ZIP Code
 
     zipCode.addEventListener("input", function () {
 
@@ -1091,7 +1204,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    // Recalculate when products are removed
+    // ==========================================
+    // AUTOMATIC CART RECALCULATION
+    // ==========================================
 
     const observer = new MutationObserver(function () {
 
@@ -1107,12 +1222,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    // Initial calculation
+    // REFRESH SHIPPING SETTINGS
 
-    updateShippingOptions();
+    const refreshButton =
+        document.getElementById("refresh-cart");
+
+    if (refreshButton) {
+
+        refreshButton.addEventListener(
+            "click",
+            loadShippingSettings
+        );
+
+    }
+
+    // INITIAL LOAD
+
+    await loadShippingSettings();
 
 });
-
 
 // LOOTSTOP - Order Confirmation
 
