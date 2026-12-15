@@ -577,6 +577,158 @@ info.appendChild(quantityContainer);
         renderCart
     );
 
+    // ==========================================
+// LOOTSTOP - SANDBOX CHECKOUT BUTTON
+// ==========================================
+
+const checkoutStatus =
+    document.getElementById("checkout-status");
+
+const checkoutNote =
+    document.getElementById("checkout-note");
+
+const sandboxMode =
+    new URLSearchParams(window.location.search)
+        .get("sandbox") === "true";
+
+let checkoutPending = false;
+
+function updateCheckoutButton() {
+
+    let validCart = false;
+
+    try {
+
+        validCart =
+            cart.getCart().length > 0 &&
+            /^\$[\d,]+\.\d{2}$/.test(subtotal.textContent) &&
+            /^\$[\d,]+\.\d{2}$/.test(total.textContent) &&
+            Number(total.textContent.replace(/[$,]/g, "")) > 0;
+
+    } catch {
+
+        validCart = false;
+
+    }
+
+    checkoutButton.disabled =
+
+        !sandboxMode ||
+
+        busy ||
+
+        checkoutPending ||
+
+        !validCart ||
+
+        !window.LootStopCheckout;
+
+}
+
+if (sandboxMode) {
+
+    checkoutButton.textContent = "TEST CHECKOUT";
+
+    checkoutNote.textContent =
+        "Sandbox mode active. No real payments.";
+
+} else {
+
+    checkoutButton.textContent = "PROCEED TO CHECKOUT";
+
+    checkoutNote.textContent =
+        "Checkout coming soon.";
+
+}
+
+checkoutButton.addEventListener("click", async () => {
+
+    if (
+        !sandboxMode ||
+        busy ||
+        checkoutPending ||
+        checkoutButton.disabled
+    ) {
+        return;
+    }
+
+    checkoutPending = true;
+
+    checkoutButton.disabled = true;
+
+    checkoutButton.textContent = "CONNECTING TO STRIPE...";
+
+    checkoutStatus.style.color = "#168CFF";
+
+    checkoutStatus.textContent =
+        "Verifying your order. Please wait...";
+
+    try {
+
+        await window.LootStopCheckout.startCheckout();
+
+    } catch (error) {
+
+        console.error("LOOTSTOP CHECKOUT ERROR:", error);
+
+        checkoutStatus.style.color = "#EF4444";
+
+        checkoutStatus.textContent =
+            error.message || "Unable to start checkout.";
+
+        checkoutPending = false;
+
+        checkoutButton.textContent = "TEST CHECKOUT";
+
+        updateCheckoutButton();
+
+    }
+
+});
+
+const checkoutObserver = new MutationObserver(() => {
+
+    updateCheckoutButton();
+
+});
+
+checkoutObserver.observe(subtotal, {
+    childList: true,
+    characterData: true,
+    subtree: true
+});
+
+checkoutObserver.observe(total, {
+    childList: true,
+    characterData: true,
+    subtree: true
+});
+
+checkoutObserver.observe(loading, {
+    attributes: true,
+    attributeFilter: ["hidden"]
+});
+
+window.addEventListener("lootstop:cart-updated", () => {
+
+    updateCheckoutButton();
+
+});
+
+window.addEventListener("pageshow", () => {
+
+    checkoutPending = false;
+
+    if (sandboxMode) {
+        checkoutButton.textContent = "TEST CHECKOUT";
+    }
+
+    updateCheckoutButton();
+
+});
+
+updateCheckoutButton();
+
     // INITIAL LOAD
 
     renderCart();
