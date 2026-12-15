@@ -1251,6 +1251,132 @@ document.addEventListener("DOMContentLoaded", async function () {
 
 });
 
+// ==========================================
+// LOOTSTOP - GLOBAL STORE STATUS
+// Version 1.0
+// ==========================================
+
+document.addEventListener("DOMContentLoaded", async () => {
+
+    function showStoreNotice(message, color) {
+
+        let notice = document.getElementById("store-status-banner");
+
+        if (!notice) {
+
+            notice = document.createElement("div");
+
+            notice.id = "store-status-banner";
+
+            notice.setAttribute("role", "status");
+
+            const header = document.querySelector("header");
+
+            if (header) {
+
+                header.after(notice);
+
+            } else {
+
+                document.body.prepend(notice);
+
+            }
+
+        }
+
+        notice.textContent = message;
+
+        notice.style.backgroundColor = color;
+
+        notice.hidden = false;
+
+    }
+
+    try {
+
+        // LOAD STORE SETTINGS CORE
+
+        if (!window.LootStopSettings) {
+
+            await new Promise((resolve, reject) => {
+
+                const script = document.createElement("script");
+
+                script.src = "js/settings.js?v=1";
+
+                script.onload = resolve;
+
+                script.onerror = reject;
+
+                document.head.appendChild(script);
+
+            });
+
+        }
+
+        // FETCH CURRENT STORE SETTINGS
+
+        const settings =
+            await window.LootStopSettings.getSettings(true);
+
+        // MAINTENANCE MODE
+
+        if (settings.maintenance_mode) {
+
+            showStoreNotice(
+
+                "LootStop is currently undergoing maintenance. Please check back soon.",
+
+                "#B45309"
+
+            );
+
+        }
+
+        // STORE CLOSED
+
+        else if (settings.store_status === "closed") {
+
+            showStoreNotice(
+
+                "Our store is currently closed. Feel free to browse our products!",
+
+                "#25204A"
+
+            );
+
+        }
+
+        // STORE OPEN
+
+        else {
+
+            const notice =
+                document.getElementById("store-status-banner");
+
+            if (notice) {
+
+                notice.hidden = true;
+
+            }
+
+        }
+
+    } catch (error) {
+
+        console.error("LOOTSTOP STORE STATUS ERROR:", error);
+
+        showStoreNotice(
+
+            "Store services are temporarily unavailable. Please try again later.",
+
+            "#991B1B"
+
+        );
+
+    }
+
+});
 
 
 
