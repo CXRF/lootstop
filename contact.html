@@ -7,6 +7,8 @@
     <title>Contact Us | LootStop</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+        async defer></script>
 <style>
     .navbar .brand {
         font-family: 'Press Start 2P', monospace;
@@ -20,6 +22,7 @@
         }
     }
 </style>
+    
 </head>
 
 <body>
@@ -99,7 +102,7 @@
             <div class="contact-form">
                 <h2>Send Us a Message</h2>
 
-                <form>
+                <form id="lootstop-contact-form" method="post">
                     <label for="name">Full Name</label>
                     <input type="text" id="name" name="name"
                            placeholder="Enter your name" required>
@@ -123,7 +126,22 @@
                               placeholder="How can we help you?" required></textarea>
 
                     <button type="submit" class="contact-button">
-                        Send Message
+                        <div class="cf-turnstile"
+     data-sitekey="0x4AAAAAAGxKpzbwZtNpZAnA"
+     data-action="contact"
+     data-theme="dark">
+</div>
+
+<button type="submit"
+        id="contact-submit"
+        class="contact-button"
+        disabled>
+    Send Message
+</button>
+
+<p id="contact-form-status"
+   role="status"
+   aria-live="polite"></p>
                     </button>
                 </form>
             </div>
@@ -171,6 +189,7 @@
 
     <script src="js/settings.js?v=1"></script>
     <script src="js/script.js?v=9"></script>
+    <script src="js/contact.js?v=1"></script>
     
 </body>
 </html>
