@@ -841,46 +841,31 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 
+// ==========================================
+// LOOTSTOP - GLOBAL SHOPPING CART NAVIGATION
+// Version 2.0
+// ==========================================
 
-// LOOTSTOP - Shopping Cart System
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    const storageKey = "lootstopCart";
-
-    let cart = [];
-
-    // Load saved shopping cart
-
-    try {
-
-        const savedCart = JSON.parse(
-            localStorage.getItem(storageKey) || "[]"
-        );
-
-        if (Array.isArray(savedCart)) {
-            cart = savedCart;
-        }
-
-    } catch (error) {
-
-        console.warn("Could not load shopping cart.");
-
-    }
-
-    // Create shopping cart icon
+document.addEventListener("DOMContentLoaded", async function () {
 
     const navbar = document.querySelector(".nav-links");
 
-    if (navbar) {
+    if (!navbar) return;
+
+    // Prevent duplicate shopping cart links
+
+    if (!navbar.querySelector(".cart-link")) {
 
         const cartItem = document.createElement("li");
 
         cartItem.innerHTML = `
-            <a href="cart.html" class="cart-link"
+            <a href="cart.html"
+               class="cart-link"
                aria-label="Shopping cart">
+
                 &#128722; Cart
                 <span class="cart-count">0</span>
+
             </a>
         `;
 
@@ -888,461 +873,47 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-    // Update shopping cart counter
-
-    function updateCartCount() {
-
-        const total = cart.reduce(function (sum, product) {
-            return sum + product.quantity;
-        }, 0);
-
-        document.querySelectorAll(".cart-count")
-            .forEach(function (counter) {
-                counter.textContent = total;
-            });
-
-    }
-
-    // Save shopping cart
-
-    function saveCart() {
-
-        try {
-
-            localStorage.setItem(
-                storageKey,
-                JSON.stringify(cart)
-            );
-
-            updateCartCount();
-
-            return true;
-
-        } catch (error) {
-
-            console.warn("Could not save shopping cart.");
-
-            return false;
-
-        }
-
-    }
-
-    // Product notification
-
-    const notification = document.createElement("div");
-
-    notification.className = "cart-notification";
-    notification.setAttribute("role", "status");
-    notification.hidden = true;
-
-    document.body.appendChild(notification);
-
-    let notificationTimer;
-
-    function showNotification(message) {
-
-        notification.textContent = message;
-        notification.hidden = false;
-
-        clearTimeout(notificationTimer);
-
-        notificationTimer = setTimeout(function () {
-            notification.hidden = true;
-        }, 2500);
-
-    }
-
-    // Identify the current page
-
-    const currentPage =
-        window.location.pathname.split("/").pop();
-
-    const pageHeading = document.querySelector(
-        ".products-hero h1"
-    );
-
-    const platform = pageHeading
-        ? pageHeading.textContent.trim()
-        : "";
-
-    // Add buttons to products
-
-    const cards = document.querySelectorAll(".product-card");
-
-    cards.forEach(function (card) {
-
-        const nameElement = card.querySelector("h3");
-
-        const priceElement = card.querySelector(
-            ".price, h4"
-        );
-
-        const imageElement = card.querySelector("img");
-
-        const ebayButton = card.querySelector(
-            'a[href*="ebay.com"]'
-        );
-
-        if (!nameElement || !priceElement || !ebayButton) {
-            return;
-        }
-
-        const price = Number(
-            priceElement.textContent.replace(/[^0-9.]/g, "")
-        );
-
-        if (!Number.isFinite(price) || price <= 0) {
-            return;
-        }
-
-        const name = nameElement.textContent.trim();
-
-        const product = {
-
-            id: currentPage + ":" + name,
-
-            name: name,
-
-            price: price,
-
-            image: imageElement
-                ? imageElement.getAttribute("src")
-                : "",
-
-            platform: platform,
-
-            page: currentPage,
-
-            quantity: 1
-
-        };
-
-        const button = document.createElement("button");
-
-        button.className = "add-to-cart";
-        button.type = "button";
-        button.textContent = "ADD TO CART";
-
-        ebayButton.before(button);
-
-        button.addEventListener("click", function () {
-
-            const existingProduct = cart.find(
-                function (item) {
-                    return item.id === product.id;
-                }
-            );
-
-            // Temporary limit for pre-owned inventory
-
-            if (existingProduct) {
-
-                showNotification(
-                    "This product is already in your cart."
-                );
-
-                return;
-
-            }
-
-            cart.push({ ...product });
-
-            if (!saveCart()) {
-
-                cart.pop();
-
-                showNotification(
-                    "Unable to save your cart."
-                );
-
-                return;
-
-            }
-
-            showNotification(
-                name + " added to your cart!"
-            );
-
-            button.textContent = "ADDED TO CART";
-            button.disabled = true;
-
-            setTimeout(function () {
-
-                button.textContent = "ADD TO CART";
-                button.disabled = false;
-
-            }, 1500);
-
-        });
-
-    });
-
-    updateCartCount();
-
-});
-
-
-// LOOTSTOP - Shopping Cart Page
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    const cartItems = document.getElementById("cart-items");
-
-    if (!cartItems) {
-        return;
-    }
-
-    const storageKey = "lootstopCart";
-
-    const emptyCart = document.getElementById("empty-cart");
-
-    const summaryCount =
-        document.getElementById("summary-count");
-
-    const subtotalElement =
-        document.getElementById("cart-subtotal");
-
-    const totalElement =
-        document.getElementById("cart-total");
-
-    const clearButton =
-        document.getElementById("clear-cart");
-
-    const status =
-        document.getElementById("cart-status");
-
-    let cart = [];
-
-    // Load saved products
+    // Load Shopping Cart Core when necessary
 
     try {
 
-        const savedCart = JSON.parse(
-            localStorage.getItem(storageKey) || "[]"
-        );
+        if (!window.LootStopCart) {
 
-        if (Array.isArray(savedCart)) {
+            await new Promise((resolve, reject) => {
 
-            cart = savedCart.filter(function (product) {
+                const script = document.createElement("script");
 
-                return product &&
-                    typeof product.id === "string" &&
-                    typeof product.name === "string" &&
-                    Number.isFinite(product.price) &&
-                    product.price > 0 &&
-                    product.quantity === 1;
+                script.src = "js/cart.js?v=2";
+
+                script.onload = resolve;
+
+                script.onerror = reject;
+
+                document.head.appendChild(script);
 
             });
 
         }
+
+        window.LootStopCart.updateCartCount();
 
     } catch (error) {
 
-        status.textContent = "Unable to load your cart.";
-
-    }
-
-    // Format prices
-
-    function formatPrice(price) {
-
-        return new Intl.NumberFormat("en-US", {
-
-            style: "currency",
-            currency: "USD"
-
-        }).format(price);
-
-    }
-
-    // Save updated shopping cart
-
-    function saveCart(updatedCart) {
-
-        try {
-
-            localStorage.setItem(
-                storageKey,
-                JSON.stringify(updatedCart)
-            );
-
-            cart = updatedCart;
-
-            return true;
-
-        } catch (error) {
-
-            status.textContent =
-                "Unable to update your shopping cart.";
-
-            return false;
-
-        }
-
-    }
-
-    // Display shopping cart products
-
-    function renderCart() {
-
-        cartItems.replaceChildren();
-
-        let subtotalCents = 0;
-        let totalQuantity = 0;
-
-        cart.forEach(function (product) {
-
-            subtotalCents +=
-                Math.round(product.price * 100) *
-                product.quantity;
-
-            totalQuantity += product.quantity;
-
-            const item = document.createElement("div");
-
-            item.className = "cart-product";
-
-            // Product image
-
-            if (product.image) {
-
-                const image = document.createElement("img");
-
-                image.src = product.image;
-                image.alt = product.name;
-
-                item.appendChild(image);
-
-            }
-
-            // Product information
-
-            const info = document.createElement("div");
-
-            info.className = "cart-product-info";
-
-            const name = document.createElement("h3");
-
-            name.textContent = product.name;
-
-            const platform = document.createElement("p");
-
-            platform.textContent = product.platform || "";
-
-            const quantity = document.createElement("p");
-
-            quantity.textContent =
-                "Quantity: " + product.quantity;
-
-            const price = document.createElement("p");
-
-            price.className = "cart-product-price";
-
-            price.textContent = formatPrice(
-                product.price * product.quantity
-            );
-
-            info.append(name, platform, quantity, price);
-
-            item.appendChild(info);
-
-            // Remove product button
-
-            const removeButton =
-                document.createElement("button");
-
-            removeButton.className = "remove-cart-item";
-
-            removeButton.type = "button";
-
-            removeButton.textContent = "REMOVE";
-
-            removeButton.setAttribute(
-                "aria-label",
-                "Remove " + product.name
-            );
-
-            removeButton.addEventListener("click", function () {
-
-                const updatedCart = cart.filter(
-                    function (item) {
-
-                        return item.id !== product.id;
-
-                    }
-                );
-
-                if (saveCart(updatedCart)) {
-
-                    renderCart();
-
-                    status.textContent =
-                        product.name + " removed from cart.";
-
-                }
-
-            });
-
-            item.appendChild(removeButton);
-
-            cartItems.appendChild(item);
-
-        });
-
-        // Update order summary
-
-        summaryCount.textContent = totalQuantity;
-
-        subtotalElement.textContent =
-            formatPrice(subtotalCents / 100);
-
-        totalElement.textContent =
-            formatPrice(subtotalCents / 100);
-
-        // Update navigation cart counter
-
-        document.querySelectorAll(".cart-count")
-            .forEach(function (counter) {
-
-                counter.textContent = totalQuantity;
-
-            });
-
-        // Empty cart message
-
-        emptyCart.hidden = cart.length !== 0;
-
-        clearButton.disabled = cart.length === 0;
-
-    }
-
-    // Clear shopping cart
-
-    clearButton.addEventListener("click", function () {
-
-        const confirmed = window.confirm(
-            "Are you sure you want to clear your cart?"
+        console.error(
+            "LOOTSTOP CART INITIALIZATION ERROR:",
+            error
         );
 
-        if (!confirmed) {
-            return;
-        }
+        document.querySelectorAll(".cart-count")
+            .forEach(counter => {
 
-        if (saveCart([])) {
+                counter.textContent = "—";
 
-            renderCart();
+            });
 
-            status.textContent = "Your cart has been cleared.";
-
-        }
-
-    });
-
-    renderCart();
+    }
 
 });
-
 
 // LOOTSTOP - Shipping Calculator
 
@@ -1410,31 +981,75 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function calculateShipping() {
 
-        const subtotal = Math.round(
+    const subtotalText =
+        subtotalElement.textContent.trim();
 
-            Number(
-                subtotalElement.textContent
-                    .replace(/[^0-9.]/g, "")
-            ) * 100
+    // Do not calculate shipping for an invalid cart
 
-        );
+    if (
+        subtotalText === "—" ||
+        subtotalText === ""
+    ) {
 
-        let shipping = 0;
+        shippingCost.textContent = "—";
 
-        if (subtotal > 0) {
+        totalElement.textContent = "—";
 
-            shipping =
-                shippingRates[destination.value][method.value];
+        return;
+
+    }
+
+    const subtotal = Math.round(
+
+        Number(
+            subtotalText.replace(/[^0-9.]/g, "")
+        ) * 100
+
+    );
+
+    if (
+        !Number.isSafeInteger(subtotal) ||
+        subtotal < 0
+    ) {
+
+        shippingCost.textContent = "—";
+
+        totalElement.textContent = "—";
+
+        return;
+
+    }
+
+    let shipping = 0;
+
+    if (subtotal > 0) {
+
+        const rates = shippingRates[destination.value];
+
+        if (
+            !rates ||
+            !Number.isSafeInteger(rates[method.value])
+        ) {
+
+            shippingCost.textContent = "—";
+
+            totalElement.textContent = "—";
+
+            return;
 
         }
 
-        shippingCost.textContent =
-            formatPrice(shipping);
-
-        totalElement.textContent =
-            formatPrice(subtotal + shipping);
+        shipping = rates[method.value];
 
     }
+
+    shippingCost.textContent =
+        formatPrice(shipping);
+
+    totalElement.textContent =
+        formatPrice(subtotal + shipping);
+
+}
 
     // Update shipping method prices
 
