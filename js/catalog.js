@@ -1,6 +1,6 @@
 // ==========================================
 // LOOTSTOP - DYNAMIC PRODUCT CATALOG
-// Version 1.1
+// Version 1.2
 // ==========================================
 
 const LOOTSTOP_API = "https://api.lootstop.xyz/products";
@@ -29,7 +29,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     try {
 
-        const response = await fetch(LOOTSTOP_API);
+        const response = await fetch(LOOTSTOP_API, {
+            cache: "no-store"
+        });
 
         if (!response.ok) {
 
@@ -105,18 +107,62 @@ function createProductCard(product) {
 
     card.className = "product-card";
 
+    // PRODUCT DETAILS URL
+
+    const currentPage =
+        window.location.pathname.split("/").pop() ||
+        "products.html";
+
+    const productURL =
+        `product.html?sku=${encodeURIComponent(product.sku)}` +
+        `&from=${encodeURIComponent(currentPage)}`;
+
     // PRODUCT IMAGE
 
     if (product.image) {
 
-        const image = document.createElement("img");
+        try {
 
-        image.src = product.image;
-        image.alt = product.name;
-        image.className = "product-image";
-        image.loading = "lazy";
+            const imageURL = new URL(product.image);
 
-        card.appendChild(image);
+            if (
+                imageURL.protocol === "https:" &&
+                imageURL.hostname === "images.lootstop.xyz"
+            ) {
+
+                const imageLink = document.createElement("a");
+
+                imageLink.href = productURL;
+
+                imageLink.setAttribute(
+                    "aria-label",
+                    `View ${product.name}`
+                );
+
+                const image = document.createElement("img");
+
+                image.src = imageURL.href;
+                image.alt = product.name;
+                image.className = "product-image";
+                image.loading = "lazy";
+
+                image.onerror = () => {
+
+                    imageLink.remove();
+
+                };
+
+                imageLink.appendChild(image);
+
+                card.appendChild(imageLink);
+
+            }
+
+        } catch (error) {
+
+            console.warn("Invalid product image URL.");
+
+        }
 
     }
 
@@ -124,7 +170,17 @@ function createProductCard(product) {
 
     const name = document.createElement("h3");
 
-    name.textContent = product.name;
+    const nameLink = document.createElement("a");
+
+    nameLink.href = productURL;
+
+    nameLink.textContent = product.name;
+
+    nameLink.style.color = "inherit";
+
+    nameLink.style.textDecoration = "none";
+
+    name.appendChild(nameLink);
 
     card.appendChild(name);
 
@@ -179,6 +235,25 @@ function createProductCard(product) {
         card.appendChild(description);
 
     }
+
+    // ==========================================
+    // VIEW PRODUCT BUTTON
+    // ==========================================
+
+    const viewButton = document.createElement("a");
+
+    viewButton.href = productURL;
+
+    viewButton.textContent = "VIEW PRODUCT";
+
+    viewButton.className = "view-product-button";
+
+    viewButton.setAttribute(
+        "aria-label",
+        `View details for ${product.name}`
+    );
+
+    card.appendChild(viewButton);
 
     return card;
 
