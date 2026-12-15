@@ -2091,7 +2091,24 @@ footer {
     outline-offset: 4px;
 }
 
+/* ==========================================
+   LOOTSTOP - GLOBAL RETRO BRAND FONT
+========================================== */
 
+.navbar .brand {
+    font-family: 'Press Start 2P', monospace !important;
+    font-size: 22px;
+    font-weight: normal;
+    letter-spacing: 0;
+}
+
+@media (max-width: 768px) {
+
+    .navbar .brand {
+        font-size: 18px;
+    }
+
+}
 
 
 
