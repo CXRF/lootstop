@@ -2210,4 +2210,41 @@ footer {
     cursor: not-allowed;
 }
 
+/* ==========================================
+   LOOTSTOP - ORDER PROCESSING INFORMATION
+========================================== */
 
+.processing-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #25204A;
+    border: 1px solid #168CFF;
+    border-radius: 10px;
+    padding: 16px;
+    margin: 20px 0;
+}
+
+.processing-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+}
+
+.processing-info h3 {
+    color: #F2C14E;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.processing-info p {
+    color: #F5F0E8;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 6px;
+}
+
+.processing-info small {
+    color: #B8B8C8;
+    font-size: 12px;
+    line-height: 1.5;
+}
