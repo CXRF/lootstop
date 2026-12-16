@@ -2248,3 +2248,12 @@ footer {
     font-size: 12px;
     line-height: 1.5;
 }
+
+/* Dynamic catalog controls */
+.catalog-filters { display:flex; flex-wrap:wrap; gap:16px; align-items:end; padding:18px; margin: 16px auto; max-width:1200px; background:#25204A; border:1px solid #168CFF; border-radius:8px; color:#F5F0E8; }
+.catalog-filters label { display:flex; flex:1 1 160px; flex-direction:column; gap:6px; min-width:0; }
+.catalog-filters select,.catalog-filters button { font:inherit; min-height:44px; padding:8px; border:1px solid #168CFF; border-radius:5px; background:#101020; color:#F5F0E8; max-width:100%; }
+.catalog-filters button { cursor:pointer; }
+.catalog-filters :focus-visible { outline:3px solid #F2C14E; outline-offset:3px; }
+.catalog-filter-status { flex-basis:100%; margin:0; }
+@media(max-width:480px){.catalog-filters label,.catalog-filters button{flex-basis:100%;}}
