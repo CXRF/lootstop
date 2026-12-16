@@ -1,6 +1,6 @@
 // ==========================================
 // LOOTSTOP - DYNAMIC PRODUCT CATALOG
-// Version 1.2
+// Version 1.3
 // ==========================================
 
 const LOOTSTOP_API = "https://api.lootstop.xyz/products";
@@ -27,10 +27,12 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     catalog.textContent = "Loading products...";
 
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
     try {
 
         const response = await fetch(LOOTSTOP_API, {
-            cache: "no-store"
+            cache: "no-store", signal: controller.signal
         });
 
         if (!response.ok) {
@@ -41,7 +43,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         const data = await response.json();
 
-        if (!data.success || !Array.isArray(data.products)) {
+        if (data.success !== true || !Array.isArray(data.products) || !data.products.every(p => p && typeof p.sku === "string" && /^[A-Z0-9-]{1,100}$/.test(p.sku) && typeof p.name === "string" && Number.isSafeInteger(p.price) && p.price >= 0)) {
 
             throw new Error("Invalid catalog response.");
 
@@ -80,11 +82,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         }
 
-        products.forEach(product => {
-
-            catalog.appendChild(createProductCard(product));
-
-        });
+        mountCatalogFilters(catalog, products);
 
     } catch (error) {
 
@@ -93,9 +91,68 @@ document.addEventListener("DOMContentLoaded", async () => {
         catalog.textContent =
             "Unable to load products. Please try again later.";
 
+    } finally {
+        clearTimeout(timeout);
     }
 
 });
+
+// Filters operate on the current category/platform only.
+function mountCatalogFilters(catalog, products) {
+    const panel = document.createElement("section");
+    panel.className = "catalog-filters";
+    panel.setAttribute("aria-label", "Product filters");
+
+    function control(labelText, options) {
+        const label = document.createElement("label");
+        label.textContent = labelText;
+        const select = document.createElement("select");
+        for (const [value, title] of options) {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = title;
+            select.append(option);
+        }
+        label.append(select);
+        panel.append(label);
+        return select;
+    }
+
+    const values = key => [...new Set(products.map(p => p[key])
+        .filter(v => typeof v === "string" && v.trim()))].sort();
+    const condition = control("Condition", [["", "All conditions"], ...values("condition").map(v => [v,v])]);
+    const platform = control("Platform", [["", "All platforms"], ...values("platform").map(v => [v,v])]);
+    const stock = control("Availability", [["", "All products"], ["available", "In stock"]]);
+    const sort = control("Sort by", [["default", "Default"], ["low", "Price: low to high"], ["high", "Price: high to low"], ["name", "Name: A–Z"]]);
+    const reset = document.createElement("button");
+    reset.type = "button";
+    reset.textContent = "Reset filters";
+    panel.append(reset);
+    const status = document.createElement("p");
+    status.className = "catalog-filter-status";
+    status.setAttribute("role", "status");
+    panel.append(status);
+    catalog.before(panel);
+
+    function render() {
+        const filtered = products.filter(p =>
+            (!condition.value || p.condition === condition.value) &&
+            (!platform.value || p.platform === platform.value) &&
+            (!stock.value || p.in_stock === true || p.in_stock === 1));
+        if (sort.value === "low") filtered.sort((a,b) => a.price-b.price);
+        if (sort.value === "high") filtered.sort((a,b) => b.price-a.price);
+        if (sort.value === "name") filtered.sort((a,b) => a.name.localeCompare(b.name));
+        catalog.replaceChildren(...filtered.map(createProductCard));
+        status.textContent = filtered.length + " of " + products.length + " products";
+        if (!filtered.length) catalog.textContent = "No products match these filters.";
+    }
+    panel.addEventListener("change", render);
+    reset.addEventListener("click", () => {
+        for (const select of [condition, platform, stock, sort]) select.selectedIndex = 0;
+        render();
+    });
+    render();
+}
 
 // ==========================================
 // CREATE PRODUCT CARD
@@ -127,7 +184,8 @@ function createProductCard(product) {
 
             if (
                 imageURL.protocol === "https:" &&
-                imageURL.hostname === "images.lootstop.xyz"
+                imageURL.hostname === "images.lootstop.xyz" &&
+                !imageURL.username && !imageURL.password && !imageURL.port
             ) {
 
                 const imageLink = document.createElement("a");
