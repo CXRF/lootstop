@@ -621,7 +621,7 @@ function updateCheckoutButton() {
 
         !validCart ||
 
-        !window.LootStopCheckout;
+        !window.LootStopCart;
 
 }
 
@@ -630,7 +630,7 @@ if (sandboxMode) {
     checkoutButton.textContent = "TEST CHECKOUT";
 
     checkoutNote.textContent =
-        "Sandbox mode active. No real payments.";
+        "Sandbox mode active. Enter a test address to get USPS rates. No real payments.";
 
 } else {
 
@@ -656,7 +656,7 @@ checkoutButton.addEventListener("click", async () => {
 
     checkoutButton.disabled = true;
 
-    checkoutButton.textContent = "CONNECTING TO STRIPE...";
+    checkoutButton.textContent = "OPENING TEST SHIPPING...";
 
     checkoutStatus.style.color = "#168CFF";
 
@@ -665,7 +665,7 @@ checkoutButton.addEventListener("click", async () => {
 
     try {
 
-        await window.LootStopCheckout.startCheckout();
+        window.location.assign("sandbox-checkout.html");
 
     } catch (error) {
 

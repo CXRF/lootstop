@@ -1428,6 +1428,17 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         details.hidden = false;
 
+        // Release only the local dynamic checkout attempt tied to this verified test session.
+        try {
+            const attemptKey = "lootstopDynamicCheckoutAttemptV1";
+            const attempt = JSON.parse(localStorage.getItem(attemptKey) || "null");
+            if (attempt && attempt.session_id === sessionId) {
+                localStorage.removeItem(attemptKey);
+            }
+        } catch {
+            // Verification remains visible even if browser storage is unavailable.
+        }
+
     } catch (error) {
 
         showError(
