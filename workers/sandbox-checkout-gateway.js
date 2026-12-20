@@ -1,4 +1,4 @@
-// LootStop sandbox checkout gateway — server-side credentials only.
+// LootStop sandbox checkout gateway v1.0.1 — server-side credentials only.
 const ROOT = "/api/sandbox-checkout";
 const ORIGIN = "https://lootstop.xyz";
 const SHIPPING = "https://lootstop-shipping.lootstopstore.workers.dev";
@@ -14,28 +14,47 @@ function decode(value) {
     return Uint8Array.from(atob(value.replace(/-/g,"+").replace(/_/g,"/").padEnd(Math.ceil(value.length/4)*4,"=")),c=>c.charCodeAt(0));
 }
 async function authorized(request,env) {
+    const reject = code => {
+        console.warn("SANDBOX_ACCESS_DENIED",code);
+        return false;
+    };
     try {
-        const issuer = new URL(env.ACCESS_TEAM_DOMAIN);
+        let issuer;
+        try { issuer=new URL(env.ACCESS_TEAM_DOMAIN); } catch {return reject("TEAM_DOMAIN_FORMAT");}
         if (issuer.protocol!=="https:" || !issuer.hostname.endsWith(".cloudflareaccess.com") ||
-            issuer.pathname!=="/" || issuer.username || issuer.password || issuer.port || issuer.search || issuer.hash ||
-            !env.ACCESS_AUD || !env.ACCESS_ALLOWED_EMAIL) return false;
+            issuer.pathname!=="/" || issuer.username || issuer.password || issuer.port || issuer.search || issuer.hash)
+            return reject("TEAM_DOMAIN_FORMAT");
+        if (!env.ACCESS_AUD || !env.ACCESS_ALLOWED_EMAIL) return reject("ACCESS_CONFIG_MISSING");
         const token=request.headers.get("Cf-Access-Jwt-Assertion") || "";
-        if(token.length>12000 || !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token)) return false;
+        if (!token) return reject("JWT_HEADER_MISSING");
+        if(token.length>12000 || !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token)) return reject("JWT_FORMAT");
+        let meta,claims;
         const [a,b,c]=token.split("."), decoder=new TextDecoder();
-        const meta=JSON.parse(decoder.decode(decode(a))), claims=JSON.parse(decoder.decode(decode(b)));
+        try {
+            meta=JSON.parse(decoder.decode(decode(a)));
+            claims=JSON.parse(decoder.decode(decode(b)));
+        } catch {return reject("JWT_DECODE");}
         const now=Math.floor(Date.now()/1000), audiences=Array.isArray(claims.aud)?claims.aud:[claims.aud];
-        if(meta.alg!=="RS256" || typeof meta.kid!=="string" || claims.iss!==issuer.origin ||
-            !audiences.includes(env.ACCESS_AUD) || claims.email!==env.ACCESS_ALLOWED_EMAIL ||
-            !Number.isFinite(claims.exp) || claims.exp<=now ||
-            (claims.nbf!==undefined && (!Number.isFinite(claims.nbf)||claims.nbf>now))) return false;
-        const cert=await fetch(issuer.origin+"/cdn-cgi/access/certs",{redirect:"error",signal:AbortSignal.timeout(5000)});
-        if(!cert.ok) return false;
+        if(meta.alg!=="RS256" || typeof meta.kid!=="string") return reject("JWT_ALGORITHM");
+        if(claims.iss!==issuer.origin) return reject("ISSUER_MISMATCH");
+        if(!audiences.includes(env.ACCESS_AUD)) return reject("AUD_MISMATCH");
+        if(claims.email!==env.ACCESS_ALLOWED_EMAIL) return reject("EMAIL_MISMATCH");
+        if(!Number.isFinite(claims.exp) || claims.exp<=now ||
+            (claims.nbf!==undefined && (!Number.isFinite(claims.nbf)||claims.nbf>now))) return reject("JWT_TIME_INVALID");
+        let cert;
+        try { cert=await fetch(issuer.origin+"/cdn-cgi/access/certs",{redirect:"error",signal:AbortSignal.timeout(5000)}); }
+        catch {return reject("CERT_FETCH_FAILED");}
+        if(!cert.ok) return reject("CERT_HTTP_FAILED");
         const {keys}=await cert.json();
+        if(!Array.isArray(keys)) return reject("CERT_FORMAT");
         const jwk=keys.find(k=>k.kty==="RSA" && k.kid===meta.kid);
-        if(!jwk) return false;
+        if(!jwk) return reject("SIGNING_KEY_NOT_FOUND");
         const key=await crypto.subtle.importKey("jwk",jwk,{name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},false,["verify"]);
-        return crypto.subtle.verify("RSASSA-PKCS1-v1_5",key,decode(c),new TextEncoder().encode(a+"."+b));
-    } catch { return false; }
+        const valid=await crypto.subtle.verify("RSASSA-PKCS1-v1_5",key,decode(c),new TextEncoder().encode(a+"."+b));
+        if(!valid) return reject("JWT_SIGNATURE_INVALID");
+        console.log("SANDBOX_ACCESS_AUTHORIZED");
+        return true;
+    } catch { return reject("JWT_VALIDATION_EXCEPTION"); }
 }
 async function readBody(request) {
     if(request.headers.get("Content-Type")?.split(";")[0].trim().toLowerCase()!=="application/json") throw Error("JSON required.");
