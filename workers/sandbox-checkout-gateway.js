@@ -1,4 +1,4 @@
-// LootStop sandbox checkout gateway v1.0.1 — server-side credentials only.
+// LootStop sandbox checkout gateway v1.0.2 — server-side credentials only.
 const ROOT = "/api/sandbox-checkout";
 const ORIGIN = "https://lootstop.xyz";
 const SHIPPING = "https://lootstop-shipping.lootstopstore.workers.dev";
@@ -42,8 +42,9 @@ async function authorized(request,env) {
         if(!Number.isFinite(claims.exp) || claims.exp<=now ||
             (claims.nbf!==undefined && (!Number.isFinite(claims.nbf)||claims.nbf>now))) return reject("JWT_TIME_INVALID");
         let cert;
-        try { cert=await fetch(issuer.origin+"/cdn-cgi/access/certs",{redirect:"error",signal:AbortSignal.timeout(5000)}); }
+        try { cert=await fetch(issuer.origin+"/cdn-cgi/access/certs",{redirect:"manual",signal:AbortSignal.timeout(5000)}); }
         catch {return reject("CERT_FETCH_FAILED");}
+        if(cert.status>=300 && cert.status<400) return reject("CERT_REDIRECT_BLOCKED");
         if(!cert.ok) return reject("CERT_HTTP_FAILED");
         const {keys}=await cert.json();
         if(!Array.isArray(keys)) return reject("CERT_FORMAT");
@@ -94,7 +95,8 @@ function publicRate(r) {return {rate_id:r.rate_id,carrier:r.carrier,service:r.se
 async function upstream(url,body,secret,checkout=false) {
     const h={"Content-Type":"application/json","Origin":ORIGIN};
     h[checkout?"X-LootStop-Sandbox-Token":"Authorization"]=checkout?secret:"Bearer "+secret;
-    const response=await fetch(url,{method:"POST",redirect:"error",headers:h,body:JSON.stringify(body),signal:AbortSignal.timeout(45000)});
+    const response=await fetch(url,{method:"POST",redirect:"manual",headers:h,body:JSON.stringify(body),signal:AbortSignal.timeout(45000)});
+    if(response.status>=300 && response.status<400) throw Error("Upstream redirect blocked.");
     const data=await response.json();
     return {response,data};
 }
