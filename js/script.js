@@ -1428,6 +1428,13 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         details.hidden = false;
 
+        // Local cleanup must never change a verified payment into a failure.
+        try {
+            await window.LootStopCheckout?.completeVerifiedCheckout(sessionId, order);
+        } catch {
+            console.warn("Unable to update the local checkout attempt.");
+        }
+
     } catch (error) {
 
         showError(
