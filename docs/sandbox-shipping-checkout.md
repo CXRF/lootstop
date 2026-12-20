@@ -3,17 +3,18 @@
 
 ## Setup (Cloudflare)
 1. Create a dedicated Worker called `lootstop-sandbox-gateway` and paste `workers/sandbox-checkout-gateway.js` into it. Do not expose any credentials in GitHub or client code.
-2. Configure the following in Worker Settings:
+2. For Worker compatibility dates before 2026-12-22, enable the `fetch_redirect_error` compatibility flag under Settings > Runtime. This preserves strict no-redirect behavior on certificate and authenticated API requests. See https://developers.cloudflare.com/workers/configuration/compatibility-flags/#reject-redirects-in-fetch.
+3. Configure the following in Worker Settings:
    - Text `GATEWAY_MODE=SANDBOX`
    - Text `ACCESS_TEAM_DOMAIN`: the existing Cloudflare Zero Trust team URL (https://...cloudflareaccess.com).
    - Text `ACCESS_AUD`: application audience for a **new Access application scoped to lootstop.xyz/api/sandbox-checkout/**.
    - Text `ACCESS_ALLOWED_EMAIL`: the authorized tester email, exactly as in the Access JWT.
    - Secret `SHIPPING_SANDBOX_TOKEN`: existing Shipping Worker sandbox authentication token.
    - Secret `SANDBOX_CHECKOUT_TOKEN`: existing Checkout Worker sandbox authentication token.
-3. Protect the exact API prefix with an Access application allowing only the authorized tester. Configure the Worker route `lootstop.xyz/api/sandbox-checkout/*` on the proxied zone. Do not route the entire domain to this Worker.
-4. Test `https://lootstop.xyz/api/sandbox-checkout/session`. It should require Access authentication and return the Sandbox session authorized page for the allowed tester. An unauthenticated POST must never invoke Shipping or Checkout.
-5. Only after that, review the branch and publish the storefront changes for sandbox testing (no live sales). The existing main branch is untouched.
-6. From `cart.html?sandbox=true`, add in-stock test products, open test checkout, authorize with Access, enter a test address, select a USPS rate and continue to Stripe test payment.
+4. Protect the exact API prefix with an Access application allowing only the authorized tester. Configure the Worker route `lootstop.xyz/api/sandbox-checkout/*` on the proxied zone. Do not route the entire domain to this Worker.
+5. Test `https://lootstop.xyz/api/sandbox-checkout/session`. It should require Access authentication and return the Sandbox session authorized page for the allowed tester. An unauthenticated POST must never invoke Shipping or Checkout.
+6. Only after that, review the branch and publish the storefront changes for sandbox testing (no live sales). The existing main branch is untouched.
+7. From `cart.html?sandbox=true`, add in-stock test products, open test checkout, authorize with Access, enter a test address, select a USPS rate and continue to Stripe test payment.
 
 ## Behavior
 - Existing Checkout and Shipping Workers remain sandbox-only; gateway forwards only whitelisted fields and routes, never private tokens to the browser.
