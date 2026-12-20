@@ -293,6 +293,18 @@
                     throw new Error("Invalid Stripe checkout URL.");
                 }
 
+                // Associate the verified Stripe session with this local attempt.
+                // Keep it even when the cart changes during the request.
+                if (attempt.sessionId && attempt.sessionId !== data.session_id) {
+                    throw new Error("Checkout session mismatch. Verify your previous checkout.");
+                }
+
+                localStorage.setItem(ATTEMPT_KEY, JSON.stringify({
+                    ...attempt,
+                    sessionId: data.session_id,
+                    amount: data.total
+                }));
+
                 // VERIFY CART HAS NOT CHANGED
 
                 if (
@@ -372,6 +384,65 @@
     }
 
     // ==========================================
+    // LOCAL CHECKOUT COMPLETION (only after server-verified payment)
+    // Never discard an attempt belonging to a different session.
+    // Preserve a cart that has changed since the purchase.
+    // ==========================================
+
+    async function completeVerifiedCheckout(sessionId, order) {
+
+        if (
+            typeof sessionId !== "string" ||
+            !/^cs_test_[A-Za-z0-9_]{1,247}$/.test(sessionId) ||
+            order?.paid !== true ||
+            order.livemode !== false ||
+            order.currency !== "usd" ||
+            !Number.isSafeInteger(order.amount) ||
+            order.amount <= 0 ||
+            order.orderNumber !== "LS-" + sessionId.slice(-12).toUpperCase() ||
+            !navigator.locks ||
+            !window.LootStopCart
+        ) {
+            return false;
+        }
+
+        return navigator.locks.request(
+            "lootstop-sandbox-checkout",
+            { mode: "exclusive" },
+            () => {
+                const saved = localStorage.getItem(ATTEMPT_KEY);
+                if (!saved) return false;
+
+                let attempt;
+                try { attempt = JSON.parse(saved); } catch { return false; }
+
+                if (
+                    attempt?.sessionId !== sessionId ||
+                    attempt.amount !== order.amount ||
+                    typeof attempt.fingerprint !== "string"
+                ) {
+                    return false;
+                }
+
+                const cart = window.LootStopCart;
+                let matches = false;
+                try {
+                    matches = JSON.stringify(normalizeItems(cart.getCart())) ===
+                        attempt.fingerprint;
+                } catch {
+                    // Empty, unavailable, or changed cart: leave it untouched.
+                }
+
+                if (matches) cart.clearCart();
+
+                localStorage.removeItem(ATTEMPT_KEY);
+                return true;
+            }
+        );
+
+    }
+
+    // ==========================================
     // PUBLIC CHECKOUT CONTROLLER
     // ==========================================
 
@@ -382,6 +453,8 @@
         startCheckout,
 
         setSandboxToken,
+
+        completeVerifiedCheckout,
 
         isProcessing: () => checkoutInProgress
 
