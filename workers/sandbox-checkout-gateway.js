@@ -1,4 +1,4 @@
-// LootStop sandbox checkout gateway v1.0.2 — server-side credentials only.
+// LootStop sandbox checkout gateway v1.0.3 — server-side credentials only.
 const ROOT = "/api/sandbox-checkout";
 const ORIGIN = "https://lootstop.xyz";
 const SHIPPING = "https://lootstop-shipping.lootstopstore.workers.dev";
@@ -100,6 +100,36 @@ async function upstream(url,body,secret,checkout=false) {
     const data=await response.json();
     return {response,data};
 }
+// Never return or log raw provider messages, request bodies, or credentials.
+function upstreamFailure(response,data,checkout){
+    const labels={
+        "Unauthorized.":"SHIPPING_AUTH",
+        "Unauthorized sandbox checkout.":"CHECKOUT_AUTH",
+        "Shipping sandbox unavailable.":"SHIPPING_CONFIG",
+        "Sandbox reservations are currently disabled.":"CHECKOUT_DISABLED",
+        "Unable to retrieve shipping rates.":"SHIPPO_RATES",
+        "No shipping rates available.":"NO_RATES",
+        "Invalid shipping rates response.":"INVALID_RATES",
+        "Shipping service temporarily unavailable.":"SHIPPING_INTERNAL",
+        "Product unavailable.":"PRODUCT_UNAVAILABLE",
+        "Missing product shipping measurements.":"PRODUCT_MEASUREMENTS",
+        "No suitable package. Manual packing required.":"PACKAGE_UNAVAILABLE",
+        "Invalid item for shipping environment.":"INVALID_TEST_ITEM",
+        "Package calculation limit exceeded.":"PACKAGE_LIMIT",
+        "Invalid cart.":"INVALID_CART",
+        "Quote expired or unavailable.":"QUOTE_UNAVAILABLE",
+        "Cart or shipping address changed.":"QUOTE_CHANGED",
+        "Quote not found.":"QUOTE_NOT_FOUND",
+        "Rate not found in quote.":"RATE_NOT_FOUND",
+        "Invalid quote or rate ID.":"INVALID_SELECTION",
+        "Existing checkout requires verification.":"CHECKOUT_REVIEW"
+    };
+    const reason=typeof data?.error==="string"&&Object.hasOwn(labels,data.error)?labels[data.error]:"UPSTREAM_REJECTED";
+    const providerStatus=Number.isInteger(data?.provider_status)&&data.provider_status>=100&&data.provider_status<=599?data.provider_status:null;
+    const service=checkout?"CHECKOUT":"SHIPPING";
+    console.warn("SANDBOX_UPSTREAM_REJECTED",service,response.status,reason,providerStatus);
+    return service+" HTTP "+response.status+" — "+reason+(providerStatus===null?"":" (provider HTTP "+providerStatus+")");
+}
 export default {async fetch(request,env) {
     const url=new URL(request.url);
     if(url.origin!==ORIGIN||!["/session","/quote","/select","/checkout"].some(p=>url.pathname===ROOT+p))return deny("Not found.",404);
@@ -129,7 +159,7 @@ export default {async fetch(request,env) {
         const {response,data}=await upstream(endpoint,payload,checkout?env.SANDBOX_CHECKOUT_TOKEN:env.SHIPPING_SANDBOX_TOKEN,checkout);
         if(!response.ok||data.success!==true){
             const status=[400,403,404,409,422,429,503].includes(response.status)?response.status:502;
-            return deny(status===409?"Quote or previous checkout needs verification.":status===429?"Please wait before trying again.":"Sandbox request could not be completed.",status);
+            return deny(upstreamFailure(response,data,checkout),status);
         }
         if(checkout){
             const link=new URL(data.checkout_url);
