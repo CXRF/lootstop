@@ -3,7 +3,7 @@
 
 ## Setup (Cloudflare)
 1. Create a dedicated Worker called `lootstop-sandbox-gateway` and paste `workers/sandbox-checkout-gateway.js` into it. Do not expose any credentials in GitHub or client code.
-2. For Worker compatibility dates before 2026-12-22, enable the `fetch_redirect_error` compatibility flag under Settings > Runtime. This preserves strict no-redirect behavior on certificate and authenticated API requests. See https://developers.cloudflare.com/workers/configuration/compatibility-flags/#reject-redirects-in-fetch.
+2. Gateway v1.0.2 uses manual redirects and rejects all 3xx responses. No `fetch_redirect_error` compatibility flag is needed.
 3. Configure the following in Worker Settings:
    - Text `GATEWAY_MODE=SANDBOX`
    - Text `ACCESS_TEAM_DOMAIN`: the existing Cloudflare Zero Trust team URL (https://...cloudflareaccess.com).
