@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     // Validate SKU
 
-    if (!/^[A-Z0-9_-]{1,100}$/.test(sku)) {
+    if (sku.startsWith("LS-TEST-") !== window.LootStopBrowse.test || !/^[A-Z0-9_-]{1,100}$/.test(sku)) {
 
         status.textContent = "Invalid or missing product SKU.";
         return;
@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         status.textContent = "Loading product...";
 
         const response = await fetch(
-            `${PRODUCT_API}?sku=${encodeURIComponent(sku)}`,
+            `${PRODUCT_API}?sku=${encodeURIComponent(sku)}` + (window.LootStopBrowse.test ? "&sandbox=true" : ""),
             { cache: "no-store" }
         );
 
@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         const data = await response.json();
 
-        if (!data.success || !data.product) {
+        if (!data.success || !window.LootStopBrowse.valid(data.product) || data.product.sku !== sku) {
 
             throw new Error("Invalid product response.");
 
@@ -391,7 +391,7 @@ function configureBackButton() {
 
     if (/^[a-zA-Z0-9-]+\.html$/.test(source)) {
 
-        backButton.href = source;
+        backButton.href = source + (window.LootStopBrowse.test ? "?sandbox=true" : "");
 
     }
 

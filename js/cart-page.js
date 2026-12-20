@@ -250,7 +250,7 @@ document.addEventListener("DOMContentLoaded", () => {
             link.href =
                 "product.html?sku=" +
                 encodeURIComponent(item.sku) +
-                "&from=cart.html";
+                "&from=cart.html" + (sandboxMode ? "&sandbox=true" : "");
 
             link.textContent = product.name;
 
@@ -634,10 +634,10 @@ if (sandboxMode) {
 
 } else {
 
-    checkoutButton.textContent = "PROCEED TO CHECKOUT";
+    checkoutButton.textContent = "CHECKOUT COMING SOON";
 
     checkoutNote.textContent =
-        "Checkout coming soon.";
+        "Online checkout is not open yet. Your cart stays on this device.";
 
 }
 

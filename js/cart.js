@@ -7,7 +7,10 @@ window.LootStopCart = (() => {
 
     "use strict";
 
-    const STORAGE_KEY = "lootstopCartV2";
+    const sandbox = location.pathname.endsWith("/sandbox-checkout.html") ||
+        new URLSearchParams(location.search).get("sandbox") === "true";
+    const STORAGE_KEY = sandbox ? "lootstopCartTestV7" : "lootstopCartLiveV7";
+    const belongs = sku => sku.startsWith("LS-TEST-") === sandbox;
 
     const PRODUCT_API =
         "https://api.lootstop.xyz/product";
@@ -21,7 +24,7 @@ window.LootStopCart = (() => {
     function getCart() {
 
         const savedCart = JSON.parse(
-            localStorage.getItem(STORAGE_KEY) || "[]"
+            localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem("lootstopCartV2") ?? "[]"
         );
 
         if (!Array.isArray(savedCart)) {
@@ -36,7 +39,7 @@ window.LootStopCart = (() => {
 
             if (
                 item &&
-                typeof item.sku === "string" &&
+                typeof item.sku === "string" && belongs(item.sku) &&
                 /^[A-Z0-9_-]{1,100}$/.test(item.sku) &&
                 Number.isSafeInteger(item.quantity) &&
                 item.quantity > 0 &&
@@ -93,7 +96,7 @@ window.LootStopCart = (() => {
     async function getProduct(sku) {
 
         if (
-            typeof sku !== "string" ||
+            typeof sku !== "string" || !belongs(sku) ||
             !/^[A-Z0-9_-]{1,100}$/.test(sku)
         ) {
 
@@ -102,7 +105,7 @@ window.LootStopCart = (() => {
         }
 
         const response = await fetch(
-            `${PRODUCT_API}?sku=${encodeURIComponent(sku)}`,
+            `${PRODUCT_API}?sku=${encodeURIComponent(sku)}` + (sandbox ? "&sandbox=true" : ""),
             { cache: "no-store" }
         );
 
