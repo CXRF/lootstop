@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Us | LootStop</title>
-    <link rel="stylesheet" href="css/style.css?v=7">
+    <link rel="stylesheet" href="css/style.css?v=7.2">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js"
         async defer></script>
@@ -70,7 +70,7 @@
                 <div class="contact-detail">
                     <span>📱</span>
                     <div>
-                        <h3>Whats App</h3>
+                        <h3>WhatsApp</h3>
                         <p id="contact-store-phone">Loading...</p>
                     </div>
                 </div>
@@ -100,15 +100,16 @@
             </div>
 
             <div class="contact-form">
-                <h2>Send Us a Message</h2>
+                <h2 id="inquiry">Send Us a Message</h2>
+                <p class="ls-inquiry-note">Questions about availability? Include the title, platform and preferred condition. This form does not place an order or reserve stock. Please leave out payment details.</p>
 
                 <form id="lootstop-contact-form" method="post">
                     <label for="name">Full Name</label>
-                    <input type="text" id="name" name="name"
+                    <input type="text" id="name" name="name" autocomplete="name" minlength="2" maxlength="100"
                            placeholder="Enter your name" required>
 
                     <label for="email">Email Address</label>
-                    <input type="email" id="email" name="email"
+                    <input type="email" id="email" name="email" autocomplete="email" maxlength="254"
                            placeholder="Enter your email" required>
 
                     <label for="subject">Subject</label>
@@ -122,11 +123,10 @@
                     </select>
 
                     <label for="message">Your Message</label>
-                    <textarea id="message" name="message" rows="6"
+                    <textarea id="message" name="message" rows="6" minlength="10" maxlength="3000"
                               placeholder="How can we help you?" required></textarea>
 
-                    <button type="submit" class="contact-button">
-                        <div class="cf-turnstile"
+                    <div class="cf-turnstile" data-size="flexible"
      data-sitekey="0x4AAAAAAGxKpzbwZtNpZAnA"
      data-action="contact"
      data-theme="dark">
@@ -142,7 +142,6 @@
 <p id="contact-form-status"
    role="status"
    aria-live="polite"></p>
-                    </button>
                 </form>
             </div>
 
@@ -188,8 +187,8 @@
     </footer>
 
     <script src="js/settings.js?v=1"></script>
-    <script src="js/script.js?v=7"></script>
-    <script src="js/contact.js?v=1"></script>
+    <script src="js/script.js?v=7.2"></script>
+    <script src="js/contact.js?v=7.2"></script>
     
 </body>
 </html>

@@ -160,6 +160,11 @@ function displayProduct(product) {
 
     // Inventory Availability
 
+    if (!window.LootStopBrowse.test) {
+        document.getElementById("cart-message").after(window.LootStopInquiry.link(
+            "Ask about this item", () => product.name + " (" + product.sku + ")"
+        ));
+    }
     const stock = document.getElementById("product-stock");
 
     const quantity = document.getElementById("product-quantity");

@@ -19,6 +19,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!form || !submitButton || !status) return;
 
+    if (window.LootStopBrowse?.test) {
+        form.querySelectorAll("input,textarea,select,button").forEach(el => el.disabled = true);
+        form.addEventListener("submit", event => event.preventDefault());
+        status.textContent = "Sandbox preview. Messages are disabled.";
+        return;
+    }
+    if (location.hash === "#inquiry") {
+        const detail = window.LootStopInquiry?.consume();
+        const fields = form.elements;
+        if (!fields.subject.value) fields.subject.value = "product";
+        if (detail && !fields.message.value) {
+            fields.message.value = "Hi LootStop, could you confirm availability, condition and price for the following?\n\n" + detail;
+        }
+    }
     let submitting = false;
 
     function showStatus(message, success = false) {
@@ -141,7 +155,7 @@ document.addEventListener("DOMContentLoaded", () => {
             form.reset();
 
             showStatus(
-                "Your message has been sent successfully!",
+                "Your request was accepted. Please wait for a reply before sending it again.",
                 true
             );
 

@@ -21,6 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const checkoutButton = document.getElementById("checkout-button");
     const status = document.getElementById("cart-status");
 
+    let requestLink;
     let renderVersion = 0;
     let busy = false;
 
@@ -69,6 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
         clearButton.disabled = true;
         refreshButton.disabled = true;
 
+        requestLink?.remove();
         cartItems.replaceChildren();
 
         summaryCount.textContent = "0";
@@ -163,6 +165,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
             clearButton.disabled = items.length === 0;
 
+            if (!sandboxMode && items.length) {
+                const lines = products.map(({item,product}) =>
+                    item.quantity + " × " + (product?.name || "Item") + " (" + item.sku + ")");
+                const detail = lines.join("\n");
+                requestLink = window.LootStopInquiry.link("Ask about my cart", () =>
+                    detail.length <= 2800 ? detail : "I have a large shopping list. How can I share it with you?");
+                checkoutNote.after(requestLink);
+            }
             cart.updateCartCount();
 
         } catch (error) {
@@ -635,7 +645,7 @@ if (sandboxMode) {
     checkoutButton.textContent = "CHECKOUT COMING SOON";
 
     checkoutNote.textContent =
-        "Online checkout is not open yet. Your cart stays on this device.";
+        "Online checkout is coming soon. You can ask about your items without placing an order.";
 
 }
 

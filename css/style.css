@@ -2304,3 +2304,26 @@ footer {
         filter: brightness(1.07);
     }
 }
+
+/* Availability requests */
+.ls-actions:not([hidden]) {
+    display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin:20px auto 0;
+}
+.ls-actions a, .ls-request {
+    display:inline-flex; align-items:center; justify-content:center;
+    min-height:44px; padding:10px 16px; border-radius:9px; border:1px solid #47769f;
+    color:#f5f0e8; background:#171934; font-weight:600; text-decoration:none;
+}
+.ls-actions a:hover, .ls-request:hover { background:#203667; border-color:#168cff; }
+.ls-actions a:focus-visible, .ls-request:focus-visible { outline:3px solid #f2c14e; outline-offset:3px; }
+.ls-request { margin:14px auto; }
+.ls-empty { grid-column:1/-1; text-align:center; padding:28px 16px 14px; background:#18182b; border-radius:12px; }
+.ls-inquiry-note { color:#d1d5ee; line-height:1.55; margin-bottom:20px; }
+#inquiry { scroll-margin-top:100px; }
+.contact-form,.contact-info,.contact-detail > div { min-width:0; overflow-wrap:anywhere; }
+@media(max-width:480px) {
+    .contact-container { padding-inline:12px; }
+    .contact-form,.contact-info { padding:16px 12px; }
+    .contact-form :is(input,textarea,select) { font-size:16px; }
+    .ls-actions a { width:100%; }
+}

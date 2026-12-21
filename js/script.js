@@ -468,6 +468,8 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelector(".live-search")?.remove();
     document.querySelector(".live-search-empty")?.remove();
     const browse = window.LootStopBrowse;
+    const actions = document.getElementById("live-actions");
+    if (actions) actions.hidden = browse.test;
     const panel = document.createElement("section");
     panel.className = "global-search ls7";
     panel.setAttribute("aria-label","Catalog search");
@@ -488,6 +490,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const stock=panel.querySelector("input[type=checkbox]"), clear=panel.querySelector("button");
     const status=panel.querySelector(".global-search-status"), results=panel.querySelector(".global-search-results");
     const more=panel.querySelector(".ls7-more"), help=panel.querySelector(".ls7-help");
+    const ask=help.querySelector("a");
+    ask.href="contact.html#inquiry";
+    ask.addEventListener("click",()=> {
+        window.LootStopInquiry.prepare([input.value.trim(),platform.value].filter(Boolean).join(" · "));
+    });
     const money=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
     let all=[], limit=6, ready=false;
     function render(append=false) {
@@ -515,10 +522,10 @@ document.addEventListener("DOMContentLoaded", () => {
             price.textContent=money.format(p.price/100)+" · "+(p.available?"In stock":"Out of stock");
             info.append(name,meta,price); a.append(info); results.append(a);
         }
-        status.textContent=!all.length?"Our online shelves are being stocked. Looking for something specific?":
+        status.textContent=!all.length?(browse.test?"No sandbox inventory available.":"Online checkout is coming soon. Ask about a title or check our eBay listings."):
             !rows.length?"No matches. Try another title or clear the filters.":
             "Showing "+Math.min(limit,rows.length)+" of "+rows.length+" · "+(browse.test?"Sandbox inventory":"Online checkout coming soon");
-        more.hidden=limit>=rows.length; help.hidden=!!rows.length;
+        more.hidden=limit>=rows.length; help.hidden=browse.test || !!rows.length;
         if (append) results.children[start]?.focus();
     }
     async function refresh() {
@@ -530,7 +537,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ready=true;clear.textContent="Clear filters";render();
         } catch {
             status.textContent="Inventory is temporarily unavailable. Please try again.";
-            clear.textContent="Try again";help.hidden=false;
+            clear.textContent="Try again";help.hidden=browse.test;
         } finally { clear.disabled=false; }
     }
     input.addEventListener("input",()=>render());
@@ -1510,3 +1517,37 @@ document.addEventListener("DOMContentLoaded",()=>{
         }
     }
 });
+
+/* Keep product requests in this tab, outside URLs and analytics. */
+window.LootStopInquiry = (() => {
+    const key = "lootstop.inquiry.v1";
+    function prepare(detail) {
+        if (window.LootStopBrowse.test) return;
+        try {
+            sessionStorage.removeItem(key);
+            const text = String(detail || "").trim();
+            if (text && text.length <= 2800) {
+                sessionStorage.setItem(key, JSON.stringify({text, time:Date.now()}));
+            }
+        } catch { /* The contact form also works without storage. */ }
+    }
+    function consume() {
+        if (window.LootStopBrowse.test || location.hash !== "#inquiry") return "";
+        try {
+            const item = JSON.parse(sessionStorage.getItem(key));
+            sessionStorage.removeItem(key);
+            if (item && typeof item.text === "string" && item.text.length <= 2800 &&
+                Date.now() - item.time >= 0 && Date.now() - item.time < 300000) return item.text;
+        } catch {}
+        return "";
+    }
+    function link(label, detail) {
+        const a = document.createElement("a");
+        a.className = "ls-request";
+        a.textContent = label;
+        a.href = "contact.html#inquiry";
+        a.addEventListener("click", () => prepare(detail()));
+        return a;
+    }
+    return Object.freeze({link,prepare,consume});
+})();

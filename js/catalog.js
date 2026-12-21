@@ -55,8 +55,18 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         if (products.length === 0) {
 
-            catalog.textContent =
-                "No products available at this time. Check back soon!";
+            const box = document.createElement("div");
+            box.className = "ls-empty";
+            const note = document.createElement("p");
+            note.textContent = window.LootStopBrowse.test
+                ? "No test items in this category."
+                : "No listings here yet. Tell us what you’re looking for.";
+            box.append(note);
+            if (!window.LootStopBrowse.test) {
+                const title = document.querySelector("h1")?.textContent.trim() || [platform, category].join(" ");
+                box.append(window.LootStopInquiry.link("Request an item", () => title + " — "));
+            }
+            catalog.append(box);
 
             return;
 
