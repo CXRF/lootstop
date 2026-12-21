@@ -283,8 +283,9 @@ body {
 
 .product-image {
     width: 100%;
-    height: 250px;
-    object-fit: contain;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
     object-position: center;
     display: block;
     background-color: #18182B;
@@ -752,9 +753,7 @@ footer {
         grid-template-columns: 1fr;
     }
 
-    .product-image {
-        height: 250px;
-    }
+
 }
 
 @media (max-width: 480px) {
@@ -1023,7 +1022,7 @@ footer {
 
 .loot-slide {
     display: none;
-    padding: 25px 50px 30px;
+    padding: 0 0 30px;
 }
 
 .loot-slide.active {
@@ -1034,8 +1033,9 @@ footer {
 .loot-slide img {
     display: block;
     width: 100%;
-    height: 320px;
-    object-fit: contain;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
     object-position: center;
     margin: auto;
     border-radius: 8px;
@@ -1132,11 +1132,7 @@ footer {
 @media (max-width: 600px) {
 
     .loot-slide {
-        padding: 20px 40px;
-    }
-
-    .loot-slide img {
-        height: 200px;
+        padding-bottom: 20px;
     }
 
     .loot-slide h3 {
@@ -1285,7 +1281,7 @@ footer {
 .global-result img {
     width: 85px;
     height: 100px;
-    object-fit: contain;
+    object-fit: cover;
     flex-shrink: 0;
     border-radius: 5px;
 }
@@ -1452,7 +1448,7 @@ footer {
 .cart-product img {
     width: 100px;
     height: 120px;
-    object-fit: contain;
+    object-fit: cover;
     flex-shrink: 0;
     background-color: #18182B;
     border-radius: 6px;
@@ -2269,3 +2265,42 @@ footer {
 .ls7 .global-result-price{color:#f2c14e}
 .ls7-help a:hover,.ls7 button:hover{border-color:#168cff}
 @media(max-width:700px){.ls7{padding:18px 14px}.ls7-tools{grid-template-columns:1fr 1fr}.ls7-tools input{grid-column:1/-1}.ls7-tools select{width:100%;padding:9px 5px;font-size:16px}.ls7 .global-result img{width:64px;height:78px}}
+
+/* Edge-to-edge artwork, with the copy inset below the image. */
+.product-card:has(.product-image) {
+    overflow: hidden;
+    padding: 0 0 20px;
+    min-width: 0;
+}
+.product-card:has(.product-image) > :not(.product-image, a:has(.product-image)) {
+    max-width: calc(100% - 36px);
+}
+.product-card > a:has(.product-image) {
+    display: block;
+    width: 100%;
+}
+.product-card .product-image, .loot-slide img {
+    border-radius: 0;
+    flex: none;
+}
+.product-card > a > .product-image {
+    aspect-ratio: 1;
+}
+.loot-slide :is(h3,p,.btn) {
+    max-width: calc(100% - 32px);
+    margin-inline: auto;
+}
+.loot-slideshow { container-type: inline-size; }
+@supports (width: 1cqw) {
+    .loot-slideshow :is(.slide-prev,.slide-next) { top: 28.125cqw; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .product-card .product-image {
+        transition: transform .42s ease, filter .42s ease;
+        transform-origin: center bottom;
+    }
+    .product-card:is(:hover,:focus-within) .product-image {
+        transform: scale(1.04);
+        filter: brightness(1.07);
+    }
+}
