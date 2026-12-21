@@ -1,9 +1,9 @@
 // ==========================================
 // LOOTSTOP - DYNAMIC PRODUCT CATALOG
-// Version 1.2
+// Version 7.0
 // ==========================================
 
-const LOOTSTOP_API = "https://api.lootstop.xyz/products";
+
 
 // ==========================================
 // LOAD PRODUCTS
@@ -29,27 +29,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     try {
 
-        const response = await fetch(LOOTSTOP_API, {
-            cache: "no-store"
-        });
+        const inventory = await window.LootStopBrowse.load();
 
-        if (!response.ok) {
-
-            throw new Error("Unable to load products.");
-
-        }
-
-        const data = await response.json();
-
-        if (!data.success || !Array.isArray(data.products)) {
-
-            throw new Error("Invalid catalog response.");
-
-        }
-
-        // PRODUCT FILTERING
-
-        const products = data.products.filter(product => {
+        const products = inventory.filter(product => {
 
             const categoryMatch =
                 !category ||
@@ -115,7 +97,7 @@ function createProductCard(product) {
 
     const productURL =
         `product.html?sku=${encodeURIComponent(product.sku)}` +
-        `&from=${encodeURIComponent(currentPage)}`;
+        `&from=${encodeURIComponent(currentPage)}` + (window.LootStopBrowse.test ? "&sandbox=true" : "");
 
     // PRODUCT IMAGE
 

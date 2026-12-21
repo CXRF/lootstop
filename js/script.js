@@ -292,116 +292,6 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
-// LOOTSTOP - Homepage Slideshow
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    const slideshow = document.querySelector(".loot-slideshow");
-
-    if (!slideshow) {
-        return;
-    }
-
-    const slides = slideshow.querySelectorAll(".loot-slide");
-    const dots = document.querySelectorAll(".slide-dot");
-
-    const prevButton = slideshow.querySelector(".slide-prev");
-    const nextButton = slideshow.querySelector(".slide-next");
-    const pauseButton = document.querySelector(".slide-pause");
-
-    let currentSlide = 0;
-    let timer;
-
-    let paused = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    function showSlide(index) {
-
-        currentSlide =
-            (index + slides.length) % slides.length;
-
-        slides.forEach(function (slide, i) {
-            slide.classList.toggle("active", i === currentSlide);
-        });
-
-        dots.forEach(function (dot, i) {
-            dot.classList.toggle("active", i === currentSlide);
-
-            dot.setAttribute(
-                "aria-pressed",
-                i === currentSlide ? "true" : "false"
-            );
-        });
-
-    }
-
-    function startSlideshow() {
-
-        clearInterval(timer);
-
-        if (!paused) {
-            timer = setInterval(function () {
-                showSlide(currentSlide + 1);
-            }, 5000);
-        }
-
-    }
-
-    prevButton.addEventListener("click", function () {
-        showSlide(currentSlide - 1);
-        startSlideshow();
-    });
-
-    nextButton.addEventListener("click", function () {
-        showSlide(currentSlide + 1);
-        startSlideshow();
-    });
-
-    dots.forEach(function (dot, index) {
-
-        dot.addEventListener("click", function () {
-            showSlide(index);
-            startSlideshow();
-        });
-
-    });
-
-    pauseButton.addEventListener("click", function () {
-
-        paused = !paused;
-
-        pauseButton.textContent =
-            paused ? "Play" : "Pause";
-
-        startSlideshow();
-
-    });
-
-    slideshow.addEventListener("mouseenter", function () {
-        clearInterval(timer);
-    });
-
-    slideshow.addEventListener("mouseleave", startSlideshow);
-
-    slideshow.addEventListener("focusin", function () {
-        clearInterval(timer);
-    });
-
-    slideshow.addEventListener("focusout", function (event) {
-        if (!slideshow.contains(event.relatedTarget)) {
-            startSlideshow();
-        }
-    });
-
-    pauseButton.textContent = paused ? "Play" : "Pause";
-
-    showSlide(0);
-    startSlideshow();
-
-});
-
-
 // LOOTSTOP - Live Product Search
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -410,7 +300,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const hero = document.querySelector(".products-hero");
     const sections = document.querySelectorAll(".product-section");
 
-    if (!hero || cards.length === 0) {
+    if (window.location.pathname.endsWith("/products.html") || !hero || cards.length === 0) {
         return;
     }
 
@@ -525,323 +415,134 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
-// LOOTSTOP - Global Product Search
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    const currentPage =
-        window.location.pathname.split("/").pop();
-
-    const isHome =
-        currentPage === "" || currentPage === "index.html";
-
-    const isCategories =
-        currentPage === "products.html";
-
-    if (!isHome && !isCategories) {
-        return;
+// LootStop 7.0 · Search the inventory API, not static page markup.
+window.LootStopBrowse = (() => {
+    const test = new URLSearchParams(location.search).get("sandbox") === "true";
+    const valid = p => p && typeof p.sku === "string" &&
+        /^[A-Z0-9_-]{1,100}$/.test(p.sku) && p.sku.startsWith("LS-TEST-") === test &&
+        typeof p.name === "string" && p.name.trim() && Number.isSafeInteger(p.price) &&
+        p.price > 0 && Number.isSafeInteger(p.available) && p.available >= 0;
+    function normalize(value) {
+        return String(value).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+            .replace(/\b(?:ps|playstation)\s*([1-5])\b/g, "playstation $1")
+            .replace(/\bsnes\b/g,"super nintendo").replace(/\bn64\b/g,"nintendo 64")
+            .replace(/\bgba\b/g,"game boy advance").replace(/\bnes\b/g,"nintendo nes")
+            .replace(/[^a-z0-9]+/g," ").trim();
     }
-
-    const hero = document.querySelector(
-        isHome ? ".hero" : ".products-hero"
-    );
-
-    if (!hero) {
-        return;
+    function matches(rows, query, platform, stock, sort) {
+        const words = normalize(query).split(" ");
+        return rows.filter(p => {
+            if ((platform && platform !== p.platform) || (stock && p.available < 1)) return false;
+            const text = normalize([p.name,p.category,p.platform,p.condition,p.sku,p.description].join(" "));
+            return words.every(w => text.includes(w));
+        }).sort((a,b) => (sort === "low" ? a.price-b.price : sort === "high" ?
+            b.price-a.price : 0) || a.name.localeCompare(b.name));
     }
-
-    // Remove local search from Categories
-
-    const localSearch = document.querySelector(".live-search");
-    const localEmpty = document.querySelector(".live-search-empty");
-
-    if (localSearch) {
-        localSearch.remove();
-    }
-
-    if (localEmpty) {
-        localEmpty.remove();
-    }
-
-    // LootStop inventory pages
-
-    const inventoryPages = [
-
-        // Retro Video Games
-
-        "playstation-1.html",
-        "playstation-2.html",
-        "playstation-3.html",
-        "nintendo-nes.html",
-        "super-nintendo.html",
-        "nintendo-64.html",
-        "nintendo-gamecube.html",
-        "nintendo-wii.html",
-        "atari-2600.html",
-        "sega-genesis.html",
-        "sega-dreamcast.html",
-        "xbox-original.html",
-        "xbox-360.html",
-
-        // Modern Video Games
-
-        "playstation-4.html",
-        "playstation-5.html",
-        "nintendo-switch.html",
-        "nintendo-switch-2.html",
-        "xbox-one.html",
-        "xbox-series-x.html",
-
-        // Consoles and Accessories
-
-        "retro-consoles.html",
-        "modern-consoles.html",
-        "handhelds.html",
-        "headsets.html",
-        "controllers.html"
-
-    ];
-
-    // Create global search
-
-    const search = document.createElement("section");
-
-    search.className = "global-search";
-
-    search.innerHTML = `
-        <h2>FIND YOUR NEXT GAME</h2>
-
-        <input
-            type="search"
-            class="global-search-input"
-            placeholder="Search games, consoles, accessories..."
-            aria-label="Search all LootStop products"
-            autocomplete="off">
-
-        <p class="global-search-status"
-           aria-live="polite"></p>
-
-        <div class="global-search-results"></div>
-    `;
-
-    hero.after(search);
-
-    const input = search.querySelector(".global-search-input");
-    const status = search.querySelector(".global-search-status");
-    const results = search.querySelector(".global-search-results");
-
-    let inventoryPromise = null;
-    let failedPages = 0;
-
-    // Load products from existing HTML pages
-
-    async function loadInventory() {
-
-        failedPages = 0;
-
-        const pageResults = await Promise.all(
-
-            inventoryPages.map(async function (page) {
-
-                try {
-
-                    const response = await fetch(page);
-
-                    if (!response.ok) {
-                        throw new Error("Page unavailable");
-                    }
-
-                    const html = await response.text();
-
-                    const doc = new DOMParser().parseFromString(
-                        html, "text/html"
-                    );
-
-                    const heading =
-                        doc.querySelector(".products-hero h1");
-
-                    const platform = heading
-                        ? heading.textContent.trim()
-                        : page.replace(".html", "")
-                              .replace(/-/g, " ");
-
-                    const cards =
-                        doc.querySelectorAll(".product-card");
-
-                    return Array.from(cards).map(function (card) {
-
-                        const name = card.querySelector("h3");
-                        const image = card.querySelector("img");
-                        const price = card.querySelector(".price, h4");
-
-                        return {
-                            name: name ? name.textContent.trim() : "",
-                            image: image ? image.getAttribute("src") : "",
-                            price: price ? price.textContent.trim() : "",
-                            platform: platform,
-                            description: card.textContent,
-                            page: page
-                        };
-
-                    }).filter(function (product) {
-                        return product.name !== "";
-                    });
-
-                } catch (error) {
-
-                    failedPages++;
-
-                    console.warn(
-                        "Could not load inventory:", page
-                    );
-
-                    return [];
-
-                }
-
-            })
-
-        );
-
-        return pageResults.flat();
-
-    }
-
-    // Recognize common gaming abbreviations
-
-    function normalize(text) {
-
-        return text.toLowerCase()
-
-            .replace(/\bgta\b/g, "grand theft auto")
-            .replace(/\bps([1-5])\b/g, "playstation $1")
-            .replace(/\bsnes\b/g, "super nintendo")
-            .replace(/\bn64\b/g, "nintendo 64")
-            .replace(/\bgba\b/g, "game boy advance")
-            .replace(/\bnes\b/g, "nintendo nes")
-
-            .replace(/[^a-z0-9\s]/g, " ")
-            .replace(/\s+/g, " ")
-            .trim();
-
-    }
-
-    // Display matching products
-
-    async function searchProducts() {
-
-        const originalQuery = input.value;
-        const query = normalize(originalQuery);
-
-        results.replaceChildren();
-
-        if (query.length < 2) {
-
-            status.textContent = "";
-
-            return;
-
-        }
-
-        status.textContent = "Searching LootStop...";
-
-        if (!inventoryPromise) {
-            inventoryPromise = loadInventory();
-        }
-
-        const inventory = await inventoryPromise;
-
-        // Ignore outdated searches
-
-        if (input.value !== originalQuery) {
-            return;
-        }
-
-        const words = query.split(" ");
-
-        const matches = inventory.filter(function (product) {
-
-            const productText = normalize(
-
-                product.name + " " +
-                product.platform + " " +
-                product.description + " " +
-                product.page
-
-            );
-
-            return words.every(function (word) {
-                return productText.includes(word);
-            });
-
-        });
-
-        status.textContent =
-            matches.length + " products found";
-
-        if (matches.length > 20) {
-            status.textContent += " — showing first 20";
-        }
-
-        if (failedPages > 0) {
-            status.textContent +=
-                " — some inventory pages could not be loaded";
-        }
-
-        matches.slice(0, 20).forEach(function (product) {
-
-            const result = document.createElement("a");
-
-            result.className = "global-result";
-            result.href = product.page;
-
-            if (product.image) {
-
-                const image = document.createElement("img");
-
-                image.src = product.image;
-                image.alt = product.name;
-                image.loading = "lazy";
-
-                result.appendChild(image);
-
+    async function load() {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 10000);
+        try {
+            const inventory = new Map();
+            const url = new URL("https://api.lootstop.xyz/products");
+            if (test) url.searchParams.set("sandbox","true");
+            for (let page=1; page<=100; page++) {
+                url.searchParams.set("page", String(page));
+                const res = await fetch(url, {cache:"no-store",signal:controller.signal});
+                if (!res.ok) throw Error("Catalog unavailable");
+                const data = await res.json();
+                if (data.success !== true || !Array.isArray(data.products)) throw Error("Invalid catalog");
+                for (const p of data.products) if (valid(p)) inventory.set(p.sku,p);
+                if (!data.has_more) return [...inventory.values()];
             }
-
-            const info = document.createElement("div");
-            info.className = "global-result-info";
-
-            const name = document.createElement("h3");
-            name.textContent = product.name;
-
-            const platform = document.createElement("p");
-            platform.textContent = product.platform;
-
-            const price = document.createElement("p");
-            price.className = "global-result-price";
-            price.textContent = product.price;
-
-            info.append(name, platform, price);
-            result.appendChild(info);
-            results.appendChild(result);
-
-        });
-
-        if (matches.length === 0 && failedPages === 0) {
-
-            status.textContent =
-                "No products found. Try a different search.";
-
-        }
-
+            throw Error("Catalog too large");
+        } finally { clearTimeout(timer); }
     }
+    return {test,valid,matches,load};
+})();
 
-    // Search while typing
-
-    input.addEventListener("input", searchProducts);
-
+document.addEventListener("DOMContentLoaded", () => {
+    const page = location.pathname.split("/").pop() || "index.html";
+    if (!["index.html","products.html"].includes(page)) return;
+    const hero = document.querySelector(".hero, .products-hero");
+    if (!hero) return;
+    document.querySelector(".live-search")?.remove();
+    document.querySelector(".live-search-empty")?.remove();
+    const browse = window.LootStopBrowse;
+    const panel = document.createElement("section");
+    panel.className = "global-search ls7";
+    panel.setAttribute("aria-label","Catalog search");
+    panel.innerHTML = `
+      <h2>FIND YOUR NEXT GAME OR CONSOLE</h2>
+      <div class="ls7-tools">
+        <input type="search" class="global-search-input" aria-label="Search inventory" placeholder="Title, console or accessory" maxlength="100">
+        <select aria-label="Platform"><option value="">All platforms</option></select>
+        <select aria-label="Sort products"><option value="">Name A–Z</option><option value="low">Price low to high</option><option value="high">Price high to low</option></select>
+      </div>
+      <div class="ls7-options"><label><input type="checkbox"> In stock only</label><button type="button">Clear filters</button></div>
+      <p class="global-search-status" role="status">Checking inventory…</p>
+      <div class="global-search-results"></div>
+      <button type="button" class="ls7-more" hidden>Show more</button>
+      <div class="ls7-help" hidden><a href="contact.html">Ask about a product</a><a href="https://www.ebay.com/usr/lootstopstore" rel="noopener noreferrer" target="_blank">Visit our eBay store ↗</a></div>`;
+    hero.after(panel);
+    const input=panel.querySelector("input"), [platform,sort]=panel.querySelectorAll("select");
+    const stock=panel.querySelector("input[type=checkbox]"), clear=panel.querySelector("button");
+    const status=panel.querySelector(".global-search-status"), results=panel.querySelector(".global-search-results");
+    const more=panel.querySelector(".ls7-more"), help=panel.querySelector(".ls7-help");
+    const money=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
+    let all=[], limit=6, ready=false;
+    function render(append=false) {
+        if (!ready) return;
+        if (!append) { limit=6; results.replaceChildren(); }
+        const rows=browse.matches(all,input.value,platform.value,stock.checked,sort.value);
+        const start=results.childElementCount;
+        for(const p of rows.slice(start,limit)) {
+            const a=document.createElement("a");
+            a.className="global-result";
+            a.href="product.html?sku="+encodeURIComponent(p.sku)+"&from="+page+(browse.test?"&sandbox=true":"");
+            if (p.image) {
+                try {
+                    const u=new URL(p.image);
+                    if(u.origin==="https://images.lootstop.xyz" && !u.username && !u.password) {
+                        const img=document.createElement("img");
+                        img.alt=""; img.loading="lazy"; img.onerror=()=>img.remove(); img.src=u.href; a.append(img);
+                    }
+                } catch {}
+            }
+            const info=document.createElement("div"); info.className="global-result-info";
+            const name=document.createElement("strong"), meta=document.createElement("p");
+            name.textContent=p.name; meta.textContent=[p.platform,p.condition].filter(Boolean).join(" · ");
+            const price=document.createElement("span"); price.className="global-result-price";
+            price.textContent=money.format(p.price/100)+" · "+(p.available?"In stock":"Out of stock");
+            info.append(name,meta,price); a.append(info); results.append(a);
+        }
+        status.textContent=!all.length?"Our online shelves are being stocked. Looking for something specific?":
+            !rows.length?"No matches. Try another title or clear the filters.":
+            "Showing "+Math.min(limit,rows.length)+" of "+rows.length+" · "+(browse.test?"Sandbox inventory":"Online checkout coming soon");
+        more.hidden=limit>=rows.length; help.hidden=!!rows.length;
+        if (append) results.children[start]?.focus();
+    }
+    async function refresh() {
+        clear.disabled=true;
+        status.textContent="Checking inventory…";
+        try {
+            all=await browse.load();
+            for(const p of [...new Set(all.map(r=>r.platform).filter(Boolean))].sort()) platform.add(new Option(p,p));
+            ready=true;clear.textContent="Clear filters";render();
+        } catch {
+            status.textContent="Inventory is temporarily unavailable. Please try again.";
+            clear.textContent="Try again";help.hidden=false;
+        } finally { clear.disabled=false; }
+    }
+    input.addEventListener("input",()=>render());
+    for(const control of [platform,sort,stock]) control.addEventListener("change",()=>render());
+    clear.addEventListener("click",()=>{
+        if(!ready) return refresh();
+        input.value=platform.value=sort.value=""; stock.checked=false;render();input.focus();
+    });
+    more.addEventListener("click",()=>{limit+=6;render(true);});
+    refresh();
 });
 
-// ==========================================
 // LOOTSTOP - GLOBAL SHOPPING CART NAVIGATION
 // Version 2.0
 // ==========================================
@@ -859,7 +560,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         const cartItem = document.createElement("li");
 
         cartItem.innerHTML = `
-            <a href="cart.html"
+            <a href="cart.html${window.LootStopBrowse.test ? "?sandbox=true" : ""}"
                class="cart-link"
                aria-label="Shopping cart">
 
@@ -883,7 +584,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
                 const script = document.createElement("script");
 
-                script.src = "js/cart.js?v=3";
+                script.src = "js/cart.js?v=7";
 
                 script.onload = resolve;
 
@@ -1795,3 +1496,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
+
+document.addEventListener("DOMContentLoaded",()=>{
+    if(!window.LootStopBrowse.test) return;
+    const banner=document.createElement("p");
+    banner.textContent="SANDBOX · Test inventory and cart only";
+    banner.style.cssText="padding:12px;text-align:center;background:#f2c14e;color:#101020;font-weight:bold";
+    document.body.prepend(banner);
+    for(const link of document.querySelectorAll("a[href]")){
+        const url=new URL(link.href,location.href);
+        if(url.origin===location.origin && url.pathname.endsWith(".html")){
+            url.searchParams.set("sandbox","true");link.href=url.href;
+        }
+    }
+});
