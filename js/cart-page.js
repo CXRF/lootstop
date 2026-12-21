@@ -600,7 +600,7 @@ function updateCheckoutButton() {
     try {
 
         validCart =
-            cart.getCart().length > 0 &&
+            cart.getCart().length > 0 && cart.getCount() <= 20 &&
             /^\$[\d,]+\.\d{2}$/.test(subtotal.textContent) &&
             /^\$[\d,]+\.\d{2}$/.test(total.textContent) &&
             Number(total.textContent.replace(/[$,]/g, "")) > 0;
@@ -619,9 +619,7 @@ function updateCheckoutButton() {
 
         checkoutPending ||
 
-        !validCart ||
-
-        !window.LootStopCheckout;
+        !validCart;
 
 }
 
@@ -630,7 +628,7 @@ if (sandboxMode) {
     checkoutButton.textContent = "TEST CHECKOUT";
 
     checkoutNote.textContent =
-        "Sandbox mode active. No real payments.";
+        "Test items only. Up to 20 units. Confirm your address and shipping rate on the next page.";
 
 } else {
 
@@ -656,34 +654,7 @@ checkoutButton.addEventListener("click", async () => {
 
     checkoutButton.disabled = true;
 
-    checkoutButton.textContent = "CONNECTING TO STRIPE...";
-
-    checkoutStatus.style.color = "#168CFF";
-
-    checkoutStatus.textContent =
-        "Verifying your order. Please wait...";
-
-    try {
-
-        await window.LootStopCheckout.startCheckout();
-
-    } catch (error) {
-
-        console.error("LOOTSTOP CHECKOUT ERROR:", error);
-
-        checkoutStatus.style.color = "#EF4444";
-
-        checkoutStatus.textContent =
-            error.message || "Unable to start checkout.";
-
-        checkoutPending = false;
-
-        checkoutButton.textContent = "TEST CHECKOUT";
-
-        updateCheckoutButton();
-
-    }
-
+    window.location.assign("sandbox-checkout.html");
 });
 
 const checkoutObserver = new MutationObserver(() => {

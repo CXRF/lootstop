@@ -292,116 +292,6 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
-// LOOTSTOP - Homepage Slideshow
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    const slideshow = document.querySelector(".loot-slideshow");
-
-    if (!slideshow) {
-        return;
-    }
-
-    const slides = slideshow.querySelectorAll(".loot-slide");
-    const dots = document.querySelectorAll(".slide-dot");
-
-    const prevButton = slideshow.querySelector(".slide-prev");
-    const nextButton = slideshow.querySelector(".slide-next");
-    const pauseButton = document.querySelector(".slide-pause");
-
-    let currentSlide = 0;
-    let timer;
-
-    let paused = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    function showSlide(index) {
-
-        currentSlide =
-            (index + slides.length) % slides.length;
-
-        slides.forEach(function (slide, i) {
-            slide.classList.toggle("active", i === currentSlide);
-        });
-
-        dots.forEach(function (dot, i) {
-            dot.classList.toggle("active", i === currentSlide);
-
-            dot.setAttribute(
-                "aria-pressed",
-                i === currentSlide ? "true" : "false"
-            );
-        });
-
-    }
-
-    function startSlideshow() {
-
-        clearInterval(timer);
-
-        if (!paused) {
-            timer = setInterval(function () {
-                showSlide(currentSlide + 1);
-            }, 5000);
-        }
-
-    }
-
-    prevButton.addEventListener("click", function () {
-        showSlide(currentSlide - 1);
-        startSlideshow();
-    });
-
-    nextButton.addEventListener("click", function () {
-        showSlide(currentSlide + 1);
-        startSlideshow();
-    });
-
-    dots.forEach(function (dot, index) {
-
-        dot.addEventListener("click", function () {
-            showSlide(index);
-            startSlideshow();
-        });
-
-    });
-
-    pauseButton.addEventListener("click", function () {
-
-        paused = !paused;
-
-        pauseButton.textContent =
-            paused ? "Play" : "Pause";
-
-        startSlideshow();
-
-    });
-
-    slideshow.addEventListener("mouseenter", function () {
-        clearInterval(timer);
-    });
-
-    slideshow.addEventListener("mouseleave", startSlideshow);
-
-    slideshow.addEventListener("focusin", function () {
-        clearInterval(timer);
-    });
-
-    slideshow.addEventListener("focusout", function (event) {
-        if (!slideshow.contains(event.relatedTarget)) {
-            startSlideshow();
-        }
-    });
-
-    pauseButton.textContent = paused ? "Play" : "Pause";
-
-    showSlide(0);
-    startSlideshow();
-
-});
-
-
 // LOOTSTOP - Live Product Search
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -552,12 +442,19 @@ window.LootStopBrowse = (() => {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 10000);
         try {
-            const res = await fetch("https://api.lootstop.xyz/products"+(test?"?sandbox=true":""),
-                {cache:"no-store",signal:controller.signal});
-            if (!res.ok) throw Error("Catalog unavailable");
-            const data = await res.json();
-            if (data.success !== true || !Array.isArray(data.products)) throw Error("Invalid catalog");
-            return data.products.filter(valid);
+            const inventory = new Map();
+            const url = new URL("https://api.lootstop.xyz/products");
+            if (test) url.searchParams.set("sandbox","true");
+            for (let page=1; page<=100; page++) {
+                url.searchParams.set("page", String(page));
+                const res = await fetch(url, {cache:"no-store",signal:controller.signal});
+                if (!res.ok) throw Error("Catalog unavailable");
+                const data = await res.json();
+                if (data.success !== true || !Array.isArray(data.products)) throw Error("Invalid catalog");
+                for (const p of data.products) if (valid(p)) inventory.set(p.sku,p);
+                if (!data.has_more) return [...inventory.values()];
+            }
+            throw Error("Catalog too large");
         } finally { clearTimeout(timer); }
     }
     return {test,valid,matches,load};
