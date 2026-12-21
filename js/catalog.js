@@ -7,6 +7,23 @@
 
 // ==========================================
 // LOAD PRODUCTS
+
+function platformKey(value) {
+    const key = String(value || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const aliases = {
+        nintendoentertainmentsystem:"nes", supernintendo:"snes", supernintendoentertainmentsystem:"snes",
+        nintendo64:"n64", nintendogamecube:"gamecube", ngc:"gamecube", nintendowii:"wii",
+        playstation:"ps1", psx:"ps1", playstationportable:"psp", playstationvita:"psvita",
+        segagenesis:"genesis", segadreamcast:"dreamcast", segagamegear:"gamegear",
+        originalxbox:"xbox", xboxoriginal:"xbox", microsoftxbox:"xbox",
+        nintendoswitch:"switch", nintendoswitch2:"switch2",
+        gameboy:"gb", gameboycolor:"gbc", gameboyadvance:"gba",
+        nintendogameboy:"gb", nintendogameboycolor:"gbc", nintendogameboyadvance:"gba",
+        nintendods:"nds", ds:"nds", nintendo3ds:"3ds", controller:"controllers", headset:"headsets"
+    };
+    return Object.hasOwn(aliases, key) ? aliases[key] : key.replace(/^(?:sony)?playstation([1-5])$/, "ps$1");
+}
+
 // ==========================================
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -39,11 +56,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             const platformMatch =
                 !platform ||
-                product.platform === platform;
+                platformKey(product.platform) === platformKey(platform);
 
             const multiplePlatformsMatch =
                 platforms.length === 0 ||
-                platforms.includes(product.platform);
+                platforms.some(value => platformKey(value) === platformKey(product.platform));
 
             return categoryMatch &&
                    platformMatch &&
