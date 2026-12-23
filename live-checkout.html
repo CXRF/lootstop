@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>LootStop | Shipping & payment</title>
+<link rel="stylesheet" href="live.css">
+<script defer src="js/cart.js?v=7"></script>
+<script defer src="live.js"></script>
+</head>
+<body>
+<header><a class="logo" href="/">LOOTSTOP</a><a href="cart.html">Back to cart</a></header>
+<main >
+<small>LOOTSTOP &nbsp; / &nbsp; CHECKOUT</small>
+<h1>Shipping & payment</h1>
+<p id="status" role="status">Checking availability…</p>
+<noscript>Enable JavaScript to check your order.</noscript>
+<button id="resume" hidden>Check previous checkout</button>
+<div class="grid" hidden id="content">
+<form id="shipping" method="post">
+<h2>1. Delivery address</h2>
+<p>United States and Puerto Rico</p>
+<label>Recipient<input autocomplete="shipping name" name="recipient_name" maxlength="120" required></label>
+<label>Street address<input autocomplete="shipping address-line1" name="address_line_1" maxlength="150" required></label>
+<label>Apartment, suite or unit (optional)<input autocomplete="shipping address-line2" name="address_line_2" maxlength="150"></label>
+<label>City<input autocomplete="shipping address-level2" name="city_locality" maxlength="100" required></label>
+<div class="pair">
+<label>State / territory<select name="state_province" autocomplete="shipping address-level1" required><option value="">Select…</option></select></label>
+<label>ZIP code<input name="postal_code" autocomplete="shipping postal-code" maxlength="10" pattern="[0-9]{5}(-[0-9]{4})?" required></label>
+</div>
+<div id="challenge"></div>
+<button id="quote" disabled>Get shipping rates</button>
+</form>
+<aside>
+<h2>2. Review order</h2>
+<ul id="items"></ul>
+<section id="rates" hidden>
+<label>Shipping service<select id="rate"></select></label>
+<dl><dt>Items</dt><dd id="subtotal"></dd><dt>Shipping</dt><dd id="shipping-cost"></dd><dt>Tax</dt><dd id="tax"></dd><dt>Total USD</dt><dd id="total"></dd></dl>
+<p id="expires"></p>
+<button id="pay" disabled>Continue to Stripe</button>
+</section>
+<p>You’ll review the payment on Stripe. A shipping quote does not reserve stock.</p>
+</aside>
+</div>
+<footer><a href="contact.html">Contact LootStop</a><a href="products.html">Browse categories</a></footer>
+</main></body></html>
