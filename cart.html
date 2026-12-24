@@ -131,86 +131,27 @@
 
             </div>
 
-            <!-- Shipping Calculator -->
+            <!-- Final shipping and tax are calculated at checkout -->
 
-            <div class="shipping-calculator">
-
-                <h3>SHIPPING CALCULATOR</h3>
-
-                <label for="shipping-destination">
-                    Shipping Destination
-                </label>
-
-                <select id="shipping-destination">
-
-                    <option value="pr">
-                        Puerto Rico
-                    </option>
-
-                    <option value="us">
-                        United States - 50 States
-                    </option>
-
-                </select>
-
-                <label for="shipping-zip">
-                    ZIP Code
-                </label>
-
-                <input type="text"
-                       id="shipping-zip"
-                       placeholder="Enter ZIP Code"
-                       inputmode="numeric"
-                       autocomplete="postal-code"
-                       maxlength="5"
-                       pattern="[0-9]{5}">
-
-                <label for="shipping-method">
-                    Shipping Method
-                </label>
-
-                <select id="shipping-method">
-
-                    <option value="standard">
-                        Standard Shipping
-                    </option>
-
-                    <option value="priority">
-                        Priority Shipping
-                    </option>
-
-                </select>
-
-                <p class="shipping-note">
-                    Estimated shipping rates.
-                    Final charges will be confirmed at checkout.
-                </p>
-
+            <div class="cart-summary-row">
+                <span>Shipping</span>
+                <span id="shipping-cost">Calculated at checkout</span>
             </div>
 
             <div class="cart-summary-row">
-
-                <span>Estimated Shipping</span>
-
-                <span id="shipping-cost">$0.00</span>
-
-            </div>
-
-            <div class="cart-summary-row">
-
                 <span>Sales Tax</span>
-
-                <span id="cart-tax">Not calculated</span>
-
+                <span id="cart-tax">Calculated at checkout</span>
             </div>
 
             <div class="cart-summary-total">
-
-                <span>Estimated Total</span>
-
+                <span>Subtotal before shipping and tax</span>
                 <span id="cart-total">$0.00</span>
-
             </div>
+
+            <p class="shipping-note">
+                Final shipping rates, applicable taxes and any shipping discounts
+                will be confirmed before payment.
+            </p>
 
             <!-- Dynamic Processing Time -->
 
