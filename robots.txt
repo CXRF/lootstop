@@ -1,0 +1,11 @@
+
+User-agent: *
+Allow: /
+
+Disallow: /api/
+Disallow: /sandbox-checkout.html
+Disallow: /checkout.html
+Disallow: /order-confirmation.html
+Disallow: /cart.html
+
+Sitemap: https://lootstop.xyz/sitemap.xml
