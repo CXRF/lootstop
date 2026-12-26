@@ -1,0 +1,83 @@
+/* LootStop: compact progressive-enhancement navigation for phones.
+   Desktop and no-JavaScript navigation remain unchanged. */
+.ls-mobile-bar,.ls-mobile-panel { display:none !important; }
+@media(max-width:768px) {
+  header.ls-mobile-header {
+    position:sticky; top:0; z-index:1000;
+  }
+  .navbar.ls-mobile-ready {
+    display:flex; flex-direction:column; align-items:stretch; gap:0;
+    padding:0; position:relative; background:#080812; border-bottom:1px solid #168cff;
+  }
+  .navbar.ls-mobile-ready > .brand,
+  .navbar.ls-mobile-ready > .nav-links { display:none !important; }
+  .navbar.ls-mobile-ready > .ls-mobile-bar {
+    display:grid !important;
+    grid-template-columns:52px minmax(0,1fr) 52px;
+    align-items:center; gap:6px; min-height:72px;
+    padding:6px 12px; width:100%;
+  }
+  .ls-mobile-bar .ls-mobile-logo {
+    display:flex; align-items:center; justify-content:center; gap:7px;
+    min-width:0; text-decoration:none; color:#168cff; font-weight:700;
+    white-space:nowrap;
+  }
+  .ls-mobile-logo img {
+    width:58px; height:58px; flex:0 0 58px; object-fit:contain;
+    border-radius:9px; display:block;
+  }
+  .ls-mobile-wordmark {
+    font-family:'Press Start 2P',monospace; font-size:12px;
+    letter-spacing:-.5px; color:#f5f0e8;
+  }
+  .ls-mobile-menu-toggle,.ls-mobile-cart {
+    position:relative; width:48px; height:48px; border:1px solid #34415c; border-radius:12px;
+    display:inline-flex; align-items:center; justify-content:center;
+    background:#15172a; color:#e9f4ff; text-decoration:none; cursor:pointer;
+    flex:0 0 auto; font:inherit; justify-self:center;
+  }
+  .ls-mobile-menu-toggle svg,.ls-mobile-cart svg {
+    display:block; width:23px; height:23px; fill:none;
+    stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round;
+  }
+  .ls-mobile-cart {
+    color:#9ed4ff;
+  }
+  .ls-mobile-cart .cart-count {
+    position:absolute; inset-inline-end:-4px; inset-block-start:-4px;
+    min-width:21px; height:21px; padding:0 4px; border:2px solid #080812;
+    font-size:11px; color:#fff; background:#168cff;
+  }
+  .ls-mobile-menu-toggle[aria-expanded="true"] {
+    background:#203667; border-color:#168cff;
+  }
+  .navbar.ls-mobile-ready > .ls-mobile-panel:not([hidden]) {
+    display:flex !important; flex-direction:column; gap:2px;
+    list-style:none; position:absolute; inset-inline:0; top:100%;
+    padding:8px 12px 12px; margin:0; background:#111326; border-bottom:1px solid #168cff;
+    box-shadow:0 10px 22px rgba(0,0,0,.35); z-index:10;
+    max-height:65vh; overflow-y:auto; overscroll-behavior:contain;
+  }
+  .ls-mobile-panel li { margin:0; padding:0; }
+  .ls-mobile-panel a {
+    display:flex; align-items:center; min-height:48px;
+    padding:10px 14px; border-radius:9px; color:#f5f0e8; text-decoration:none;
+    font-size:16px; font-weight:600;
+  }
+  .ls-mobile-panel a[aria-current="page"] {
+    color:#9ed4ff; background:#1c2545;
+  }
+  .ls-mobile-panel a:hover { background:#203667; color:#fff; }
+  .ls-mobile-bar a:focus-visible,.ls-mobile-menu-toggle:focus-visible,.ls-mobile-panel a:focus-visible {
+    outline:3px solid #f2c14e; outline-offset:3px;
+  }
+  body.ls-mobile-nav-ready .hero .hero-content > img.logo { display:none; }
+  body.ls-mobile-nav-ready .hero { min-height:0; padding:42px 20px 36px; }
+}
+@media(max-width:355px) {
+  .navbar.ls-mobile-ready > .ls-mobile-bar {
+    padding-inline:8px; gap:4px; grid-template-columns:48px minmax(0,1fr) 48px;
+  }
+  .ls-mobile-logo img { width:48px; height:48px; flex-basis:48px; }
+  .ls-mobile-wordmark {font-size:10px;}
+}
