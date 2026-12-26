@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const fields = form.elements;
         if (!fields.subject.value) fields.subject.value = "product";
         if (detail && !fields.message.value) {
-            fields.message.value = "Hi LootStop, could you confirm availability, condition and price for the following?\n\n" + detail;
+            fields.message.value = (window.LootStopI18n?.t("Hi LootStop, could you confirm availability, condition and price for the following?") || "Hi LootStop, could you confirm availability, condition and price for the following?") + "\n\n" + detail;
         }
     }
     let submitting = false;

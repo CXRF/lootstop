@@ -1,0 +1,16 @@
+/* Language control only. Existing navigation, checkout, colors and layout remain intact. */
+.ls-language-item{margin:0;padding:0;list-style:none;display:flex;align-items:center;flex:0 0 auto}
+.ls-language-switch{font-family:Arial,sans-serif;letter-spacing:0;line-height:1.2;flex:0 0 auto;align-items:center;color:#e9f4ff}
+.ls-language-desktop{display:inline-flex;border:1px solid #34415c;border-radius:8px;padding:3px;gap:2px;background:#15172a;white-space:nowrap}
+.ls-language-switch button,.ls-language-mobile{appearance:none;border:0;background:transparent;color:#cfd9ed;font:700 12px/1.2 Arial,sans-serif;min-width:32px;min-height:32px;width:auto;margin:0;padding:7px;cursor:pointer;border-radius:5px}
+.ls-language-switch button[aria-pressed=true]{background:#168cff;color:#081020;box-shadow:0 0 0 1px #168cff inset}
+.ls-language-switch button:hover,.ls-language-mobile:hover{background:#203667;color:#fff}
+.ls-language-switch button:focus-visible,.ls-language-mobile:focus-visible{outline:3px solid #f2c14e;outline-offset:3px}
+.ls-language-mobile{display:none!important}
+.navbar.ls-i18n-ready>.nav-links{align-items:center;flex-wrap:wrap;gap:clamp(10px,1.6vw,25px)}
+@media(min-width:769px) and (max-width:1050px){.navbar.ls-i18n-ready{padding-inline:4%}.navbar.ls-i18n-ready>.nav-links{justify-content:flex-end;gap:13px}.navbar.ls-i18n-ready>.nav-links a{font-size:14px}}
+@media(max-width:768px){.navbar.ls-mobile-ready>.ls-mobile-bar.ls-i18n-mobile-ready{grid-template-columns:48px minmax(0,1fr) 41px 48px;gap:5px;padding-inline:9px}.ls-mobile-bar.ls-i18n-mobile-ready .ls-language-mobile{display:inline-flex!important;justify-content:center;align-items:center;border:1px solid #34415c;border-radius:9px;background:#15172a;color:#9ed4ff;min-width:39px;height:44px;padding:5px}.ls-i18n-mobile-ready .ls-mobile-logo{gap:5px}.ls-i18n-mobile-ready .ls-mobile-logo img{width:52px;height:52px;flex:0 0 52px}.ls-i18n-mobile-ready .ls-mobile-wordmark{font-size:11px;letter-spacing:-.4px}}
+@media(max-width:355px){.navbar.ls-mobile-ready>.ls-mobile-bar.ls-i18n-mobile-ready{grid-template-columns:45px minmax(0,1fr) 37px 45px;gap:4px;padding-inline:7px}.ls-i18n-mobile-ready .ls-mobile-logo img{width:45px;height:45px;flex-basis:45px}.ls-i18n-mobile-ready .ls-mobile-wordmark{font-size:9px}.ls-i18n-mobile-ready .ls-language-mobile{min-width:35px;height:42px}.ls-i18n-mobile-ready .ls-mobile-menu-toggle,.ls-i18n-mobile-ready .ls-mobile-cart{width:43px;height:43px}}
+@media(max-width:299px){.ls-i18n-mobile-ready .ls-mobile-wordmark{display:none}}
+/* Keep Spanish filter labels fully visible on narrow screens. */
+@media(max-width:480px){html[lang="es"] .ls7-tools{grid-template-columns:minmax(0,1fr)!important}html[lang="es"] .ls7-tools input,html[lang="es"] .ls7-tools select{grid-column:1/-1;min-width:0}}

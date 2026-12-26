@@ -542,7 +542,7 @@ info.appendChild(quantityContainer);
         if (busy) return;
 
         if (!window.confirm(
-            "Are you sure you want to clear your cart?"
+            (window.LootStopI18n?.t("Are you sure you want to clear your cart?") || "Are you sure you want to clear your cart?")
         )) {
 
             return;
