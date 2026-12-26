@@ -496,7 +496,16 @@ document.addEventListener("DOMContentLoaded", () => {
         window.LootStopInquiry.prepare([input.value.trim(),platform.value].filter(Boolean).join(" · "));
     });
     const money=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
-    let all=[], limit=6, ready=false;
+    let all=[], limit=6, ready=false, checkoutStatus="Checkout status unavailable";
+    async function getCheckoutStatus() {
+        if (browse.test) return "Sandbox inventory";
+        try {
+            const res=await fetch("/api/live/status",{cache:"no-store",signal:AbortSignal.timeout(5000)});
+            if (!res.ok) return "Checkout status unavailable";
+            const data=await res.json();
+            return data.open===true?"Online checkout available":"Online checkout temporarily closed";
+        } catch { return "Checkout status unavailable"; }
+    }
     function render(append=false) {
         if (!ready) return;
         if (!append) { limit=6; results.replaceChildren(); }
@@ -522,9 +531,9 @@ document.addEventListener("DOMContentLoaded", () => {
             price.textContent=money.format(p.price/100)+" · "+(p.available?"In stock":"Out of stock");
             info.append(name,meta,price); a.append(info); results.append(a);
         }
-        status.textContent=!all.length?(browse.test?"No sandbox inventory available.":"Online checkout is coming soon. Ask about a title or check our eBay listings."):
+        status.textContent=!all.length?(browse.test?"No sandbox inventory available.":"No products currently listed. Ask about a title or check our eBay listings."):
             !rows.length?"No matches. Try another title or clear the filters.":
-            "Showing "+Math.min(limit,rows.length)+" of "+rows.length+" · "+(browse.test?"Sandbox inventory":"Online checkout coming soon");
+            "Showing "+Math.min(limit,rows.length)+" of "+rows.length+" · "+checkoutStatus;
         more.hidden=limit>=rows.length; help.hidden=browse.test || !!rows.length;
         if (append) results.children[start]?.focus();
     }
@@ -532,7 +541,7 @@ document.addEventListener("DOMContentLoaded", () => {
         clear.disabled=true;
         status.textContent="Checking inventory…";
         try {
-            all=await browse.load();
+            [all,checkoutStatus]=await Promise.all([browse.load(),getCheckoutStatus()]);
             for(const p of [...new Set(all.map(r=>r.platform).filter(Boolean))].sort()) platform.add(new Option(p,p));
             ready=true;clear.textContent="Clear filters";render();
         } catch {
