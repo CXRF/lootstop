@@ -1,0 +1,50 @@
+/* LootStop desktop hero: subtle lighting and motion, never required to navigate. */
+@media (min-width:769px) {
+  .hero.ls-desktop-hero {
+    --ls-spot-x:50%; --ls-spot-y:37%;
+    --ls-tilt-x:0deg; --ls-tilt-y:0deg; --ls-lift:0px;
+    position:relative; isolation:isolate; overflow:hidden;
+    background:
+      radial-gradient(ellipse at var(--ls-spot-x) var(--ls-spot-y),rgba(22,140,255,.19),transparent 46%),
+      radial-gradient(ellipse at 88% 12%,rgba(97,72,190,.17),transparent 43%),
+      linear-gradient(145deg,#080812 0%,#12152d 48%,#25204a 100%);
+  }
+  .ls-desktop-hero::before {
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background-image:linear-gradient(rgba(106,174,255,.065) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(106,174,255,.065) 1px,transparent 1px);
+    background-size:48px 48px;
+    mask-image:radial-gradient(ellipse at center,rgba(0,0,0,.12) 20%,#000 80%);
+  }
+  .ls-desktop-hero::after {
+    content:"";position:absolute;z-index:-1;pointer-events:none;
+    width:min(760px,84%);height:580px;left:50%;top:40px;
+    translate:-50% 0;
+    border-radius:50%;
+    background:radial-gradient(ellipse at center,rgba(12,121,248,.24),rgba(111,74,226,.07) 45%,transparent 70%);
+    opacity:.72;
+  }
+  .ls-desktop-hero .hero-content {position:relative;z-index:1;}
+  .ls-desktop-hero .logo {
+    border-radius:22px;
+    box-shadow:0 0 0 1px rgba(105,181,255,.16),0 14px 45px rgba(0,0,0,.48),0 0 40px rgba(22,140,255,.12);
+    transform:perspective(950px) translateY(var(--ls-lift)) rotateX(var(--ls-tilt-x)) rotateY(var(--ls-tilt-y));
+    transform-origin:center center;
+  }
+  .ls-desktop-hero .hero h1,.ls-desktop-hero h1 {text-shadow:0 2px 24px rgba(22,140,255,.24);}
+}
+@media(min-width:769px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .ls-desktop-hero::after {animation:ls-hero-neon 7s ease-in-out infinite;}
+  .ls-desktop-hero .logo {transition:transform .22s ease-out,box-shadow .3s ease;}
+  .ls-desktop-hero.ls-logo-hover .logo {
+    box-shadow:0 0 0 1px rgba(111,194,255,.38),0 16px 50px rgba(0,0,0,.54),0 0 52px rgba(22,140,255,.25);
+  }
+  @keyframes ls-hero-neon {
+    0%,100% {opacity:.62;transform:scale(.98);}
+    50% {opacity:.92;transform:scale(1.035);}
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ls-desktop-hero::after {animation:none;}
+  .ls-desktop-hero .logo {transition:none;transform:none;}
+}
