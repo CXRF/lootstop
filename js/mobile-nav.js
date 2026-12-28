@@ -38,6 +38,7 @@
     const items=[
       ['Home','index.html'+catalogSuffix,'index.html'],
       ['Products & Categories','products.html'+catalogSuffix,'products.html'],
+      ['Sell Games','sell.html'+catalogSuffix,'sell.html'],
       ['Contact Us','contact.html','contact.html'],
       ['Follow Us','https://www.facebook.com/share/19xwjAKRzJ/?mibextid=wwXIfr',null]
     ];
