@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101020">
+<title>Sell Your Games | LootStop</title>
+<meta name="description" content="Request a buyback quote for your retro and modern physical video games from LootStop.">
+<link rel="canonical" href="https://lootstop.xyz/sell.html">
+<link rel="stylesheet" href="css/style.css?v=7.2">
+<link rel="stylesheet" href="css/mobile-nav.css?v=1">
+<link rel="stylesheet" href="css/i18n.css?v=1">
+<link rel="stylesheet" href="css/sell.css?v=1">
+<script defer src="js/mobile-nav.js?v=2"></script>
+<script defer src="js/i18n.js?v=2"></script>
+<script defer src="js/sell-config.js?v=1"></script>
+<script defer src="js/sell.js?v=1"></script>
+</head>
+<body>
+<header><nav class="navbar"><a class="brand" href="index.html">LOOTSTOP</a><ul class="nav-links">
+<li><a href="index.html">Home</a></li><li><a href="products.html">Categories</a></li><li><a href="sell.html" aria-current="page">Sell Games</a></li><li><a href="https://www.facebook.com/share/19xwjAKRzJ/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Follow Us</a></li><li><a href="contact.html">Contact Us</a></li>
+</ul></nav></header>
+<main class="ls-sell">
+<section class="sell-hero"><div><p class="sell-kicker">LOOTSTOP BUYBACK</p><h1>Turn your games into cash.</h1><p class="sell-lead">Have physical games you no longer play? Tell us what you have and request a buyback quote.</p><a class="sell-cta" href="#quote-form">Request a quote <span aria-hidden="true">→</span></a></div><div class="sell-hero-art" aria-hidden="true"><svg viewBox="0 0 320 220"><rect width="320" height="220" rx="32" fill="#171b35"/><rect x="48" y="35" width="120" height="151" rx="13" fill="#252e55" stroke="#168cff" stroke-width="3"/><rect x="63" y="51" width="90" height="62" rx="7" fill="#101020"/><path d="M74 103l25-31 15 17 13-13 16 27" fill="none" stroke="#80bfff" stroke-width="4"/><path d="M69 134h78m-78 15h49" stroke="#80bfff" stroke-width="5" stroke-linecap="round"/><circle cx="230" cy="120" r="53" fill="#168cff" opacity=".22"/><circle cx="230" cy="120" r="43" fill="#25395a" stroke="#50b3ff" stroke-width="3"/><circle cx="230" cy="120" r="20" fill="#101020" stroke="#f2c14e" stroke-width="3"/><path d="M231 82v8m0 60v8m-38-38h8m59 0h8" stroke="#a7dbff" stroke-width="3"/><path d="M184 48h88m-44-10 13 10-13 10" stroke="#f2c14e" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></section>
+<section class="sell-steps" aria-label="How it works"><article><span>01</span><h2>List your games</h2><p>Tell us the title, platform, edition and condition.</p></article><article><span>02</span><h2>Get a quote</h2><p>We review market value, condition and demand and email an offer if we are interested.</p></article><article><span>03</span><h2>Decide before shipping</h2><p>Accept or decline the offer. Do not ship anything until we confirm the next steps.</p></article></section>
+<div class="sell-grid">
+<section class="sell-card" id="quote-form">
+<div class="sell-heading"><h2>Request your buyback quote</h2><p>Up to 8 game titles per request. All amounts are in USD.</p></div>
+<form id="sell-form" novalidate>
+<div class="sell-person"><label>Full Name<input name="name" autocomplete="name" required minlength="2" maxlength="100"></label><label>Email Address<input name="email" type="email" autocomplete="email" maxlength="254" required></label><label>Location<select name="region" required><option value="">Choose location</option><option value="PR">Puerto Rico</option><option value="US">United States</option></select></label></div>
+<h3>Your games</h3>
+<div id="sell-items"></div>
+<button type="button" id="sell-add" class="sell-secondary">+ Add another game</button>
+<label>Additional details (optional)<textarea name="notes" rows="3" maxlength="160" placeholder="Anything else we should know?"></textarea></label>
+<label class="sell-check"><input name="ownership" type="checkbox" required><span>I am at least 18 years old and own these items or have permission to sell them.</span></label>
+<label class="sell-check"><input name="terms" type="checkbox" required><span>I understand this is a request, not a guaranteed offer or purchase. I will not ship items until LootStop confirms the next steps.</span></label>
+<p class="sell-privacy">We use your contact information to review and reply to this request. Do not include payment information, identification documents or an exact street address.</p>
+<div class="cf-turnstile" data-size="flexible" id="sell-verification" data-theme="dark"></div>
+<button type="submit" id="sell-submit" disabled class="sell-cta">Submit quote request</button>
+<div id="sell-tracking" hidden><a id="sell-tracking-link" class="sell-secondary">Open private quote status</a><p>Save this private link. Anyone with the link can view the offer and respond.</p></div>
+<p id="sell-status" class="sell-status" role="status" aria-live="polite"></p>
+<noscript><p>Enable JavaScript to submit the form, or use our <a href="contact.html">contact page</a>.</p></noscript>
+</form></section>
+<aside class="sell-side"><div class="sell-card"><p class="sell-kicker">WHAT WE BUY</p><h2>Retro &amp; modern games</h2><ul><li>Original physical video games</li><li>Cartridges and discs</li><li>Loose, complete-in-box and sealed copies</li></ul><p>Not accepting digital codes, reproductions or stolen items. Damaged items are subject to review.</p></div><div class="sell-card"><h2>How we quote</h2><p>Our buyback offer may be up to 30% of the assessed current market value. We consider condition, authenticity, demand and resale costs.</p><div class="sell-example"><span>Example market value</span><strong>$50.00</strong><span>Maximum buyback offer</span><strong>$15.00</strong></div><p class="sell-small">Illustration only, not a quote for a specific game. Final amount may be lower or declined.</p></div><div class="sell-card"><h2>Need help?</h2><p>Keep your request reference. We may ask for photos before making an offer.</p><a href="contact.html" class="sell-secondary">Contact Us</a></div></aside></div>
+</main><footer><p>LOOTSTOP | BUY • SELL • TRADE</p><p>© 2026 LootStop. All rights reserved.</p></footer>
+</body></html>
