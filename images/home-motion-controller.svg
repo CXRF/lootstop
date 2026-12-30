@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 760" fill="none">
+ <title>Conceptual game controller rendered with original vector lighting</title>
+ <defs>
+  <radialGradient id="orb"><stop stop-color="#109DFF" stop-opacity=".32"/><stop offset=".58" stop-color="#125BCE" stop-opacity=".12"/><stop offset="1" stop-color="#06121d" stop-opacity="0"/></radialGradient>
+  <linearGradient id="shell" x1="215" y1="120" x2="780" y2="631" gradientUnits="userSpaceOnUse"><stop stop-color="#64788e"/><stop offset=".15" stop-color="#202b3b"/><stop offset=".43" stop-color="#0a111f"/><stop offset=".66" stop-color="#1c293a"/><stop offset="1" stop-color="#030911"/></linearGradient>
+  <linearGradient id="side" x1="124" y1="273" x2="909" y2="564" gradientUnits="userSpaceOnUse"><stop stop-color="#0c1421"/><stop offset=".3" stop-color="#1e3144"/><stop offset=".6" stop-color="#050912"/><stop offset="1" stop-color="#1f3955"/></linearGradient>
+  <linearGradient id="edge" x1="186" y1="150" x2="867" y2="612" gradientUnits="userSpaceOnUse"><stop stop-color="#b2ddff"/><stop offset=".24" stop-color="#257dc2"/><stop offset=".55" stop-color="#15365a"/><stop offset=".82" stop-color="#1ad9ff"/><stop offset="1" stop-color="#072744"/></linearGradient>
+  <linearGradient id="panel" x1="400" y1="270" x2="660" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#273647"/><stop offset=".55" stop-color="#0d1624"/><stop offset="1" stop-color="#131f2e"/></linearGradient>
+  <radialGradient id="btn" cx=".35" cy=".25" r=".8"><stop stop-color="#708aa6"/><stop offset=".22" stop-color="#3c4d63"/><stop offset=".66" stop-color="#0a1019"/><stop offset="1" stop-color="#00060f"/></radialGradient>
+  <radialGradient id="joy" cx=".35" cy=".25" r=".75"><stop stop-color="#33495e"/><stop offset=".6" stop-color="#111b2a"/><stop offset="1" stop-color="#060c15"/></radialGradient>
+  <radialGradient id="screen"><stop stop-color="#2565c1"/><stop offset=".5" stop-color="#162d67"/><stop offset="1" stop-color="#080e1f"/></radialGradient>
+  <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="shadow" x="-40%" y="-70%" width="180%" height="260%"><feGaussianBlur stdDeviation="23"/></filter>
+  <pattern id="dots" patternUnits="userSpaceOnUse" width="7" height="7"><circle cx="2" cy="2" r=".85" fill="#a9c9ef" fill-opacity=".19"/></pattern>
+ </defs>
+ <ellipse cx="549" cy="373" rx="525" ry="370" fill="url(#orb)"/>
+ <g opacity=".42" stroke="#3290e4">
+  <ellipse cx="526" cy="434" rx="464" ry="135" transform="rotate(-12 526 434)" stroke-dasharray="9 15"/>
+  <ellipse cx="526" cy="434" rx="400" ry="99" transform="rotate(-12 526 434)" opacity=".25"/>
+  <path d="M96 403h858" opacity=".19"/><path d="M526 15v705" opacity=".16"/>
+  <circle cx="129" cy="486" r="4" fill="#88d9ff"/><circle cx="938" cy="351" r="4" fill="#88d9ff"/>
+ </g>
+ <ellipse cx="545" cy="627" rx="369" ry="75" fill="#000713" fill-opacity=".88" filter="url(#shadow)"/>
+ <ellipse cx="546" cy="637" rx="296" ry="38" fill="#0974fb" fill-opacity=".23" filter="url(#shadow)"/>
+ <g transform="rotate(-11 525 380)">
+  <!-- depth of the conceptual controller housing -->
+  <path d="M280 224Q326 207 374 226L676 222Q725 200 775 221Q832 238 865 295Q891 349 910 445L943 559Q953 611 919 639Q884 667 847 646L727 558Q704 539 679 541H373Q344 541 319 561L200 650Q160 675 124 642Q99 614 110 563L140 451Q171 322 198 280Q225 236 280 224Z" fill="#03070e" transform="translate(0 22)"/>
+  <path d="M280 224Q326 207 374 226L676 222Q725 200 775 221Q832 238 865 295Q891 349 910 445L943 559Q953 611 919 639Q884 667 847 646L727 558Q704 539 679 541H373Q344 541 319 561L200 650Q160 675 124 642Q99 614 110 563L140 451Q171 322 198 280Q225 236 280 224Z" fill="url(#side)" stroke="#253748" stroke-width="2" transform="translate(0 15)"/>
+  <path d="M268 213Q322 191 378 220L671 220Q724 193 780 214Q832 233 861 288Q886 335 906 434L939 549Q953 593 917 619Q887 641 852 620L725 531Q700 514 677 514H373Q348 514 322 531L198 619Q164 641 130 618Q102 596 113 549L144 434Q164 337 192 288Q219 230 268 213Z" fill="url(#shell)" stroke="url(#edge)" stroke-width="2.6"/>
+  <!-- sculpted edge light -->
+  <path d="M146 436Q168 330 194 286Q220 234 269 214Q323 195 377 220H671Q727 195 778 214Q828 233 861 289" stroke="#b8e6ff" stroke-opacity=".33" stroke-width="3" stroke-linecap="round"/>
+  <path d="M133 586Q154 618 190 603L316 515Q341 495 373 495H677Q704 495 730 514L855 600Q888 622 919 588" stroke="#0c80eb" stroke-width="2.6" stroke-opacity=".7" filter="url(#glow)"/>
+  <path d="M389 234H662L690 282L683 408L639 456H411L367 409L360 282Z" fill="#02070e" stroke="#2d5478" stroke-width="1.7"/>
+  <path d="M400 244H650L678 289L671 402L634 445H416L379 402L372 289Z" fill="url(#panel)"/>
+  <path d="M407 255H643L654 274L643 308H407L396 274Z" fill="url(#screen)" stroke="#2768aa" stroke-width="1.4"/>
+  <path d="M414 281h168m17 0h36" stroke="#3096e2" stroke-width="1.6" opacity=".8"/>
+  <path d="M426 292h38m9 0h20m10 0h69m8 0h50" stroke="#95dcff" stroke-width="1.1" opacity=".55"/>
+  <path d="M397 328h256v75H397z" fill="url(#dots)" opacity=".5"/>
+  <path d="M512 351l14-14 14 14-14 14-14-14Z" fill="#2adbff" stroke="#aee7ff" stroke-width="1.4" filter="url(#glow)"/>
+  <path d="M522 351h8m-4-4v8" stroke="#051027" stroke-width="1.5"/>
+  <path d="M476 386h99" stroke="#5cc9ff" opacity=".7" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M443 398h166" stroke="#294864" stroke-width="1.2"/>
+  <!-- d-pad and face buttons -->
+  <circle cx="286" cy="347" r="79" fill="#07101b" stroke="#46647e" stroke-width="2"/>
+  <circle cx="286" cy="347" r="72" fill="#0d1827" stroke="#080d15" stroke-width="2"/>
+  <path d="M267 291Q267 286 273 286H299Q305 286 305 293V326H338Q345 326 345 333V360Q345 367 338 367H305V400Q305 407 299 407H273Q267 407 267 400V367H234Q227 367 227 360V333Q227 326 234 326H267Z" fill="url(#btn)" stroke="#658aa8" stroke-width="1.8"/>
+  <path d="M285 302l-7 8h15l-8-8M285 391l-7-8h15l-8 8M244 346l8-7v15l-8-8M328 346l-8-7v15l8-8" fill="#829fb6"/>
+  <circle cx="763" cy="347" r="80" fill="#070e19" stroke="#375774" stroke-width="2"/>
+  <g stroke-width="1.8">
+   <circle cx="763" cy="298" r="22" fill="url(#btn)" stroke="#5d8aaf"/><circle cx="812" cy="347" r="22" fill="url(#btn)" stroke="#5d8aaf"/><circle cx="763" cy="396" r="22" fill="url(#btn)" stroke="#5d8aaf"/><circle cx="714" cy="347" r="22" fill="url(#btn)" stroke="#5d8aaf"/>
+  </g>
+  <g stroke="#55cdff" stroke-width="2" stroke-linejoin="round" opacity=".92">
+   <path d="M763 287l11 19h-22z"/><circle cx="812" cy="347" r="9"/><path d="M755 388l16 16m0-16-16 16M706 339h16v16h-16z"/>
+  </g>
+  <!-- sticks -->
+  <g transform="translate(386 467)">
+   <circle r="57" fill="#050914" stroke="#385571" stroke-width="2.6"/>
+   <circle r="46" fill="#030710" stroke="#078cdf" stroke-opacity=".65" stroke-width="2.2"/>
+   <circle cy="-4" r="35" fill="url(#joy)" stroke="#273e55" stroke-width="2"/>
+   <circle cy="-4" r="29" fill="url(#dots)" stroke="#121e2b" stroke-width="1.2"/>
+  </g>
+  <g transform="translate(665 467)">
+   <circle r="57" fill="#050914" stroke="#385571" stroke-width="2.6"/>
+   <circle r="46" fill="#030710" stroke="#078cdf" stroke-opacity=".65" stroke-width="2.2"/>
+   <circle cy="-4" r="35" fill="url(#joy)" stroke="#273e55" stroke-width="2"/>
+   <circle cy="-4" r="29" fill="url(#dots)" stroke="#121e2b" stroke-width="1.2"/>
+  </g>
+  <!-- grip textures -->
+  <path d="M154 457Q141 511 134 551Q127 580 151 598Q170 608 190 592L261 541Q279 528 274 506L263 462Q255 437 228 431Q183 422 154 457Z" fill="url(#dots)" opacity=".55"/>
+  <path d="M892 457Q906 511 913 551Q919 580 896 598Q877 608 857 592L786 541Q768 528 773 506L784 462Q792 437 820 431Q864 422 892 457Z" fill="url(#dots)" opacity=".55"/>
+  <rect x="477" y="468" width="24" height="8" rx="4" fill="#0b1422" stroke="#6f92ad" stroke-width="1"/>
+  <rect x="550" y="468" width="24" height="8" rx="4" fill="#0b1422" stroke="#6f92ad" stroke-width="1"/>
+ </g>
+ <g filter="url(#glow)">
+  <path d="M114 166l24 1m-12-12v24" stroke="#53baff" stroke-width="2" stroke-linecap="round"/>
+  <path d="M908 188l24 1m-12-12v24" stroke="#53baff" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="776" cy="90" r="2.7" fill="#86ceff"/>
+  <circle cx="220" cy="90" r="1.9" fill="#86ceff"/>
+ </g>
+</svg>

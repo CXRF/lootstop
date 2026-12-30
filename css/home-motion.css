@@ -1,0 +1,89 @@
+/* LootStop homepage only. Category pages do not load this stylesheet. */
+body.ls-motion-home{--ls-home-blue:#38b8ff;--ls-home-panel:#091222;--ls-home-gutter:clamp(24px,6vw,112px);background:#060b14;color:#f5f8ff}
+.ls-motion-home #main-content{overflow:clip}
+.ls-motion-home .ls-home-skip{position:fixed;top:12px;left:16px;z-index:99999;padding:12px;background:#fff;color:#050c16;transform:translateY(-150%)}
+.ls-motion-home .ls-home-skip:focus{transform:none}
+.ls-motion-home .ls-home-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:9999;pointer-events:none}
+.ls-motion-home .ls-home-progress span{display:block;transform-origin:left;width:100%;height:100%;transform:scaleX(0);background:linear-gradient(90deg,#0874db,#54d9ff)}
+.ls-motion-home .navbar{background:#060a12;border-bottom:1px solid #1d3652}
+.ls-motion-home #main-content :focus-visible{outline:3px solid #72dcff;outline-offset:4px}
+.ls-motion-home .hero,.ls-motion-home .hero.ls-desktop-hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(50px,7vw,110px) var(--ls-home-gutter) clamp(80px,9vw,125px);min-height:min(830px,90svh);display:flex;align-items:center;text-align:left;background:radial-gradient(ellipse at 80% 48%,#124879 0,#0a1c34 28%,#070c17 64%,#060b14 100%)}
+.ls-motion-home .ls-desktop-hero::before,.ls-motion-home .ls-desktop-hero::after{display:none}
+.ls-motion-home #ls-home-stars,.ls-motion-home .ls-home-grid{position:absolute;inset:0;height:100%;width:100%;pointer-events:none;z-index:-1}
+.ls-motion-home .ls-home-grid{inset:auto -30% -54% -30%;height:80%;width:160%;transform:perspective(500px) rotateX(60deg);transform-origin:50% 0;background-image:linear-gradient(#3a6c9e29 1px,transparent 1px),linear-gradient(90deg,#3a6c9e29 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(transparent,#000)}
+.ls-motion-home .hero .hero-content{position:relative;z-index:2;margin:0;max-width:min(660px,53%);padding:0;text-align:left}
+.ls-motion-home .hero .logo{display:block;width:clamp(85px,10vw,140px);height:auto;margin:0 0 24px;border-radius:14px;box-shadow:0 12px 32px #0006}
+.ls-motion-home .ls-home-eyebrow{font:700 11px/1.4 system-ui,sans-serif;letter-spacing:.24em;color:#78d4ff;margin:0 0 19px;text-transform:uppercase}
+.ls-motion-home .hero h1,.ls-motion-home .hero .ls-home-headline-tail{font:900 clamp(50px,7vw,112px)/.99 system-ui,sans-serif;letter-spacing:-.064em;margin:0;color:#f4f8ff;text-shadow:none}
+.ls-motion-home .hero .ls-home-headline-tail{color:#47c5ff;margin:0 0 22px}
+.ls-motion-home .hero h2{font:700 clamp(15px,1.5vw,20px)/1.4 system-ui,sans-serif;letter-spacing:.13em;color:#d5edff;margin:0 0 9px}
+.ls-motion-home .hero p:not(.ls-home-headline-tail):not(.ls-home-eyebrow){max-width:490px;font:400 clamp(16px,1.35vw,19px)/1.65 system-ui,sans-serif;color:#bdcde0;margin:0 0 23px}
+.ls-motion-home .ls-home-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ls-motion-home .hero .btn,.ls-motion-home .featured-section .btn,.ls-motion-home .ls-home-sell .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:6px;padding:12px 24px;margin:0;background:#32b7ff;color:#050e1a;font:800 14px/1.2 system-ui,sans-serif;letter-spacing:.04em;text-decoration:none;box-shadow:0 8px 28px #0e89df34;border:1px solid #4ec7ff;text-align:center}
+.ls-motion-home .hero .btn:hover,.ls-motion-home .featured-section .btn:hover,.ls-motion-home .ls-home-sell .btn:hover{background:#7cd5ff;color:#050e1a}
+.ls-motion-home .hero .ls-home-ghost{color:#d1efff;background:#091422d9;box-shadow:none;border-color:#446f9b}
+.ls-motion-home .hero #live-actions:not([hidden]){margin-top:20px}
+.ls-motion-home .hero #live-actions[hidden]{display:none!important}
+.ls-motion-home .ls-home-visual{position:absolute;top:50%;right:0;transform:translateY(-48%);width:60%;pointer-events:none;z-index:0}
+.ls-motion-home .ls-home-model{position:relative;transform:translate3d(0,var(--ls-home-shift,0px),0) rotate(var(--ls-home-tilt,0deg))}
+.ls-motion-home .ls-home-model img{display:block;width:100%;height:auto}
+.ls-motion-home .ls-home-orbit{position:absolute;border:1px solid #78d4ff28;border-radius:50%;inset:12% 7%;transform:rotate(-18deg);box-shadow:0 0 60px #1892f222}
+.ls-motion-home .ls-home-visual-caption{position:absolute;bottom:12%;right:9%;font:700 10px/1.3 monospace;letter-spacing:.16em;color:#79b4dd}
+.ls-motion-home .ls-home-scroll{position:absolute;bottom:28px;left:var(--ls-home-gutter);color:#9fd5f6;letter-spacing:.13em;font:700 11px/1.4 system-ui,sans-serif;text-transform:uppercase;text-decoration:none}
+.ls-motion-home .ls-home-scroll::after{content:' ↓';color:#52c6ff}
+.ls-motion-home .featured-section{max-width:1480px;width:100%;margin:0 auto;padding:clamp(58px,8vw,116px) var(--ls-home-gutter);background:none;scroll-margin-top:70px}
+.ls-motion-home .featured-section>h2{font:850 clamp(35px,5.4vw,79px)/1.05 system-ui,sans-serif;letter-spacing:-.05em;color:#f1f7ff;margin:0 0 32px;text-shadow:none;text-align:left}
+.ls-motion-home .featured-section>.ls-home-eyebrow{text-align:left}
+.ls-motion-home .loot-slideshow{position:relative;max-width:none;width:100%;margin:0;background:linear-gradient(145deg,#0c1b30,#07101d 75%);border:1px solid #27415c;border-radius:18px;padding:0;overflow:hidden;box-shadow:0 22px 60px #02060a75}
+.ls-motion-home .loot-slide{display:none;min-height:400px;padding:clamp(26px,4.8vw,62px) clamp(50px,5vw,80px);gap:clamp(20px,4vw,60px);align-items:center;text-align:left}
+.ls-motion-home .loot-slide.active{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.ls-motion-home .ls-home-slide-copy{grid-row:1;grid-column:1;min-width:0}
+.ls-motion-home .ls-home-slide-art{grid-row:1;grid-column:2;min-width:0;display:grid;place-items:center;padding:clamp(8px,1.1vw,20px);background:radial-gradient(ellipse,#1c3048,#0b1423);border:1px solid #3a516b;border-radius:13px;box-shadow:0 10px 45px #0005}
+.ls-motion-home .loot-slide .ls-home-slide-art img{display:block;width:auto;height:auto;aspect-ratio:auto;max-width:100%;max-height:min(42vw,420px);object-fit:contain;object-position:center;transform:none;filter:none;border-radius:6px;margin:0;box-shadow:none}
+.ls-motion-home .ls-home-chapter{font:700 12px/1.3 monospace;letter-spacing:.2em;color:#7bcaef}
+.ls-motion-home .loot-slide h3{font:850 clamp(29px,4.2vw,63px)/1.05 system-ui,sans-serif;letter-spacing:-.045em;margin:14px 0;color:#edf6ff;text-shadow:none}
+.ls-motion-home .loot-slide p{font:400 18px/1.5 system-ui,sans-serif;margin:0 0 26px;color:#b7cde3}
+.ls-motion-home .loot-slideshow :is(.slide-prev,.slide-next){top:50%;transform:translateY(-50%);height:42px;width:42px;border-radius:50%;background:#0c1c30;border:1px solid #4e6f90;color:#fff;padding:0}
+.ls-motion-home .loot-slideshow .slide-prev{left:8px}
+.ls-motion-home .loot-slideshow .slide-next{right:8px}
+.ls-motion-home .slide-controls{margin-top:15px}
+.ls-motion-home .ls-home-sell{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;margin:0 auto 48px;width:min(calc(100% - var(--ls-home-gutter) * 2),1256px);padding:clamp(30px,5vw,80px);border:1px solid #29517a;background:radial-gradient(ellipse at 80% 30%,#124c77,#091626 60%,#080e19);border-radius:18px;text-align:left}
+.ls-motion-home .ls-home-sell h2{font:850 clamp(34px,5vw,74px)/1.05 system-ui,sans-serif;letter-spacing:-.05em;color:#f4faff;margin:0 0 20px}
+.ls-motion-home .ls-home-sell p:not(.ls-home-eyebrow){font:400 18px/1.65 system-ui,sans-serif;color:#c0d6ea;margin:0 0 24px}
+.ls-motion-home .ls-home-sell-symbol{justify-self:center;width:min(100%,260px);filter:drop-shadow(0 0 30px #178dfe65)}
+.ls-motion-home .ls-home-sell-symbol svg{width:100%;height:auto}
+.ls-motion-home :is(.about,.info-section){width:min(calc(100% - var(--ls-home-gutter) * 2),1256px);max-width:none;margin:0 auto 18px;padding:clamp(30px,5vw,68px);text-align:left;background:#0b1423;border:1px solid #263a50;border-radius:14px}
+.ls-motion-home :is(.about,.info-section)>h2{font:800 clamp(28px,4vw,52px)/1.1 system-ui,sans-serif;letter-spacing:-.04em;color:#e9f4ff;margin:0 0 22px}
+.ls-motion-home :is(.about,.info-section)>p{font:400 18px/1.75 system-ui,sans-serif;color:#bbcde0;max-width:920px;margin:0}
+.ls-motion-home .value-card{background:#101f33;border:1px solid #27415d;box-shadow:none;border-radius:12px}
+.ls-motion-home .value-card h3{color:#79cbff}
+.ls-motion-home .value-card p{color:#bed0e2}
+.ls-motion-home .ls7{background:#0b1423;border:1px solid #2b4662;margin-top:35px}
+.ls-motion-home .ls7 select,.ls-motion-home .ls7 button,.ls-motion-home .ls7-help a{background:#101f33;border-color:#486580}
+.ls-motion-home .ls7 .ls7-more{background:#1768ba}
+.ls-motion-home footer{background:#060a12;border-top:1px solid #253b50}
+@media(prefers-reduced-motion:no-preference){.ls-motion-home.ls-home-motion .ls-home-scene.is-entered>:is(h2,.ls-home-sell-copy){animation:ls-home-reveal .65s cubic-bezier(.2,.7,.3,1) both}}
+@keyframes ls-home-reveal{from{opacity:.45;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:768px){
+  .ls-motion-home .hero,.ls-motion-home .hero.ls-desktop-hero{min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:36px var(--ls-home-gutter) 70px}
+  .ls-motion-home .hero .hero-content{max-width:100%}
+  .ls-motion-home .hero .logo{width:90px;margin-bottom:14px}
+  .ls-motion-home .hero h1,.ls-motion-home .hero .ls-home-headline-tail{font-size:clamp(43px,10.5vw,76px)}
+  .ls-motion-home .ls-home-visual{position:relative;order:2;top:auto;right:auto;width:min(106%,620px);align-self:center;transform:none;margin:-8px auto 8px}
+  .ls-motion-home .ls-home-visual-caption{bottom:9%;font-size:8px}
+  .ls-motion-home .ls-home-grid{height:45%;bottom:-12%}
+  .ls-motion-home .loot-slide.active{grid-template-columns:1fr;min-height:0;gap:22px;padding:25px 45px 32px}
+  .ls-motion-home .ls-home-slide-art{grid-row:1;grid-column:1}
+  .ls-motion-home .ls-home-slide-copy{grid-row:2;grid-column:1}
+  .ls-motion-home .loot-slide .ls-home-slide-art img{max-height:280px}
+  .ls-motion-home .loot-slideshow :is(.slide-prev,.slide-next){width:36px;height:36px}
+  .ls-motion-home .loot-slideshow .slide-prev{left:4px}
+  .ls-motion-home .loot-slideshow .slide-next{right:4px}
+  .ls-motion-home .ls-home-sell{grid-template-columns:1fr}
+  .ls-motion-home .ls-home-sell-symbol{width:min(54%,190px)}
+}
+@media(max-width:425px){.ls-motion-home .ls-home-actions{display:grid;grid-template-columns:1fr}.ls-motion-home .hero .btn,.ls-motion-home .loot-slide .btn{width:100%;padding:11px 10px}.ls-motion-home .featured-section{padding-inline:16px}.ls-motion-home .loot-slide.active{padding:18px 38px 25px}.ls-motion-home .loot-slide p{font-size:16px}.ls-motion-home .ls-home-slide-art{padding:6px}}
+@media(prefers-reduced-motion:reduce){.ls-motion-home .ls-home-model,.ls-motion-home .hero .logo{transform:none!important}.ls-motion-home .loot-slide.active{animation:none!important}.ls-motion-home .ls-home-progress{display:none}.ls-motion-home .ls-home-scene>*{animation:none!important}.ls-motion-home #main-content{scroll-behavior:auto}}
+/* Counter inherited centered hero/caption sizing in the shared stylesheet. */
+.ls-motion-home .hero,.ls-motion-home .hero.ls-desktop-hero{justify-content:flex-start}
+.ls-motion-home .loot-slide :is(h3,p,.btn){max-width:100%}

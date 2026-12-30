@@ -59,9 +59,13 @@
     <script defer src="js/hero-desktop.js?v=1"></script>
     <link rel="stylesheet" href="css/i18n.css?v=1">
     <script defer src="js/i18n.js?v=2"></script>
+    <link rel="stylesheet" href="css/home-motion.css?v=1">
+    <script defer src="js/home-motion.js?v=1"></script>
 </head>
 
-<body>
+<body class="ls-motion-home">
+    <a class="ls-home-skip" href="#main-content" data-ls-home-en="Skip to content" data-ls-home-es="Saltar al contenido" data-ls-i18n-ignore>Skip to content</a>
+    <div class="ls-home-progress" aria-hidden="true"><span></span></div>
 
     <!-- Navigation -->
     <header>
@@ -78,15 +82,25 @@
         </nav>
     </header>
 
+    <main id="main-content">
     <!-- Main Cover -->
-    <section class="hero">
+    <section class="hero ls-home-scene" id="home">
+        <canvas id="ls-home-stars" aria-hidden="true"></canvas>
+        <div class="ls-home-grid" aria-hidden="true"></div>
+        <div class="ls-home-visual" aria-hidden="true">
+            <div class="ls-home-orbit"></div>
+            <div class="ls-home-model"><img src="images/home-motion-controller.svg" alt="" width="1050" height="760" fetchpriority="high"></div>
+            <span class="ls-home-visual-caption">LOOTSTOP // PLAY · PLAYER 01 READY</span>
+        </div>
         <div class="hero-content">
 
             <img src="images/lootstop-logo.jpeg"
                  alt="LootStop Official Logo"
                  class="logo">
 
-            <h1>WELCOME TO LOOTSTOP</h1>
+            <p class="ls-home-eyebrow">WELCOME TO LOOTSTOP</p>
+            <h1 data-ls-home-en="Your next game" data-ls-home-es="Tu próxima partida" data-ls-i18n-ignore>Your next game</h1>
+            <p class="ls-home-headline-tail" data-ls-home-en="starts here." data-ls-home-es="comienza aquí." data-ls-i18n-ignore>starts here.</p>
 
             <h2>BUY • SELL • TRADE</h2>
 
@@ -95,20 +109,23 @@
                 classic favorites, and modern gaming.
             </p>
 
-            <a href="products.html" class="btn">
-                BROWSE CATEGORIES
-            </a>
+            <div class="ls-home-actions">
+                <a href="products.html" class="btn">BROWSE CATEGORIES</a>
+                <a href="sell.html" class="btn ls-home-ghost">Sell Games</a>
+            </div>
 
             <div class="ls-actions" id="live-actions" hidden>
                 <a href="contact.html#inquiry">Request a game or console</a>
                 <a href="https://www.ebay.com/usr/lootstopstore" target="_blank" rel="noopener noreferrer">Visit LootStop on eBay ↗</a>
             </div>
         </div>
+        <a class="ls-home-scroll" href="#featured" data-ls-home-en="Scroll to discover" data-ls-home-es="Desplázate para descubrir" data-ls-i18n-ignore>Scroll to discover</a>
     </section>
 
 <!-- Featured Collections Slideshow -->
 
-<section class="featured-section">
+<section class="featured-section ls-home-scene" id="featured">
+    <p class="ls-home-eyebrow" data-ls-home-en="BEYOND GENERATIONS" data-ls-home-es="MÁS ALLÁ DE GENERACIONES" data-ls-i18n-ignore>BEYOND GENERATIONS</p>
 
     <h2>FEATURED COLLECTIONS</h2>
 
@@ -117,52 +134,49 @@
         <!-- Slide 1 -->
 
         <div class="loot-slide active">
-
-            <img src="images/retro-consoles-banner.jpeg"
-                 alt="Retro Gaming Consoles">
-
-            <h3>RETRO GAMING</h3>
-
-            <p>Rediscover the classics.</p>
-
-            <a href="retro-consoles.html" class="btn">
+            <div class="ls-home-slide-art">
+                <img src="images/retro-consoles-banner.jpeg" alt="Retro Gaming Consoles" width="980" height="652" loading="lazy" decoding="async">
+            </div>
+            <div class="ls-home-slide-copy">
+                <span class="ls-home-chapter" aria-hidden="true">01 / 03</span>
+                <h3>RETRO GAMING</h3>
+                <p>Rediscover the classics.</p>
+                <a href="retro-consoles.html" class="btn">
                 EXPLORE RETRO CONSOLES
             </a>
-
+            </div>
         </div>
 
         <!-- Slide 2 -->
 
         <div class="loot-slide">
-
-            <img src="images/modern-consoles-banner.jpeg"
-                 alt="Modern Gaming Consoles">
-
-            <h3>MODERN GAMING</h3>
-
-            <p>Discover your next gaming adventure.</p>
-
-            <a href="modern-consoles.html" class="btn">
+            <div class="ls-home-slide-art">
+                <img src="images/modern-consoles-banner.jpeg" alt="Modern Gaming Consoles" width="1920" height="1080" loading="lazy" decoding="async">
+            </div>
+            <div class="ls-home-slide-copy">
+                <span class="ls-home-chapter" aria-hidden="true">02 / 03</span>
+                <h3>MODERN GAMING</h3>
+                <p>Discover your next gaming adventure.</p>
+                <a href="modern-consoles.html" class="btn">
                 EXPLORE MODERN CONSOLES
             </a>
-
+            </div>
         </div>
 
         <!-- Slide 3 -->
 
         <div class="loot-slide">
-
-            <img src="images/handheld-consoles-banner.jpeg"
-                 alt="Handheld Gaming Consoles">
-
-            <h3>HANDHELD GAMING</h3>
-
-            <p>Take your favorite games anywhere.</p>
-
-            <a href="handhelds.html" class="btn">
+            <div class="ls-home-slide-art">
+                <img src="images/handheld-consoles-banner.jpeg" alt="Handheld Gaming Consoles" width="1919" height="1080" loading="lazy" decoding="async">
+            </div>
+            <div class="ls-home-slide-copy">
+                <span class="ls-home-chapter" aria-hidden="true">03 / 03</span>
+                <h3>HANDHELD GAMING</h3>
+                <p>Take your favorite games anywhere.</p>
+                <a href="handhelds.html" class="btn">
                 EXPLORE HANDHELDS
             </a>
-
+            </div>
         </div>
 
         <!-- Slideshow Controls -->
@@ -204,8 +218,20 @@
 </section>
 
 
+    <section class="ls-home-sell ls-home-scene">
+        <div class="ls-home-sell-copy">
+            <p class="ls-home-eyebrow" data-ls-home-en="YOUR LOOT, A NEW LIFE" data-ls-home-es="TU LOOT, NUEVA VIDA" data-ls-i18n-ignore>YOUR LOOT, A NEW LIFE</p>
+            <h2>Turn your games into cash.</h2>
+            <p>Have physical games you no longer play? Tell us what you have and request a buyback quote.</p>
+            <a class="btn" href="sell.html">Request a quote</a>
+        </div>
+        <div class="ls-home-sell-symbol" aria-hidden="true">
+            <svg viewBox="0 0 220 200" fill="none"><path d="m22 63 88-37 88 37v107H22z" stroke="#28c2ff" fill="#091826" stroke-width="3"/><path d="M22 75h176M86 75h48v40H86z" stroke="#5dd1ff" stroke-width="4"/><path d="M110 26v49M35 59l75 16 75-16M56 145h108" stroke="#2679bb" stroke-width="2"/><path d="M102 92h16v14h-16z" fill="#85daff"/><path d="M0 183h220" stroke="#19558c" stroke-dasharray="6 8"/></svg>
+        </div>
+    </section>
+
     <!-- About Us -->
-    <section class="about">
+    <section class="about ls-home-scene">
         <h2>ABOUT LOOTSTOP</h2>
 
         <p>
@@ -220,7 +246,7 @@
     </section>
 
     <!-- Our Story -->
-    <section class="info-section">
+    <section class="info-section ls-home-scene">
         <h2>OUR STORY</h2>
 
         <p>
@@ -240,7 +266,7 @@
     </section>
 
     <!-- Mission -->
-    <section class="info-section">
+    <section class="info-section ls-home-scene">
         <h2>OUR MISSION</h2>
 
         <p>
@@ -255,7 +281,7 @@
     </section>
 
     <!-- Vision -->
-    <section class="info-section">
+    <section class="info-section ls-home-scene">
         <h2>OUR VISION</h2>
 
         <p>
@@ -270,7 +296,7 @@
     </section>
 
     <!-- Values -->
-    <section class="info-section">
+    <section class="info-section ls-home-scene">
         <h2>OUR CORE VALUES</h2>
 
         <div class="values">
@@ -295,7 +321,7 @@
             </div>
         </div>
     </section>
-    
+    </main>
 <nav aria-label="Store policies"
      style="display:flex;flex-wrap:wrap;justify-content:center;gap:18px;padding:20px;">
 
