@@ -87,3 +87,40 @@ body.ls-motion-home{--ls-home-blue:#38b8ff;--ls-home-panel:#091222;--ls-home-gut
 /* Counter inherited centered hero/caption sizing in the shared stylesheet. */
 .ls-motion-home .hero,.ls-motion-home .hero.ls-desktop-hero{justify-content:flex-start}
 .ls-motion-home .loot-slide :is(h3,p,.btn){max-width:100%}
+
+/* LootStop: Cinematic 3D visual enhancement. Homepage-only, no store functionality changes. */
+.ls-motion-home .ls-home-visual{isolation:isolate}
+.ls-motion-home .ls-home-visual .ls-quantum-scene{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.95}
+.ls-motion-home .ls-home-orbit{z-index:0;border-color:#78d4ff30;box-shadow:0 0 36px #0573ce1a,inset 0 0 42px #1679c91a}
+.ls-motion-home .ls-home-model{z-index:1;filter:drop-shadow(0 18px 34px #02071388);perspective:700px}
+.ls-motion-home .ls-home-model img{transform:rotateY(var(--ls-qy,0deg)) rotateX(var(--ls-qx,0deg));transition:transform .16s ease-out}
+.ls-motion-home .ls-home-visual-caption{z-index:2;padding:8px 10px;border-left:2px solid #3fc8ff;background:#08152385}
+.ls-motion-home .hero:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 5px,#80cbff03 6px 7px);opacity:.8}
+.ls-motion-home .hero .ls-home-headline-tail{background:linear-gradient(110deg,#81e2ff 5%,#35b8ff 58%,#7c84ff 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.ls-motion-home .hero .btn,.ls-motion-home .featured-section .btn,.ls-motion-home .ls-home-sell .btn{position:relative;overflow:hidden;transition:background-color .2s,box-shadow .2s,border-color .2s,transform .2s}
+.ls-motion-home .hero .btn:focus-visible,.ls-motion-home .featured-section .btn:focus-visible,.ls-motion-home .ls-home-sell .btn:focus-visible{outline-offset:4px}
+.ls-motion-home .loot-slideshow{background:radial-gradient(ellipse at 82% 28%,#1b3854 0,#0b1c30 36%,#07101d 76%);border-top-color:#5388ba}
+.ls-motion-home .ls-home-slide-art{position:relative;isolation:isolate;box-shadow:0 20px 50px #0006,inset 0 0 28px #42b6ff0c}
+.ls-motion-home .ls-home-slide-art:after{content:"";position:absolute;width:30px;height:30px;bottom:9px;right:9px;border-bottom:1px solid #5bcfff;border-right:1px solid #5bcfff;opacity:.5;pointer-events:none}
+.ls-motion-home .ls-home-sell{position:relative;isolation:isolate;overflow:hidden;border-top-color:#4681ac}
+.ls-motion-home .ls-home-sell:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 80% 60%,#0e96ff1b,transparent 42%);opacity:.9}
+.ls-motion-home .ls-home-sell-symbol{position:relative}
+.ls-motion-home .value-card{background:linear-gradient(155deg,#142b45,#0b1729);border-color:#305476;transition:border-color .22s ease,box-shadow .22s ease}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .ls-motion-home :is(.hero,.featured-section,.ls-home-sell) .btn:hover{transform:translateY(-2px);box-shadow:0 10px 32px #21bdff45}
+ .ls-motion-home .value-card:hover{border-color:#56c7ff;box-shadow:0 0 22px #38b7ff18}
+ .ls-motion-home .loot-slide.active .ls-home-slide-art{animation:ls-q-arrive .55s cubic-bezier(.17,.67,.3,1) both}
+ .ls-motion-home .loot-slide.active .ls-home-slide-copy{animation:ls-q-arrive .45s cubic-bezier(.17,.67,.3,1) both}
+}
+@keyframes ls-q-arrive{from{opacity:.55;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:768px){
+ .ls-motion-home .ls-home-visual .ls-quantum-scene{opacity:.58}
+ .ls-motion-home .ls-home-visual-caption{padding:5px 7px}
+}
+@media(prefers-reduced-motion:reduce){
+ .ls-motion-home .ls-home-visual .ls-quantum-scene{display:none}
+ .ls-motion-home .ls-home-model img{transform:none!important;transition:none!important}
+ .ls-motion-home .loot-slide.active :is(.ls-home-slide-copy,.ls-home-slide-art){animation:none!important}
+ .ls-motion-home .value-card,.ls-motion-home :is(.hero,.featured-section,.ls-home-sell) .btn{transition:none!important;transform:none!important}
+}
+@supports not ((background-clip:text) or (-webkit-background-clip:text)){.ls-motion-home .hero .ls-home-headline-tail{color:#47c5ff;background:none}}
