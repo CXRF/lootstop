@@ -1,0 +1,9 @@
+/* Small, optional, accessible PWA control. No commerce styles overridden. */
+.ls-pwa-install{margin:14px 0 0;max-width:490px;color:#bcd9ed;font:500 14px/1.45 system-ui,sans-serif}
+.ls-pwa-install[hidden],.ls-pwa-help[hidden]{display:none!important}
+.ls-pwa-install .ls-pwa-btn{display:inline-flex;max-width:100%;align-items:center;gap:8px;min-height:44px;padding:7px 13px;border:1px solid #426f92;border-radius:8px;background:#071726;color:#bceaff;font:700 13px/1.2 system-ui,sans-serif;cursor:pointer}
+.ls-pwa-install .ls-pwa-btn:hover{background:#102c44;border-color:#6ad6ff}
+.ls-pwa-install .ls-pwa-btn:focus-visible{outline:3px solid #72dcff;outline-offset:3px}
+.ls-pwa-install .ls-pwa-icon{width:17px;height:17px;flex:0 0 17px}
+.ls-pwa-install .ls-pwa-help{margin:9px 0 0;padding:11px 12px;border:1px solid #31516e;border-radius:8px;background:#091727;color:#d4e5f5;font-size:13px;line-height:1.5}
+@media(max-width:425px){.ls-pwa-install .ls-pwa-btn{min-width:44px}}
