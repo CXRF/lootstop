@@ -484,7 +484,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <p class="global-search-status" role="status">Checking inventory…</p>
       <div class="global-search-results"></div>
       <button type="button" class="ls7-more" hidden>Show more</button>
-      <div class="ls7-help" hidden><a href="contact.html">Ask about a product</a><a href="https://www.ebay.com/usr/lootstopstore" rel="noopener noreferrer" target="_blank">Visit our eBay store ↗</a></div>`;
+      <div class="ls7-help" hidden><a href="contact.html">Ask about a product</a></div>`;
     hero.after(panel);
     const input=panel.querySelector("input"), [platform,sort]=panel.querySelectorAll("select");
     const stock=panel.querySelector("input[type=checkbox]"), clear=panel.querySelector("button");
@@ -531,7 +531,7 @@ document.addEventListener("DOMContentLoaded", () => {
             price.textContent=money.format(p.price/100)+" · "+(p.available?"In stock":"Out of stock");
             info.append(name,meta,price); a.append(info); results.append(a);
         }
-        status.textContent=!all.length?(browse.test?"No sandbox inventory available.":"No products currently listed. Ask about a title or check our eBay listings."):
+        status.textContent=!all.length?(browse.test?"No sandbox inventory available.":"No products currently listed. Ask us about a title."):
             !rows.length?"No matches. Try another title or clear the filters.":
             "Showing "+Math.min(limit,rows.length)+" of "+rows.length+" · "+checkoutStatus;
         more.hidden=limit>=rows.length; help.hidden=browse.test || !!rows.length;
